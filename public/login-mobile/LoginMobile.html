@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+    <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      <span>Home</span>
+    </a>
+    <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">اردو</button>
+  </header>
+
+  <main class="flex-1 p-gutter-md flex flex-col justify-center">
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span>Role-Based Access</span>
+        </span>
+        <h1 data-i18n="mobLoginTitle" class="font-headline text-headline-lg-mobile text-light-on-surface">Portal Sign In</h1>
+        <p class="text-body-md text-light-on-surface-variant">Single login for Students, Agents, Faculty &amp; Staff. Routed automatically by verified role.</p>
+        <div id="securityModeBanner" class="hidden mt-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label"></div>
+      </div>
+
+      <div id="firstRunAdminSlot" class="hidden"></div>
+
+      <form id="mobLoginForm" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">Email or Static ID</span>
+          <input id="mobLoginId" type="text" required placeholder="TGI-STU-1042 or email" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface">Password</span>
+            <button id="mobOpenResetBtn" type="button" class="font-label text-label-sm text-light-primary hover:underline">Forgot?</button>
+          </div>
+          <input id="mobPasswordInput" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <div id="mobResetBox" class="hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="font-label text-label-sm text-light-on-surface">Reset Password / Recover ID</div>
+          <input id="mobResetIdentifier" type="text" placeholder="Registered Email or Static ID" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          <button id="mobSendResetBtn" type="button" class="py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Request Recovery Code</button>
+          <div id="mobResetMsg" class="hidden text-body-md text-success"></div>
+          <input id="mobResetCodeInput" type="text" placeholder="6-digit recovery code" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+          <input id="mobResetNewPassInput" type="password" placeholder="New password (min 6 chars)" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          <button id="mobConfirmResetBtn" type="button" class="py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Update Password</button>
+        </div>
+        <div id="mobFeedback" class="hidden p-gutter-sm rounded bg-success-container text-on-success-container text-body-md">Verified. Routing to your workspace...</div>
+        <button type="submit" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Sign In</button>
+      </form>
+
+      <div id="twoFactorStepBox" class="hidden mt-2 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+        <div class="font-title text-title-md text-light-on-surface">Two-Step Verification (2FA)</div>
+        <p id="twoFactorPromptText" class="text-body-md text-light-on-surface-variant">Enter the 6-digit verification code sent to your selected channel.</p>
+        <div id="twoFactorSandboxHint" class="hidden p-2 rounded bg-warning-container text-on-warning-container font-mono text-label-sm"></div>
+        <input id="twoFactorCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit 2FA code" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+        <div id="twoFactorMsg" class="hidden text-body-md"></div>
+        <div class="flex items-center gap-2">
+          <button id="verify2faBtn" type="button" class="flex-1 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Verify &amp; Sign In</button>
+          <button id="cancel2faBtn" type="button" class="px-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Back</button>
+        </div>
+      </div>
+
+      <div class="pt-gutter-sm border-t border-light-outline-variant text-center">
+        <a href="../admissions-registration-mobile/AdmissionsRegistrationMobile.html" class="font-label text-label-lg text-light-primary hover:underline">New Applicant? Apply Here</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("mobOpenResetBtn").addEventListener("click", () => {
+      document.getElementById("mobResetBox").classList.toggle("hidden");
+    });
+  </script>
+
+
+</body></html>

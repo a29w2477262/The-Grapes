@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources, FAQ &amp; Contact — The Grapes Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="description" content="Browse educational guides, batch schedules, admissions FAQs, and Mian Channu campus contact numbers at The Grapes Institute." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html" />
+  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html" />
+  <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html" />
+  <link rel="alternate" media="only screen and (max-width: 640px)" href="__APP_ORIGIN__/resources-faq-contact-mobile/ResourcesFaqContactMobile.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Resources, FAQ &amp; Contact – The Grapes Institute" />
+  <meta property="og:description" content="Browse educational guides, batch schedules, admissions FAQs, and Mian Channu campus contact numbers at The Grapes Institute." />
+  <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
+  <meta property="og:url" content="__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html" />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resources, FAQ &amp; Contact – The Grapes Institute" />
+  <meta name="twitter:description" content="Browse educational guides, batch schedules, admissions FAQs, and Mian Channu campus contact numbers at The Grapes Institute." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I receive my Static Student ID or Agent ID?","acceptedAnswer":{"@type":"Answer","text":"Submit your admission application with authentic CNIC or Bay-Form documents. Administration verifies your identity and issues your permanent Static ID (TGI-STU-XXXX or TGI-AGT-XXXX)."}},{"@type":"Question","name":"What class schedules are available?","acceptedAnswer":{"@type":"Answer","text":"Online classes run in Day and Night batches, while Physical Campus classes in Mian Channu run in Day and Evening lab batches."}}]}</script>
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/seo-adsense.js" defer></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+        <div data-site-logo-wrap="1" class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center overflow-hidden shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface leading-tight">The Grapes Institute</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">IT &amp; E-Commerce • Mian Channu</span>
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">Programs</a>
+        <a href="../about-faculty/AboutFaculty.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">About &amp; Faculty</a>
+        <a href="#blog" class="font-label text-label-lg text-light-primary">Resources &amp; News</a>
+        <a href="#faq" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">FAQ</a>
+        <a href="#contact" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">اردو</span>
+        </button>
+        <a href="../admissions-registration/AdmissionsRegistration.html" class="inline-flex items-center justify-center px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Blog, Educational Resources & News -->
+    <section id="blog" class="py-section border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-i18n="resHeading" class="font-headline text-headline-lg text-light-on-surface">Educational Resources &amp; Announcements</h1>
+          <p class="text-body-lg text-light-on-surface-variant">Guides, batch schedules, and official announcements published by institute administrators.</p>
+        </div>
+
+        <div id="publicAnnouncementsList" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Announcement</span>
+              <h2 class="font-title text-title-lg text-light-on-surface mt-2">Online &amp; Physical Batch Timings</h2>
+              <p class="text-body-md text-light-on-surface-variant mt-1">Online classes operate in Day and Night slots; Physical classes at Mian Channu run in Day and Evening slots.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Admin Published</span>
+          </article>
+          <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">E-Commerce Guide</span>
+              <h2 class="font-title text-title-lg text-light-on-surface mt-2">Preparing for Amazon &amp; Daraz Seller Labs</h2>
+              <p class="text-body-md text-light-on-surface-variant mt-1">Checklist of laptop requirements, marketplace verification basics, and downloadable course notes.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Resource Article</span>
+          </article>
+          <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Policy</span>
+              <h2 class="font-title text-title-lg text-light-on-surface mt-2">How Static Student &amp; Agent IDs Work</h2>
+              <p class="text-body-md text-light-on-surface-variant mt-1">Your permanent ID is issued only after CNIC or Bay-Form verification and doubles as your referral code.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Verification Guide</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section id="faq" class="py-section">
+      <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg text-light-on-surface">Frequently Asked Questions</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details open class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Why are course fees not hard-coded on the website?</summary>
+            <p class="text-body-md text-light-on-surface-variant mt-2">Every course supports flexible admin-configured pricing packages managed directly in the Administrator Control Centre so temporary promotions and batch fees stay accurate.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">What identity documents are required for admission?</summary>
+            <p class="text-body-md text-light-on-surface-variant mt-2">Applicants provide a photograph plus either CNIC (front and back) or Bay-Form (single side). Documents are stored privately and never exposed publicly.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">How does the Agent Startup Offer work?</summary>
+            <p class="text-body-md text-light-on-surface-variant mt-2">The proposed startup offer includes a monthly target of 4+ valid admissions, 5.00% commission on referred students&#39; first-month fees, and Rs. 10,000 monthly salary, all subject to admin verification and configurable rules.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Newsletter & Mian Channu Location -->
+    <section id="contact" class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Mian Channu Campus &amp; Direct Contacts</h2>
+          <p class="text-body-md text-light-on-surface-variant">Reach out for physical campus visits, online batch enrollment, or agent onboarding:</p>
+          <div class="flex flex-col gap-gutter-xs font-mono text-mono-md text-light-primary tabular-nums">
+            <div>03309996272 – M Awais</div>
+            <div>03048094651 – Rana Shawal</div>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant">Schedules: Online (Day &amp; Night) • Physical (Day &amp; Evening)</p>
+        </div>
+
+        <div class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Newsletter &amp; Batch Alerts</h2>
+          <p class="text-body-md text-light-on-surface-variant">Receive upcoming batch dates and scholarship announcements from The Grapes Institute.</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="newsletterEmail" type="email" required placeholder="Enter your email address" class="flex-1 px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Subscribe</button>
+          </form>
+          <div id="newsSuccess" class="hidden text-body-md text-success">Subscribed to institute batch alerts.</div>
+        </div>
+
+        <div class="lg:col-span-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Send Direct Inquiry to Administration</h2>
+            <p class="text-body-md text-light-on-surface-variant">Questions about admissions, scholarships, agent partnerships, or campus timings? Message our Mian Channu office directly.</p>
+          </div>
+          <form id="contactInquiryForm" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Your Full Name *</span>
+              <input id="contactName" type="text" required placeholder="e.g., Bilal Ahmed" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Email Address *</span>
+              <input id="contactEmail" type="email" required placeholder="you@example.com" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Phone / WhatsApp</span>
+              <input id="contactPhone" type="tel" placeholder="03XX-XXXXXXX" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Inquiry Topic</span>
+              <input id="contactSubject" type="text" required placeholder="e.g., Amazon FBA Night Batch Timings" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Message *</span>
+              <textarea id="contactMessage" rows="3" required placeholder="Write your message for institute administration..." class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div id="contactStatus" class="hidden text-body-md"></div>
+              <button type="submit" class="px-6 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">Submit Inquiry</button>
+            </div>
+          </form>
+        </div>
+        <div id="packPublicShowcase" class="lg:col-span-12"></div>
+        <div class="lg:col-span-12 flex flex-col gap-gutter-md">
+          <div id="adSlotInfeed" class="hidden"></div>
+          <h2 data-i18n="publicMediaHeading" class="font-headline text-headline-md text-light-on-surface">Public Media, Guides &amp; Brochures</h2>
+          <div id="publicMediaShowcaseGrid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+          <div id="publicYoutubeShowcase" class="hidden"></div>
+          <div id="adSlotFooter" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-6 mt-8 border-t border-light-outline-variant"><div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs"><span>© 2026 The Grapes Institute, Mian Channu</span><div data-social-links="1" class="flex flex-wrap gap-2 text-light-on-surface"></div><nav class="flex flex-wrap gap-4"><a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a><a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a><a href="../legal/Terms.html" class="hover:underline">Terms</a><a href="../legal/CookiePolicy.html" class="hover:underline">Cookies</a></nav></div></footer>
+
+
+</body></html>

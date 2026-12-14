@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Policy – The Grapes Institute of IT &amp; E-Commerce</title>
+  <meta name="description" content="Cookie Policy explaining essential session cookies, language preferences, and Google AdSense advertising cookies on The Grapes Institute." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="__APP_ORIGIN__/legal/CookiePolicy.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cookie Policy – The Grapes Institute" />
+  <meta property="og:description" content="Learn how essential portal cookies and advertising preferences work on The Grapes Institute." />
+  <meta property="og:url" content="__APP_ORIGIN__/legal/CookiePolicy.html" />
+  <meta name="twitter:card" content="summary" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Commissioner:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="/assets/js/seo-adsense.js" defer></script>
+</head>
+<body class="bg-[#FAF9F6] text-[#18181B] font-['Commissioner',sans-serif] min-h-screen flex flex-col">
+  <header class="bg-white border-b border-[#E4E2DC] sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="font-['Archivo',sans-serif] font-bold text-lg text-[#14213D]">The Grapes Institute</a>
+      <nav class="flex items-center gap-4 text-sm font-semibold">
+        <a href="../home/Home.html" class="hover:text-[#14213D]">Courses</a>
+        <a href="../about-faculty/AboutFaculty.html" class="hover:text-[#14213D]">About</a>
+        <a href="../resources-faq-contact/ResourcesFaqContact.html" class="hover:text-[#14213D]">Contact</a>
+        <a href="./PrivacyPolicy.html" class="hover:text-[#14213D]">Privacy</a>
+        <a href="./Terms.html" class="hover:text-[#14213D]">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12 flex-1 flex flex-col gap-6">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-[#5C244E]">Transparency &amp; Consent</span>
+      <h1 class="font-['Archivo',sans-serif] text-3xl font-bold text-[#14213D] mt-1">Cookie Policy</h1>
+      <p class="text-sm text-[#52525B] mt-2">Effective Date: December 2026 • The Grapes Institute of IT &amp; E-Commerce</p>
+    </div>
+
+    <section class="bg-white border border-[#E4E2DC] rounded-xl p-6 flex flex-col gap-3">
+      <h2 class="font-['Archivo',sans-serif] text-xl font-semibold text-[#14213D]">Essential Security Cookies</h2>
+      <p class="text-sm leading-relaxed text-[#52525B]">We use strictly necessary HttpOnly, Secure session cookies (`tgi_session`) when you sign in to Student, Agent, or Administrator portals. These cookies keep your session authenticated and cannot be read by client scripts.</p>
+    </section>
+
+    <section class="bg-white border border-[#E4E2DC] rounded-xl p-6 flex flex-col gap-3">
+      <h2 class="font-['Archivo',sans-serif] text-xl font-semibold text-[#14213D]">Advertising &amp; Analytics Cookies</h2>
+      <p class="text-sm leading-relaxed text-[#52525B]">When enabled on public informational pages, Google AdSense uses cookies to measure ad performance and serve relevant educational or technology advertisements. You can manage your consent choice at any time below.</p>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <button id="resetConsentBtn" type="button" class="px-4 py-2 rounded bg-[#14213D] text-white text-sm font-semibold">Manage Cookie Preferences</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#18181B] text-[#FAF9F6] py-8 border-t border-[#E4E2DC]">
+    <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4 text-sm">
+      <span>© 2026 The Grapes Institute of IT &amp; E-Commerce, Mian Channu</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="./PoliciesCentre.html" class="hover:underline">Policies Centre</a>
+        <a href="./PrivacyPolicy.html" class="hover:underline">Privacy Policy</a>
+        <a href="./Terms.html" class="hover:underline">Terms &amp; Conditions</a>
+        <a href="./CookiePolicy.html" class="underline">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('resetConsentBtn')?.addEventListener('click', () => {
+      try { localStorage.removeItem('tgi_cookie_consent'); } catch {}
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>

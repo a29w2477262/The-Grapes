@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — The Grapes Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/teacher-health-ui.js" defer></script>
+  <script src="/assets/js/tgi-recruitment-hero-media.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Sidebar Rail -->
+  <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-e border-light-outline-variant min-h-[1024px] hidden md:flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm px-2">
+        <div data-site-logo-wrap class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <div>
+          <div class="font-title text-title-md text-light-on-surface leading-tight">The Grapes</div>
+          <div class="font-label text-label-sm text-light-on-surface-variant">Student Portal</div>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Student Navigation">
+        <button type="button" data-tab="overview" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-tab="learning" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Courses &amp; Notes</span>
+        </button>
+        <button type="button" data-tab="lectures" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+          <span>Lectures &amp; Media</span>
+        </button>
+        <button type="button" data-tab="upcoming" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_upcoming</span>
+          <span>Upcoming Batches</span>
+        </button>
+        <button type="button" data-tab="jobs" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
+          <span>Course Jobs</span>
+        </button>
+        <button type="button" data-tab="certificates" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+          <span>Certificates</span>
+        </button>
+        <button type="button" data-tab="referrals" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
+          <span>Credits, Hourly &amp; Share</span>
+        </button>
+        <button type="button" data-tab="finance" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payments &amp; Ledger</span>
+        </button>
+        <button type="button" data-tab="tickets" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          <span>Support Tickets</span>
+        </button>
+        <button type="button" data-tab="profile" class="tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>Profile &amp; Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Static Student ID / Referral</span>
+      <span id="stuSidebarId" class="font-mono text-mono-md text-light-primary">TGI-STU-1042</span>
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="self-start inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">CNIC Verified</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 id="stuHeaderName" data-i18n="portalHeading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Welcome, Student</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Static ID: <span id="stuHeaderId" class="font-mono text-mono-md text-light-primary">—</span></p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">اردو</span>
+        </button>
+        <a href="../home/Home.html" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">Public Site</a>
+        <button type="button" data-logout="1" class="px-3.5 py-2 rounded bg-light-error-container text-light-on-error-container font-label text-label-lg">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Top Metrics Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Enrolled Courses</span>
+          <span id="stuMetricCourses" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span id="stuMetricCoursesSub" class="text-body-md text-light-secondary">Loading batches...</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Assignment Progress</span>
+          <span id="stuMetricAssignments" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span id="stuMetricAssignmentsSub" class="text-body-md text-light-on-surface-variant">Modules &amp; submissions</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Referral Credits &amp; PKR</span>
+          <span id="stuMetricCredits" class="font-headline text-headline-md text-light-primary tabular-nums">—</span>
+          <span id="stuMetricCreditsSub" class="text-body-md text-light-on-surface-variant">1 Credit = Rs. 10 (Admin Rate)</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Issued Certificates</span>
+          <span id="stuMetricCerts" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          <span class="text-body-md text-success">Public QR / Code Ready</span>
+        </article>
+      </div>
+
+      <!-- Tab Panel: Overview -->
+      <section id="panel-overview" class="tab-panel flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+            <div class="flex items-center gap-2">
+              <h2 class="font-title text-title-lg text-light-on-surface">Performance, Info-Required &amp; Inquiry Alerts</h2>
+              <span id="stuNotifBadge" class="hidden px-2 py-0.5 rounded-full bg-warning text-white font-label text-[11px] tabular-nums">0</span>
+            </div>
+            <button id="stuMarkAllReadBtn" type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Mark All Read</button>
+          </div>
+          <div id="stuNotificationsList" class="flex flex-col gap-2">
+            <div class="text-body-md text-light-on-surface-variant">Checking notifications...</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Enrolled Batches (Pause / Resume with Credits)</h2>
+            <div id="stuEnrolledBatchesList" class="flex flex-col gap-2">
+              <div class="py-3 text-body-md text-light-on-surface-variant">Loading your enrolled courses...</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Institute Announcements</h2>
+            <div id="stuAnnouncementsList" class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading notices...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course & Lecture Rating Submission -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Rate Your Course &amp; Lectures</h2>
+              <p class="text-body-md text-light-on-surface-variant">Share your star rating and feedback for enrolled batches. Verified ratings appear on the public catalogue after admin review.</p>
+            </div>
+            <span id="stuRatingBadge" class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">Selected: 5 / 5 ★</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+            <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Enrolled Course</span>
+              <select id="stuRateCourseSelect" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="1">AMAZON — Standard Lab</option>
+              </select>
+            </label>
+            <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Your Star Rating</span>
+              <div id="stuStarGroup" class="flex items-center gap-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant" role="radiogroup" aria-label="Course star rating">
+                <button type="button" data-star="1" class="stu-star-btn text-warning" aria-label="1 star"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+                <button type="button" data-star="2" class="stu-star-btn text-warning" aria-label="2 stars"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+                <button type="button" data-star="3" class="stu-star-btn text-warning" aria-label="3 stars"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+                <button type="button" data-star="4" class="stu-star-btn text-warning" aria-label="4 stars"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+                <button type="button" data-star="5" class="stu-star-btn text-warning" aria-label="5 stars"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></button>
+              </div>
+            </div>
+            <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Short Review (Optional)</span>
+              <input id="stuReviewInput" type="text" placeholder="e.g., Great practical labs" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <div class="md:col-span-2">
+              <button id="submitRatingBtn" type="button" class="w-full px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Submit</button>
+            </div>
+          </div>
+          <p id="ratingSubmittedMsg" class="hidden text-body-md text-success">Thank you! Your course rating has been submitted for admin review.</p>
+        </div>
+
+        <!-- Course Selection, View Packages & Briefing Videos -->
+        <div id="stuCourseCatalogueMount" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Tab Panel: Courses & Notes -->
+      <section id="panel-learning" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Course Modules, Notes &amp; Assignment Uploads</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Module</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Notes</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Assignment Status</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody id="stuModulesTbody" class="divide-y divide-light-outline-variant">
+                <tr><td colspan="4" class="px-4 py-3 text-body-md text-light-on-surface-variant">Loading modules &amp; assignments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="packStudentAcademicsMount" class="flex flex-col gap-gutter-md"></div>
+        <div id="teacherFeedbackStudentMount" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Tab Panel: Recorded Lectures & Watch History -->
+      <section id="panel-lectures" class="tab-panel hidden flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Recorded Lecture Player &amp; Watch History</h2>
+              <p class="text-body-md text-light-on-surface-variant">Stream or download lectures according to admin-configured permissions for your batch.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Watch Access: Live</span>
+          </div>
+
+          <div id="stuFeaturedLectureBox" class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[40px] text-light-inverse-primary" aria-hidden="true">play_circle</span>
+              <div>
+                <div id="stuFeatLecTitle" class="font-title text-title-md">Select a recorded lecture below</div>
+                <div id="stuFeatLecSub" class="text-body-md opacity-80">Progress is tracked automatically per student account</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="stuFeatWatchBtn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Mark +10m Watched</button>
+            </div>
+          </div>
+
+          <h3 class="font-title text-title-md text-light-on-surface">Enrolled Batch Lectures</h3>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Lecture</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Progress &amp; Course</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stuLecturesTbody" class="divide-y divide-light-outline-variant">
+                <tr><td colspan="3" class="px-4 py-3 text-body-md text-light-on-surface-variant">Loading recorded lectures...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="font-title text-title-md text-light-on-surface pt-2">Course Media Library (Videos, Photos, PDFs &amp; Brochures)</h3>
+          <div id="stuMediaLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Upcoming Courses & Batches -->
+      <section id="panel-upcoming" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Upcoming Courses &amp; Scheduled Batches (Advance Seat Booking)</h2>
+          <p class="text-body-md text-light-on-surface-variant">Book your seat in advance for upcoming Online (Day/Night) and Physical Mian Channu (Day/Evening) batches.</p>
+          <div id="stuUpcomingBatchesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading upcoming batches...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Course-Matched Job Opportunities -->
+      <section id="panel-jobs" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Course-Matched Job &amp; Internship Opportunities</h2>
+          <p class="text-body-md text-light-on-surface-variant">Opportunities matched directly to your enrolled programs, plus remote digital careers.</p>
+          <div id="stuJobsList" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Certificates -->
+      <section id="panel-certificates" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Verified Institute Certificates</h2>
+          <div id="stuCertificatesList" class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading verified certificates...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Referrals, Hourly Usage, Instant P2P Sharing & Withdrawal -->
+      <section id="panel-referrals" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface">Credit Wallet, Withdrawal &amp; Course Fee Offset</h2>
+            <span id="stuMinWithdrawBadge" class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">Min Withdraw: 500 Cr</span>
+          </div>
+          <p id="stuRefSummaryText" class="text-body-md text-light-on-surface-variant">Loading wallet &amp; Static ID...</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm items-end p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Withdraw Credits</span>
+              <input id="stuWithdrawCreditsInput" type="number" min="1" placeholder="e.g., 500" class="px-3 py-2 rounded bg-white border border-light-outline-variant font-mono text-mono-md">
+              <div id="stuWithdrawPkrPreview" class="text-[12px] font-mono text-light-primary">= Rs. 0 PKR at live rate</div>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Payout Account (JazzCash / EasyPaisa / IBAN)</span>
+              <input id="stuWithdrawDetailsInput" type="text" placeholder="e.g., JazzCash 03001234567" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md">
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button id="stuWithdrawBtn" type="button" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Withdraw Credits</button>
+              <a id="stuApplyCreditsBtn" href="../fee-checkout/FeeCheckout.html" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Apply to Fee</a>
+            </div>
+          </div>
+          <p id="stuWithdrawMsg" class="hidden text-body-md"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <!-- Hourly Credit Usage -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-title text-title-md text-light-on-surface">Hourly Lab / Mentoring Credit Usage</h3>
+              <span id="stuHourlyRateText" class="font-mono text-[12px] text-light-primary">5 Cr / Hour</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <select id="stuHourlyCourseSelect" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></select>
+              <input id="stuHourlyHoursInput" type="number" min="0.5" step="0.5" value="1" placeholder="Hours" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="stuHourlyNoteInput" type="text" placeholder="Session topic or lab note (optional)" class="flex-1 min-w-[160px] px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <button id="stuHourlyUseBtn" type="button" class="px-4 py-2 rounded bg-light-primary text-white font-label text-label-sm">Log Hourly Usage</button>
+            </div>
+            <p id="stuHourlyMsg" class="hidden text-body-md"></p>
+          </div>
+
+          <!-- Instant P2P Credit Sharing -->
+          <form id="stuShareCreditsForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Share Credits with Another Student (Instant)</h3>
+            <p class="text-body-md text-light-on-surface-variant">Transfers settle immediately without admin approval.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <input id="stuShareRecipientInput" type="text" required placeholder="Recipient Static ID or Email" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+              <input id="stuShareCreditsInput" type="number" min="1" required placeholder="Credits to Send" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="stuShareNoteInput" type="text" placeholder="Optional note" class="flex-1 min-w-[160px] px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Send Credits Now</button>
+            </div>
+            <p id="stuShareMsg" class="hidden text-body-md"></p>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Top-Up Student Credits</h3>
+            <p class="text-body-md text-light-on-surface-variant">Add Credits via JazzCash, Easypaisa, or Meezan Bank for upcoming batch fees.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <select id="stuTopupAmountSelect" aria-label="Student top-up amount" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+                <option value="1000">Rs. 1,000 → 100 Credits</option>
+                <option value="2500">Rs. 2,500 → 250 Credits</option>
+                <option value="5000">Rs. 5,000 → 500 Credits</option>
+              </select>
+              <select id="stuTopupMethodSelect" aria-label="Student payment method" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="2">JazzCash</option>
+                <option value="3">Easypaisa</option>
+                <option value="1">Meezan Bank IBAN</option>
+              </select>
+            </div>
+            <div id="stuTopupMethodInfoCard" class="hidden p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5 flex-1 min-w-[180px]">
+                <div id="stuTopupPmTitle" class="font-label text-label-sm text-light-secondary"></div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="stuTopupPmNumber" class="font-mono text-[12px] text-light-primary"></span>
+                  <button id="stuTopupCopyBtn" type="button" class="px-2 py-0.5 rounded border border-light-outline-variant bg-white text-[11px] font-label">Copy</button>
+                </div>
+                <p id="stuTopupPmInstructions" class="text-[12px] text-light-on-surface-variant"></p>
+              </div>
+              <div id="stuTopupQrWrap" class="hidden p-1.5 rounded bg-white border border-light-outline-variant shrink-0">
+                <img id="stuTopupQrImg" src="" alt="Top-Up QR Code" class="w-24 h-24 object-contain">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input id="stuTopupTidInput" type="text" placeholder="Transaction Ref / TID" class="flex-1 min-w-[160px] px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+              <button id="stuTopupBtn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Submit Top-Up</button>
+            </div>
+            <p id="stuTopupMsg" class="hidden text-body-md"></p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Redeem Admin Referral / Promo Code</h3>
+            <p class="text-body-md text-light-on-surface-variant">Enter an admin-issued code (e.g., <span class="font-mono text-mono-md text-light-primary">TGI-FREE-STU26</span>) to claim bonus credits.</p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input id="stuRedeemCodeInput" type="text" placeholder="e.g., TGI-FREE-STU26" class="flex-1 min-w-[160px] px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+              <button id="stuRedeemBtn" type="button" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Redeem Code</button>
+            </div>
+            <p id="stuRedeemMsg" class="hidden text-body-md"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Finance -->
+      <section id="panel-finance" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Payments, Top-Ups &amp; Fee History</h2>
+              <p class="text-body-md text-light-on-surface-variant">All fee charges, credit conversions, and receipts are logged with admin verification.</p>
+            </div>
+            <a href="../fee-checkout/FeeCheckout.html" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Pay Fee / Upload Receipt</a>
+          </div>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Tx ID</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Type / Reference</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Credits</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Amount</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody id="stuFinanceTbody" class="divide-y divide-light-outline-variant">
+                <tr><td colspan="5" class="px-4 py-3 text-body-md text-light-on-surface-variant">Loading transaction history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="packStudentFinanceMount" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Tab Panel: Support Tickets -->
+      <section id="panel-tickets" class="tab-panel hidden flex-col gap-gutter-md">
+        <form id="stuTicketForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Open Support Ticket / Respond to Inquiry</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <input id="stuTicketSubject" type="text" required placeholder="Subject" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <select id="stuTicketCategory" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="GENERAL">GENERAL</option>
+              <option value="BILLING">BILLING</option>
+              <option value="ACADEMIC">ACADEMIC</option>
+              <option value="VERIFICATION">VERIFICATION</option>
+            </select>
+            <select id="stuTicketPriority" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="NORMAL">NORMAL</option>
+              <option value="HIGH">HIGH</option>
+              <option value="URGENT">URGENT</option>
+            </select>
+          </div>
+          <textarea id="stuTicketBody" rows="3" required placeholder="Describe your question or provide requested details..." class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-white font-label text-label-sm">Submit Support Ticket</button>
+            <p id="stuTicketMsg" class="hidden text-body-md"></p>
+          </div>
+        </form>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">My Support Tickets</h3>
+          <div id="stuTicketsList" class="flex flex-col gap-3"></div>
+        </div>
+      </section>
+
+      <!-- Tab Panel: Profile & Settings -->
+      <section id="panel-profile" class="tab-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Student Profile &amp; Contact Settings</h2>
+              <p class="text-body-md text-light-on-surface-variant">Static Student ID <span id="stuProfileStaticId" class="font-mono text-mono-md text-light-primary">—</span> • Identity verified.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">CNIC Verified</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Full Name</span>
+              <input id="stuProfileFullName" type="text" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">WhatsApp / Phone</span>
+              <input id="stuProfilePhone" type="tel" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">City</span>
+              <input id="stuProfileCity" type="text" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Street Address</span>
+              <input id="stuProfileAddress" type="text" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="stuSaveProfileBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Profile Settings</button>
+            <span id="stuProfileMsg" class="hidden text-body-md"></span>
+          </div>
+        </div>
+
+        <!-- Two-Step Verification (2FA) Control -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Two-Step Verification (2FA)</h3>
+              <p class="text-body-md text-light-on-surface-variant">Turn Two-Step Verification ON or OFF and pick your preferred OTP channel for logins.</p>
+            </div>
+            <span id="twoFactorStatusBadge" class="px-3 py-1 rounded-full bg-light-surface-container-high font-label text-label-sm">2FA: OFF</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-center">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input id="twoFactorToggleChk" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-lg text-light-on-surface">Enable Two-Step Verification on Login</span>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Verification Channel</span>
+              <select id="twoFactorChannelSelect" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="EMAIL">Email OTP</option>
+                <option value="PHONE">Phone (SMS) OTP</option>
+                <option value="WHATSAPP">WhatsApp OTP</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="saveTwoFactorBtn" type="button" class="px-5 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Save 2FA Settings</button>
+            <span id="twoFactorMsg" class="hidden text-body-md"></span>
+          </div>
+        </div>
+        <div id="packStudentGuardianMount" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".tab-nav").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-nav").forEach(b => {
+          b.className = "tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start";
+        });
+        btn.className = "tab-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start";
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("panel-" + target).classList.remove("hidden");
+      });
+    });
+
+    document.querySelectorAll(".stu-star-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = Number(btn.getAttribute("data-star"));
+        document.getElementById("stuRatingBadge").textContent = `Selected: ${val} / 5 ★`;
+        document.querySelectorAll(".stu-star-btn").forEach(b => {
+          const bVal = Number(b.getAttribute("data-star"));
+          const icon = b.querySelector(".material-symbols-outlined");
+          if (bVal <= val) {
+            b.className = "stu-star-btn text-warning";
+            icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            b.className = "stu-star-btn text-light-outline";
+            icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

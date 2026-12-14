@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About, Faculty &amp; Scholarships — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="description" content="Meet instructors M Awais and Rana Shawal, scholarships, and career pathways at The Grapes Institute Mian Channu." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__APP_ORIGIN__/about-faculty/AboutFaculty.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/about-faculty/AboutFaculty.html" />
+  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/about-faculty/AboutFaculty.html" />
+  <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/about-faculty/AboutFaculty.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About &amp; Faculty – The Grapes Institute Mian Channu" />
+  <meta property="og:description" content="Meet instructors M Awais and Rana Shawal, scholarships, and career pathways at The Grapes Institute Mian Channu." />
+  <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
+  <meta property="og:url" content="__APP_ORIGIN__/about-faculty/AboutFaculty.html" />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About &amp; Faculty – The Grapes Institute Mian Channu" />
+  <meta name="twitter:description" content="Meet instructors M Awais and Rana Shawal, scholarships, and career pathways at The Grapes Institute Mian Channu." />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/seo-adsense.js" defer></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+    <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-1 text-light-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span>Home</span>
+    </a>
+    <span class="font-title text-title-md text-light-on-surface">About &amp; Faculty</span>
+    <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">اردو</button>
+  </header>
+
+  <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h1 data-i18n="aboutHeading" class="font-headline text-headline-lg-mobile text-light-on-surface">The Grapes Institute, Mian Channu</h1>
+      <p class="text-body-md text-light-on-surface-variant">Practical IT, software, and international e-commerce marketplace training on Online (Day/Night) and Physical (Day/Evening) schedules.</p>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <img src="/assets/images/course_ecommerce.jpg" alt="E-Commerce lab" class="w-full h-28 object-cover rounded border border-light-outline-variant">
+        <img src="/assets/images/course_programming_it.jpg" alt="Coding studio" class="w-full h-28 object-cover rounded border border-light-outline-variant">
+      </div>
+    </section>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-light-on-surface">Faculty &amp; Mentors</h2>
+      <div id="facultyDirectoryGrid" class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-secondary">E-Commerce &amp; Marketplaces</span>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="font-title text-title-md text-light-on-surface">M Awais</div>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm font-semibold tabular-nums">★ 4.9 (412)</span>
+          </div>
+          <div class="font-mono text-mono-md text-light-primary tabular-nums">03309996272</div>
+        </div>
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-secondary">IT, Admissions &amp; Digital Skills</span>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="font-title text-title-md text-light-on-surface">Rana Shawal</div>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm font-semibold tabular-nums">★ 4.9 (368)</span>
+          </div>
+          <div class="font-mono text-mono-md text-light-primary tabular-nums">03048094651</div>
+        </div>
+      </div>
+      <div id="publicCourseReviewsGrid" class="flex flex-col gap-gutter-xs">
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-light-primary">TGI-STU-1042</span>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm font-semibold">5.0 ★ • AMAZON</span>
+          </div>
+          <p class="text-body-md text-light-on-surface">&#34;Practical FBA lab &amp; live sourcing guidance.&#34;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-light-on-surface">Scholarships &amp; Agent Pathways</h2>
+      <p class="text-body-md text-light-on-surface-variant">Merit fee concessions and Referral Credit conversions are configured by institute administration.</p>
+      <a href="../admissions-registration-mobile/AdmissionsRegistrationMobile.html" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-center">Apply Now</a>
+      <div data-social-links="1" class="flex flex-wrap gap-2 pt-2"></div>
+    </section>
+    <div id="adSlotFooter" class="hidden"></div>
+  </main>
+
+
+</body></html>

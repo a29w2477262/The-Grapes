@@ -1,0 +1,1359 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Grapes Institute of IT &amp; E-Commerce — Mian Channu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="description" content="Train in Amazon, Shopify, Web Development, Python, SEO &amp; IT Foundations in Mian Channu. Flexible Online Day/Night and Physical Day/Evening batches." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" media="only screen and (max-width: 640px)" href="__APP_ORIGIN__/home-mobile/HomeMobile.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Grapes Institute of IT &amp; E-Commerce – Mian Channu" />
+  <meta property="og:description" content="Train in Amazon, Shopify, Web Development, Python, SEO &amp; IT Foundations in Mian Channu. Flexible Online Day/Night and Physical Day/Evening batches." />
+  <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
+  <meta property="og:url" content="__APP_ORIGIN__/home/Home.html" />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Grapes Institute of IT &amp; E-Commerce – Mian Channu" />
+  <meta name="twitter:description" content="Train in Amazon, Shopify, Web Development, Python, SEO &amp; IT Foundations in Mian Channu. Flexible Online Day/Night and Physical Day/Evening batches." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["EducationalOrganization","LocalBusiness"],"name":"The Grapes Institute of IT & E-Commerce","alternateName":"دی گریپس انسٹی ٹیوٹ آف آئی ٹی اینڈ ای کامرس","url":"__APP_ORIGIN__/home/Home.html","description":"Practical IT, Software Development, Digital Marketing, and E-Commerce training institute in Mian Channu, Punjab, Pakistan.","address":{"@type":"PostalAddress","addressLocality":"Mian Channu","addressRegion":"Punjab","addressCountry":"PK"},"contactPoint":[{"@type":"ContactPoint","telephone":"+92-330-9996272","contactType":"admissions","name":"M Awais"},{"@type":"ContactPoint","telephone":"+92-304-8094651","contactType":"academic support","name":"Rana Shawal"}],"sameAs":["__APP_ORIGIN__/about-faculty/AboutFaculty.html","__APP_ORIGIN__/resources-faq-contact/ResourcesFaqContact.html"]}</script>
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/seo-adsense.js" defer></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/tgi-recruitment-hero-media.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Contact Strip (Admin-Customizable) -->
+  <div id="topUtilityBar" class="bg-light-primary text-light-on-primary py-2 px-gutter-lg border-b border-light-primary-container">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-1.5 text-label-sm font-label">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+          <span id="topbarAddressText" data-i18n="campus" data-design-text-token="label-sm">Mian Channu Campus — Online &amp; Physical Classes</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-label-sm font-label tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+          <span id="topbarPhonesWrap" data-design-text-token="label-sm"><span id="topbarPhonePrimary">03309996272 – M Awais</span> | <span id="topbarPhoneSecondary">03048094651 – Rana Shawal</span></span>
+        </span>
+        <a id="topbarEmailLink" href="mailto:admissions@thegrapesinstitute.pk" class="hidden md:inline-flex items-center gap-1 text-label-sm font-label hover:underline">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">mail</span>
+          <span id="topbarEmailText">admissions@thegrapesinstitute.pk</span>
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="topbarScheduleText" data-i18n="batches" data-design-text-token="label-sm" class="text-label-sm font-label opacity-90">Online: Day &amp; Night • Physical: Day &amp; Evening</span>
+        <a id="topbarNoticeLink" href="../admissions-registration/AdmissionsRegistration.html" class="hidden px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-label-sm font-label"></a>
+        <a id="topbarWhatsappLink" href="https://wa.me/923309996272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success text-on-success text-label-sm font-label hover:opacity-90">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chat</span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div data-site-logo-wrap="1" class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center overflow-hidden shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-i18n="brandTitle" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">The Grapes Institute</span>
+          <span data-i18n="brandSub" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">IT &amp; E-Commerce • Mian Channu</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#programs" data-i18n="navPrograms" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Programs</a>
+        <a href="#admissions" data-i18n="navAdmissions" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Admissions</a>
+        <a href="#schedules" data-i18n="navSchedules" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Schedules</a>
+        <a href="#portals" data-i18n="navPortals" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Portals</a>
+        <a href="#contact" data-i18n="navContact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-with-icon -->
+        <button id="langToggleBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="langToggleLabel" data-design-text-token="label-lg">اردو</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-i18n="portalLogin" data-design-text-token="label-lg">Portal Login</span>
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../admissions-registration/AdmissionsRegistration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span data-i18n="applyBtn" data-design-text-token="label-lg">Apply Now</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">verified</span>
+            <span data-i18n="heroBadge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mian Channu • Practical IT &amp; E-Commerce Training</span>
+          </div>
+
+          <h1 data-i18n="heroTitle" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Build Real Digital, E-Commerce &amp; Software Skills
+          </h1>
+
+          <p data-i18n="heroSubtitle" data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches. Verified Student &amp; Agent Static IDs issued upon admission approval.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="../admissions-registration/AdmissionsRegistration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-i18n="heroPrimaryCta" data-design-text-token="label-lg">Start Admission Application</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#programs" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-i18n="heroSecondaryCta" data-design-text-token="label-lg">Browse 20 Courses</span>
+            </a>
+          </div>
+
+          <!-- Schedule & Mode Summary Strip -->
+          <div id="schedules" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">laptop_mac</span>
+              <div>
+                <h2 data-i18n="onlineModeTitle" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Online Classes</h2>
+                <p data-i18n="onlineModeDesc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Day &amp; Night live interactive batches</p>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">apartment</span>
+              <div>
+                <h2 data-i18n="physicalModeTitle" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Physical Campus</h2>
+                <p data-i18n="physicalModeDesc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Day &amp; Evening lab sessions in Mian Channu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img src="/assets/images/campus_lab.jpg" alt="Students training in The Grapes Institute computer lab in Mian Channu" class="w-full h-[380px] object-cover">
+            <div class="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">badge</span>
+                <span data-i18n="heroCaption" data-design-text-token="body-md" class="text-body-md text-light-on-surface">Admin-verified CNIC / Bay-Form admissions &amp; static IDs</span>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span data-i18n="admissionsOpenBadge" data-design-text-token="label-sm">Admissions Open</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-gutter-lg pt-gutter-md">
+      <div id="adSlotHeader" class="hidden"></div>
+    </div>
+
+    <!-- Searchable & Filterable 20-Course Catalogue -->
+    <section id="programs" class="py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-i18n="catalogueTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Course &amp; Program Catalogue</h2>
+            <p data-i18n="catalogueSub" data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant max-w-prose">
+              All institute programs with flexible admin-configured tiers, benefits, and single-line feature comparisons—select any course to inspect offers.
+            </p>
+          </div>
+          <div class="w-full md:w-80">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="sr-only">Search courses</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="courseSearchInput" type="search" placeholder="Search Amazon, Python, SEO..." class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Course Categories">
+          <button type="button" data-category="all" class="cat-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">All (20)</button>
+          <button type="button" data-category="ecommerce" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">E-Commerce Marketplaces (6)</button>
+          <button type="button" data-category="digital" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Digital Skills &amp; Trading (6)</button>
+          <button type="button" data-category="programming" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">Programming &amp; Web (4)</button>
+          <button type="button" data-category="it" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">IT &amp; Foundational Certificates (4)</button>
+        </div>
+
+        <div id="adSlotInfeed" class="hidden"></div>
+
+        <!-- Course Grid -->
+        <div id="courseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="AMAZON course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">storefront</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AMAZON</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Private label, wholesale FBA, product hunting, sourcing, and Seller Central operations.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <button type="button" class="open-course-btn shrink-0 px-2.5 py-1 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm whitespace-nowrap hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="EBAY course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">shopping_bag</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">EBAY</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">eBay account management, product listing optimization, dropshipping compliance, and order fulfillment.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="SHOPIFY course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">shopping_cart</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SHOPIFY</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Storefront setup, theme customization, payment gateways, and conversion-focused product pages.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="ETSY course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">palette</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ETSY</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Handmade, digital, and print-on-demand Etsy shop creation, SEO tags, and international shipping.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="WALMART course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">local_mall</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">WALMART</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Walmart Marketplace seller onboarding, catalog compliance, and WFS fulfillment workflows.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_ecommerce.jpg" alt="DARAZ SELLER course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">E-Commerce</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">local_shipping</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">DARAZ SELLER</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Local Pakistani e-commerce selling on Daraz, FBD inventory, campaigns, and store growth.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="WEB DESIGNING course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Programming &amp; Web</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">design_services</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">WEB DESIGNING</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Responsive UI layout, HTML5, CSS3, Tailwind, and accessible interface systems.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_digital_marketing.jpg" alt="SEARCH ENGINE OPTIMIZATION (SEO) course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">travel_explore</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SEARCH ENGINE OPTIMIZATION (SEO)</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Technical SEO, keyword research, on-page structure, and organic search growth.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_digital_marketing.jpg" alt="GRAPHICS DESIGNING course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">brush</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">GRAPHICS DESIGNING</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Brand identity, social media creatives, print layouts, and visual communication tools.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_creative_video.jpg" alt="YOUTUBE AUTOMATION course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">smart_display</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">YOUTUBE AUTOMATION</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Niche research, script workflows, voiceover, editing pipelines, and channel monetization.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_creative_video.jpg" alt="FOREX TRADING course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">candlestick_chart</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">FOREX TRADING</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Market structure, risk management, technical analysis, and disciplined trading fundamentals.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_digital_marketing.jpg" alt="FREELANCING course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">work</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">FREELANCING</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Client acquisition, proposal writing, profile positioning, and international payment workflows.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_digital_marketing.jpg" alt="DIGITAL MARKETING course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Digital Skills</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">campaign</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">DIGITAL MARKETING</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Meta Ads, Google Ads, funnel strategy, analytics, and ROI tracking.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="PYTHON course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Programming &amp; Web</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">code</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PYTHON</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Core Python syntax, data structures, automation scripts, and backend fundamentals.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="C/C++ LANGUAGE course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Programming &amp; Web</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">terminal</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">C/C++ LANGUAGE</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Structured programming, pointers, memory management, and object-oriented C++.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="WEB DEVELOPMENT course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">Programming &amp; Web</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">developer_mode</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">WEB DEVELOPMENT</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Full-stack web applications, databases, REST APIs, and production deployment.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="WINDOWS SERVER course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">IT &amp; Certificates</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">dns</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">WINDOWS SERVER</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Active Directory, group policy, DNS/DHCP, and enterprise Windows Server administration.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="O.M.C – OFFICE MANAGEMENT course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">IT &amp; Certificates</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">description</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">O.M.C – OFFICE MANAGEMENT</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">MS Word, Excel formulas, PowerPoint presentations, and professional office documentation.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="C.I.T – CERTIFICATE IN INFORMATION TECHNOLOGY course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">IT &amp; Certificates</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">computer</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">C.I.T – CERTIFICATE IN INFORMATION TECHNOLOGY</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">6-month foundational IT certificate covering operating systems, office tools, and web basics.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article><article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change">
+          <div>
+            <img src="/assets/images/course_programming_it.jpg" alt="DATA ENTRY – DATA ENTRY EXPERTISE course thumbnail" class="w-full h-36 object-cover border-b border-light-outline-variant">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary">IT &amp; Certificates</span>
+                <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">keyboard</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">DATA ENTRY – DATA ENTRY EXPERTISE</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">High-accuracy typing, spreadsheet cleaning, CRM entry, and freelance data operations.</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Dynamic Packages</span>
+            <button type="button" class="open-course-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">View Packages</button>
+          </footer>
+        </article></div>
+      </div>
+    </section>
+
+    <!-- Admissions & Role Portals Section -->
+    <section id="admissions" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 data-i18n="admTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Admissions &amp; Verification Process</h2>
+          <p data-i18n="admDesc" data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant max-w-prose">
+            Every student and agent submits verified identity documentation (CNIC front &amp; back, or single-side Bay-Form). Permanent Static IDs—which also serve as referral codes—are issued only after administrator review.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">edit_document</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Submit Form</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Select course, batch mode, and upload CNIC or Bay-Form.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-secondary text-[24px]" aria-hidden="true">fact_check</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Admin Review</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Duplicate identity check and document verification in private storage.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-[24px]" aria-hidden="true">badge</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Static ID Issued</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Receive permanent Student/Agent ID &amp; referral code.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="portals" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 data-i18n="portalsTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Unified Portal Access</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">One secure sign-in for all accounts—your workspace loads automatically based on your verified role.</p>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../login/Login.html" class="flex items-center justify-between p-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">login</span>
+                <div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md">Sign In to Institute Portal</div>
+                  <div data-design-text-token="body-md" class="text-body-md opacity-90">Students, Agents, Faculty &amp; Staff (Role-Routed)</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="../admissions-registration/AdmissionsRegistration.html" class="flex items-center justify-between p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">edit_document</span>
+                <div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Admission / Agent Application</div>
+                  <div data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">CNIC or Bay-Form upload for Static ID issuance</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="../certificate-verification/CertificateVerification.html" class="flex items-center justify-between p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">verified</span>
+                <div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Verify a Certificate</div>
+                  <div data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Public verification using non-sensitive code</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Seminars, Scholarships & Career Counselling Leads -->
+    <section class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+      <div id="packPublicShowcase" class="max-w-7xl mx-auto px-gutter-lg"></div>
+    </section>
+
+    <!-- Public Media, Demo Videos & Social Showcase -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <h2 data-i18n="publicMediaHeading" class="font-headline text-headline-md text-light-on-surface">Campus Media, Brochures &amp; Demos</h2>
+            <div id="publicMediaShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+          </div>
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 data-i18n="socialHeading" class="font-title text-title-lg text-light-on-surface">Connect on Social Media &amp; YouTube</h2>
+            <div id="publicYoutubeShowcase" class="hidden"></div>
+            <div data-social-links="1" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <div id="adSlotFooter" class="hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-light-inverse-surface text-light-inverse-on-surface py-gutter-xl border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-inverse-primary text-[24px]" aria-hidden="true">school</span>
+          <span id="footerBrandTitle" data-design-text-token="title-lg" class="font-title text-title-lg">The Grapes Institute</span>
+        </div>
+        <p id="footerAboutText" data-design-text-token="body-md" class="text-body-md opacity-90">
+          The Grapes Institute of IT &amp; E-Commerce, Mian Channu. Practical skills for local &amp; global digital careers.
+        </p>
+        <div data-social-links="1" class="flex flex-wrap gap-2 pt-1 text-light-on-surface"></div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md">Direct Contacts</h3>
+        <p id="footerPhone1" data-design-text-token="body-md" class="text-body-md tabular-nums">03309996272 – M Awais</p>
+        <p id="footerPhone2" data-design-text-token="body-md" class="text-body-md tabular-nums">03048094651 – Rana Shawal</p>
+        <p id="footerEmailText" data-design-text-token="body-md" class="text-body-md">admissions@thegrapesinstitute.pk</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md">Class Schedules</h3>
+        <p id="footerScheduleText" data-design-text-token="body-md" class="text-body-md">Online: Day &amp; Night • Physical: Day &amp; Evening</p>
+        <p id="footerAddressText" data-design-text-token="body-md" class="text-body-md opacity-90">Mian Channu Campus — Online &amp; Physical Classes</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-lg mt-gutter-lg pt-gutter-md border-t border-light-outline/30 flex flex-wrap items-center justify-between gap-gutter-sm text-body-md opacity-90">
+      <span id="footerCopyrightText">© 2026 The Grapes Institute of IT &amp; E-Commerce, Mian Channu</span>
+      <nav aria-label="Institutional &amp; Legal Links" class="flex flex-wrap items-center gap-gutter-md">
+        <a href="../about-faculty/AboutFaculty.html" class="hover:underline">About &amp; Faculty</a>
+        <a href="../resources-faq-contact/ResourcesFaqContact.html" class="hover:underline">Resources &amp; FAQ</a>
+        <a href="../certificate-verification/CertificateVerification.html" class="hover:underline">Verify Certificate</a>
+        <a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a>
+        <a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a>
+        <a href="../legal/Terms.html" class="hover:underline">Terms &amp; Conditions</a>
+        <a href="../legal/CookiePolicy.html" class="hover:underline">Cookie Policy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Course Detail, Benefits, Audience & Dynamic Pricing Tiers Modal / Full Page View -->
+  <div id="courseModal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle">
+    <div id="courseModalDialog" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex items-start gap-gutter-md min-w-0 flex-1">
+          <img id="modalCourseThumb" src="" alt="Course banner" class="hidden w-24 h-16 rounded-md object-cover border border-light-outline-variant shrink-0 bg-light-surface-container-low">
+          <div class="min-w-0">
+            <span id="modalCourseCategory" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase">Category</span>
+            <h3 id="modalCourseTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Course Title</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="toggleFullPagePackagesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_full</span>
+            <span id="toggleFullPageLabel">Full Page View</span>
+          </button>
+          <button id="closeModalBtn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="modalCourseDesc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant"></p>
+
+      <!-- Embedded Features & Policies Video Briefing -->
+      <div id="modalCourseVideoWrap"></div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label">Online: Day / Night</span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label">Physical: Day / Evening</span>
+        <span id="modalCourseCreditBadge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-container text-on-success-container text-label-sm font-mono tabular-nums">1 Cr = Rs. 10 PKR</span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-sm font-label">Pricing Controlled by Admin</span>
+      </div>
+
+      <!-- Course Benefits & Who This Course Is For -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div id="modalTargetAudienceBox" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <h4 data-i18n="modalTargetAudience" class="font-title text-title-md text-light-on-surface">Who This Course Is For</h4>
+          <p id="modalTargetAudienceText" class="text-body-md text-light-on-surface-variant"></p>
+        </div>
+        <div id="modalBenefitsBox" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <h4 data-i18n="modalCourseBenefits" class="font-title text-title-md text-light-on-surface">Course Benefits</h4>
+          <ul id="modalCourseBenefitsList" class="list-disc pl-5 text-body-md text-light-on-surface-variant flex flex-col gap-1"></ul>
+        </div>
+      </div>
+
+      <!-- Dynamic 1..N Admin-Configured Pricing & Offer Cards -->
+      <div>
+        <h4 data-i18n="modalPricingTiers" class="font-title text-title-md text-light-on-surface mb-2">Available Pricing Tiers &amp; Offers</h4>
+        <div id="modalDynamicPackagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+      </div>
+
+      <!-- Single-Line Feature Comparison Matrix -->
+      <div id="modalComparisonSection" class="flex flex-col gap-2">
+        <h4 data-i18n="modalCompareTitle" class="font-title text-title-md text-light-on-surface">Offer Comparison (Single-Line Features)</h4>
+        <div id="modalComparisonTableWrap" class="overflow-x-auto border border-light-outline-variant rounded-md"></div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="274a4c6ac3b79fbc===../../images/course_ecommerce_lab.jpg|||64d2558a51b3888f===../../images/thumb_ecommerce.jpg|||274a4c6ac3b79fbc===../../images/course_ecommerce_lab.jpg|||64d2558a51b3888f===../../images/thumb_ecommerce.jpg|||64d2558a51b3888f===../../images/thumb_ecommerce.jpg|||274a4c6ac3b79fbc===../../images/course_ecommerce_lab.jpg|||ebcdfa9ac3edffad===../../images/course_coding_studio.jpg|||38951a68baab0b5b===../../images/thumb_digital_marketing.jpg|||38951a68baab0b5b===../../images/thumb_digital_marketing.jpg|||6f6e0bcd9e648001===../../images/thumb_trading_youtube.jpg|||6f6e0bcd9e648001===../../images/thumb_trading_youtube.jpg|||38951a68baab0b5b===../../images/thumb_digital_marketing.jpg|||38951a68baab0b5b===../../images/thumb_digital_marketing.jpg|||060a86a9d5fef251===../../images/thumb_programming.jpg|||060a86a9d5fef251===../../images/thumb_programming.jpg|||ebcdfa9ac3edffad===../../images/course_coding_studio.jpg|||1d6510de6e980d83===../../images/thumb_it_office.jpg|||1d6510de6e980d83===../../images/thumb_it_office.jpg|||1d6510de6e980d83===../../images/thumb_it_office.jpg|||1d6510de6e980d83===../../images/thumb_it_office.jpg">
+    const courses = [
+      { name: "AMAZON", cat: "ecommerce", label: "E-Commerce", icon: "storefront", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.9, reviews: 214, desc: "Private label, wholesale FBA, product hunting, sourcing, and Seller Central operations." },
+      { name: "EBAY", cat: "ecommerce", label: "E-Commerce", icon: "shopping_bag", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.8, reviews: 136, desc: "eBay account management, product listing optimization, dropshipping compliance, and order fulfillment." },
+      { name: "SHOPIFY", cat: "ecommerce", label: "E-Commerce", icon: "shopping_cart", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.9, reviews: 189, desc: "Storefront setup, theme customization, payment gateways, and conversion-focused product pages." },
+      { name: "ETSY", cat: "ecommerce", label: "E-Commerce", icon: "palette", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.7, reviews: 94, desc: "Handmade, digital, and print-on-demand Etsy shop creation, SEO tags, and international shipping." },
+      { name: "WALMART", cat: "ecommerce", label: "E-Commerce", icon: "local_mall", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.7, reviews: 78, desc: "Walmart Marketplace seller onboarding, catalog compliance, and WFS fulfillment workflows." },
+      { name: "DARAZ SELLER", cat: "ecommerce", label: "E-Commerce", icon: "local_shipping", thumb: "/assets/images/course_ecommerce.jpg", rating: 4.8, reviews: 152, desc: "Local Pakistani e-commerce selling on Daraz, FBD inventory, campaigns, and store growth." },
+      { name: "WEB DESIGNING", cat: "programming", label: "Programming & Web", icon: "design_services", thumb: "/assets/images/course_programming_it.jpg", rating: 4.8, reviews: 141, desc: "Responsive UI layout, HTML5, CSS3, Tailwind, and accessible interface systems." },
+      { name: "SEARCH ENGINE OPTIMIZATION (SEO)", cat: "digital", label: "Digital Skills", icon: "travel_explore", thumb: "/assets/images/course_digital_marketing.jpg", rating: 4.9, reviews: 168, desc: "Technical SEO, keyword research, on-page structure, and organic search growth." },
+      { name: "GRAPHICS DESIGNING", cat: "digital", label: "Digital Skills", icon: "brush", thumb: "/assets/images/course_digital_marketing.jpg", rating: 4.8, reviews: 175, desc: "Brand identity, social media creatives, print layouts, and visual communication tools." },
+      { name: "YOUTUBE AUTOMATION", cat: "digital", label: "Digital Skills", icon: "smart_display", thumb: "/assets/images/course_creative_video.jpg", rating: 4.7, reviews: 112, desc: "Niche research, script workflows, voiceover, editing pipelines, and channel monetization." },
+      { name: "FOREX TRADING", cat: "digital", label: "Digital Skills", icon: "candlestick_chart", thumb: "/assets/images/course_creative_video.jpg", rating: 4.6, reviews: 88, desc: "Market structure, risk management, technical analysis, and disciplined trading fundamentals." },
+      { name: "FREELANCING", cat: "digital", label: "Digital Skills", icon: "work", thumb: "/assets/images/course_digital_marketing.jpg", rating: 4.9, reviews: 203, desc: "Client acquisition, proposal writing, profile positioning, and international payment workflows." },
+      { name: "DIGITAL MARKETING", cat: "digital", label: "Digital Skills", icon: "campaign", thumb: "/assets/images/course_digital_marketing.jpg", rating: 4.8, reviews: 164, desc: "Meta Ads, Google Ads, funnel strategy, analytics, and ROI tracking." },
+      { name: "PYTHON", cat: "programming", label: "Programming & Web", icon: "code", thumb: "/assets/images/course_programming_it.jpg", rating: 4.9, reviews: 147, desc: "Core Python syntax, data structures, automation scripts, and backend fundamentals." },
+      { name: "C/C++ LANGUAGE", cat: "programming", label: "Programming & Web", icon: "terminal", thumb: "/assets/images/course_programming_it.jpg", rating: 4.7, reviews: 96, desc: "Structured programming, pointers, memory management, and object-oriented C++." },
+      { name: "WEB DEVELOPMENT", cat: "programming", label: "Programming & Web", icon: "developer_mode", thumb: "/assets/images/course_programming_it.jpg", rating: 4.9, reviews: 192, desc: "Full-stack web applications, databases, REST APIs, and production deployment." },
+      { name: "WINDOWS SERVER", cat: "it", label: "IT & Certificates", icon: "dns", thumb: "/assets/images/course_programming_it.jpg", rating: 4.6, reviews: 64, desc: "Active Directory, group policy, DNS/DHCP, and enterprise Windows Server administration." },
+      { name: "O.M.C – OFFICE MANAGEMENT", cat: "it", label: "IT & Certificates", icon: "description", thumb: "/assets/images/course_programming_it.jpg", rating: 4.8, reviews: 158, desc: "MS Word, Excel formulas, PowerPoint presentations, and professional office documentation." },
+      { name: "C.I.T – CERTIFICATE IN INFORMATION TECHNOLOGY", cat: "it", label: "IT & Certificates", icon: "computer", thumb: "/assets/images/course_programming_it.jpg", rating: 4.9, reviews: 218, desc: "6-month foundational IT certificate covering operating systems, office tools, and web basics." },
+      { name: "DATA ENTRY – DATA ENTRY EXPERTISE", cat: "it", label: "IT & Certificates", icon: "keyboard", thumb: "/assets/images/course_programming_it.jpg", rating: 4.7, reviews: 109, desc: "High-accuracy typing, spreadsheet cleaning, CRM entry, and freelance data operations." }
+    ];
+
+    function appendStars(container, rating) {
+      const fullCount = Math.floor(rating);
+      const hasHalf = rating - fullCount >= 0.4 && rating - fullCount < 0.85;
+      const totalFull = rating - fullCount >= 0.85 ? fullCount + 1 : fullCount;
+      for (let i = 0; i < 5; i++) {
+        const span = document.createElement("span");
+        span.setAttribute("aria-hidden", "true");
+        if (i < totalFull) {
+          span.className = "material-symbols-outlined text-warning text-[13px]";
+          span.style.fontVariationSettings = "'FILL' 1";
+          span.textContent = "star";
+        } else if (i === totalFull && hasHalf) {
+          span.className = "material-symbols-outlined text-warning text-[13px]";
+          span.style.fontVariationSettings = "'FILL' 1";
+          span.textContent = "star_half";
+        } else {
+          span.className = "material-symbols-outlined text-light-outline text-[13px]";
+          span.textContent = "star";
+        }
+        container.appendChild(span);
+      }
+    }
+
+    let activeCategory = "all";
+    let currentModalCourse = null;
+    let isFullPagePackages = false;
+    let liveCreditRatePkr = 10;
+    const grid = document.getElementById("courseGrid");
+    const searchInput = document.getElementById("courseSearchInput");
+    const modal = document.getElementById("courseModal");
+    const modalDialog = document.getElementById("courseModalDialog");
+
+    function applyPackagesLayoutMode(full) {
+      isFullPagePackages = Boolean(full);
+      if (modalDialog) {
+        modalDialog.className = isFullPagePackages
+          ? "bg-light-surface-container-lowest w-screen h-screen max-w-none max-h-none rounded-none overflow-y-auto p-6 md:p-10 flex flex-col gap-gutter-md"
+          : "bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md";
+      }
+      if (modal) {
+        modal.className = isFullPagePackages
+          ? "fixed inset-0 z-50 bg-light-surface-container-lowest flex flex-col"
+          : "fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md";
+        if (!currentModalCourse) modal.classList.add("hidden");
+      }
+      const lbl = document.getElementById("toggleFullPageLabel");
+      const isUr = window.TGI_I18N?.getLang() === "ur";
+      if (lbl) lbl.textContent = isFullPagePackages ? (isUr ? "مختصر مینو" : "Compact Menu") : (isUr ? "مکمل صفحہ دیکھیں" : "Full Page View");
+    }
+
+    document.getElementById("toggleFullPagePackagesBtn")?.addEventListener("click", () => {
+      applyPackagesLayoutMode(!isFullPagePackages);
+    });
+
+    function i18nCourse(course, field) {
+      if (!window.TGI_I18N) return course[field] || "";
+      return window.TGI_I18N.translateCourseField(
+        {
+          title: course.name,
+          title_ur: course.title_ur,
+          description: course.desc,
+          description_ur: course.description_ur,
+          category_label: course.label,
+          target_audience: course.target_audience,
+          target_audience_ur: course.target_audience_ur,
+          benefits: course.benefits,
+          benefits_ur: course.benefits_ur
+        },
+        field
+      );
+    }
+
+    function renderCourses() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = courses.filter(c => {
+        const matchCat = activeCategory === "all" || c.cat === activeCategory;
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.textContent = "";
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "col-span-full p-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-md text-center text-body-md text-light-on-surface-variant";
+        empty.textContent = window.TGI_I18N?.getLang() === "ur" ? "آپ کی تلاش کے مطابق کوئی کورس نہیں ملا۔" : "No courses match your search. Clear filters to view all programs.";
+        grid.appendChild(empty);
+        return;
+      }
+      filtered.forEach(c => {
+        const card = document.createElement("article");
+        card.setAttribute("data-component-id", "card-action");
+        card.setAttribute("data-component-type", "card");
+        card.setAttribute("data-component-variant", "action");
+        card.className = "h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between hover:border-light-primary transition-colors duration-state-change";
+
+        const topWrap = document.createElement("div");
+        const img = document.createElement("img");
+        img.src = /^(https?:\/\/|\/)/.test(c.thumb || "") ? c.thumb : "";
+        img.alt = `${c.name} course thumbnail`;
+        img.className = "w-full h-36 object-cover border-b border-light-outline-variant";
+        topWrap.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "p-gutter-md flex flex-col gap-gutter-xs";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center justify-between gap-gutter-sm";
+        const catSpan = document.createElement("span");
+        catSpan.className = "font-label text-label-sm text-light-secondary";
+        catSpan.textContent = i18nCourse(c, "category_label") || c.label;
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "material-symbols-outlined text-light-primary text-[20px]";
+        iconSpan.setAttribute("aria-hidden", "true");
+        iconSpan.textContent = c.icon || "school";
+        metaRow.appendChild(catSpan);
+        metaRow.appendChild(iconSpan);
+
+        const titleEl = document.createElement("h3");
+        titleEl.setAttribute("data-design-text-token", "title-md");
+        titleEl.className = "font-title text-title-md text-light-on-surface";
+        titleEl.textContent = i18nCourse(c, "title") || c.name;
+
+        const descEl = document.createElement("p");
+        descEl.setAttribute("data-design-text-token", "body-md");
+        descEl.className = "text-body-md text-light-on-surface-variant";
+        descEl.textContent = i18nCourse(c, "description") || c.desc;
+
+        body.appendChild(metaRow);
+        body.appendChild(titleEl);
+        body.appendChild(descEl);
+        topWrap.appendChild(body);
+        card.appendChild(topWrap);
+
+        const footer = document.createElement("footer");
+        footer.className = "px-3 py-2.5 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2";
+
+        const ratingWrap = document.createElement("div");
+        ratingWrap.className = "flex items-center gap-1 min-w-0 shrink-0";
+        ratingWrap.setAttribute("aria-label", `Rated ${c.rating} out of 5 from ${c.reviews} reviews`);
+        const starsBox = document.createElement("div");
+        starsBox.className = "flex items-center gap-0.5 shrink-0";
+        appendStars(starsBox, c.rating);
+        const ratingNum = document.createElement("span");
+        ratingNum.className = "font-label text-[12px] font-semibold text-light-on-surface tabular-nums";
+        ratingNum.textContent = Number(c.rating).toFixed(1);
+        const revNum = document.createElement("span");
+        revNum.className = "font-label text-[11px] text-light-on-surface-variant tabular-nums";
+        revNum.textContent = `(${c.reviews})`;
+        ratingWrap.appendChild(starsBox);
+        ratingWrap.appendChild(ratingNum);
+        ratingWrap.appendChild(revNum);
+
+        const btnsWrap = document.createElement("div");
+        btnsWrap.className = "flex items-center gap-1.5 shrink-0";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "play-course-video-btn inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[12px] leading-tight whitespace-nowrap hover:opacity-95 transition-opacity";
+        playBtn.setAttribute("aria-label", `Play features and policy video for ${c.name}`);
+        const playIco = document.createElement("span");
+        playIco.className = "material-symbols-outlined text-[15px]";
+        playIco.setAttribute("aria-hidden", "true");
+        playIco.textContent = "play_circle";
+        const playLbl = document.createElement("span");
+        playLbl.textContent = window.TGI_I18N?.t("btnPlayVideo", "Play Video") || "Play Video";
+        playBtn.append(playIco, playLbl);
+        playBtn.addEventListener("click", () => {
+          if (window.TGICourseVideo) window.TGICourseVideo.openCourseVideoModal(c, c.feature_video_url ? "feature" : "policy");
+        });
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "open-course-btn shrink-0 px-2.5 py-1 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-[12px] leading-tight whitespace-nowrap hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change";
+        openBtn.textContent = window.TGI_I18N?.t("viewPackages", "View Packages") || "View Packages";
+        openBtn.setAttribute("aria-label", `View packages for ${c.name}`);
+        openBtn.addEventListener("click", () => openCourseModal(c));
+        btnsWrap.append(playBtn, openBtn);
+
+        if (c.show_stars !== 0) {
+          footer.appendChild(ratingWrap);
+        } else {
+          const pkgNote = document.createElement("span");
+          pkgNote.className = "font-label text-[11px] text-light-on-surface-variant";
+          const pkgCount = Array.isArray(c.packages) && c.packages.length ? c.packages.length : 1;
+          pkgNote.textContent = window.TGI_I18N?.getLang() === "ur" ? `${pkgCount} دستیاب پیکیجز` : `${pkgCount} Pricing Tier(s)`;
+          footer.appendChild(pkgNote);
+        }
+        footer.appendChild(btnsWrap);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+    }
+
+    function openCourseModal(course, forceFullPage) {
+      currentModalCourse = course;
+      const isUr = window.TGI_I18N?.getLang() === "ur";
+      const catLabel = i18nCourse(course, "category_label") || course.label;
+      document.getElementById("modalCourseCategory").textContent = `${catLabel} • ★ ${Number(course.rating).toFixed(1)} (${course.reviews} ${isUr ? "ریویوز" : "reviews"})`;
+      document.getElementById("modalCourseTitle").textContent = i18nCourse(course, "title") || course.name;
+      document.getElementById("modalCourseDesc").textContent = i18nCourse(course, "description") || course.desc;
+      const thumbEl = document.getElementById("modalCourseThumb");
+      if (thumbEl) {
+        if (/^(https?:\/\/|\/)/.test(course.thumb || "")) {
+          thumbEl.src = course.thumb;
+          thumbEl.classList.remove("hidden");
+        } else {
+          thumbEl.classList.add("hidden");
+        }
+      }
+      const crBadge = document.getElementById("modalCourseCreditBadge");
+      if (crBadge) {
+        const minFee = (course.packages || []).reduce((m, p) => Math.min(m, Number(p.fee_pkr) || m), Number(course.packages?.[0]?.fee_pkr || 12000));
+        const eqCredits = Math.ceil(minFee / Math.max(1, liveCreditRatePkr));
+        crBadge.textContent = isUr
+          ? `1 کریڈٹ = ${liveCreditRatePkr} روپے • کم از کم ${eqCredits} کریڈٹس`
+          : `1 Cr = Rs. ${liveCreditRatePkr} • Starts at ${eqCredits} Credits`;
+      }
+      if (typeof forceFullPage === "boolean") applyPackagesLayoutMode(forceFullPage);
+      else applyPackagesLayoutMode(isFullPagePackages);
+
+      const videoWrap = document.getElementById("modalCourseVideoWrap");
+      if (videoWrap) {
+        videoWrap.textContent = "";
+        if (window.TGICourseVideo) {
+          videoWrap.appendChild(window.TGICourseVideo.createInlineBriefingWidget(course));
+        }
+      }
+
+      // Target Audience ("Who This Course Is For")
+      const audEl = document.getElementById("modalTargetAudienceText");
+      const audBox = document.getElementById("modalTargetAudienceBox");
+      const audVal = i18nCourse(course, "target_audience");
+      if (audEl && audBox) {
+        audEl.textContent = audVal || (isUr ? "طلبہ، فری لانسرز اور کاروباری افراد جو عملی مہارت سیکھنا چاہتے ہیں۔" : "Students, freelancers, and entrepreneurs seeking hands-on career skills.");
+        audBox.classList.remove("hidden");
+      }
+
+      // Course Benefits
+      const benListEl = document.getElementById("modalCourseBenefitsList");
+      if (benListEl) {
+        benListEl.textContent = "";
+        let benefits = i18nCourse(course, "benefits");
+        if (!Array.isArray(benefits) || !benefits.length) {
+          benefits = [
+            window.TGI_I18N?.translatePhrase("Build a complete, market-ready portfolio project") || "Build a complete, market-ready portfolio project",
+            window.TGI_I18N?.translatePhrase("Access course-matched career leads in Student Portal") || "Access course-matched career leads in Student Portal",
+            window.TGI_I18N?.translatePhrase("Receive QR-verifiable Certificate accepted by employers") || "Receive QR-verifiable Certificate accepted by employers"
+          ];
+        }
+        benefits.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          benListEl.appendChild(li);
+        });
+      }
+
+      // Dynamic 1..N Pricing Tiers
+      const pkgGrid = document.getElementById("modalDynamicPackagesGrid");
+      const cmpWrap = document.getElementById("modalComparisonTableWrap");
+      const cmpSection = document.getElementById("modalComparisonSection");
+      const pkgs = Array.isArray(course.packages) && course.packages.length ? course.packages : [
+        { id: 1, tier_name: "Foundation", fee_pkr: 12000, duration_summary: "6 Weeks • Core Syllabus", description: "Core syllabus and recorded notes.", features: ["Live Online/Campus Classes", "Recorded Recap Notes"], is_featured: 0 },
+        { id: 2, tier_name: "Standard Lab", fee_pkr: 18000, duration_summary: "10 Weeks • Practical Lab", description: "Full practical labs & certificate.", features: ["Live Online/Campus Classes", "Recorded Recap Notes", "Graded Assignments", "Completion Certificate"], is_featured: 1 }
+      ];
+
+      if (pkgGrid) {
+        pkgGrid.textContent = "";
+        pkgs.forEach((pkg) => {
+          const card = document.createElement("article");
+          card.className = pkg.is_featured
+            ? "bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm"
+            : "bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm";
+          const top = document.createElement("div");
+          top.className = "flex flex-col gap-1.5";
+          const tTitle = document.createElement("h4");
+          tTitle.className = "font-title text-title-md text-light-on-surface";
+          tTitle.textContent = window.TGI_I18N?.translatePkgField(pkg, "tier_name") || pkg.tier_name;
+          const tFee = document.createElement("p");
+          tFee.className = "font-mono text-mono-md text-light-primary tabular-nums";
+          tFee.textContent = `Rs. ${Number(pkg.fee_pkr).toLocaleString()} PKR • ${window.TGI_I18N?.translatePkgField(pkg, "duration_summary") || pkg.duration_summary || ""}`;
+          const tDesc = document.createElement("p");
+          tDesc.className = "text-body-md text-light-on-surface-variant";
+          tDesc.textContent = window.TGI_I18N?.translatePkgField(pkg, "description") || pkg.description || "";
+          top.append(tTitle, tFee, tDesc);
+
+          const feats = window.TGI_I18N?.translatePkgField(pkg, "features");
+          const featArr = Array.isArray(feats) ? feats : (Array.isArray(pkg.features) ? pkg.features : []);
+          if (featArr.length) {
+            const ul = document.createElement("ul");
+            ul.className = "mt-1 flex flex-col gap-1 text-[12px] text-light-on-surface";
+            featArr.forEach((f) => {
+              const li = document.createElement("li");
+              li.className = "flex items-center gap-1.5";
+              const chk = document.createElement("span");
+              chk.className = "text-success font-bold";
+              chk.textContent = "✓";
+              const txt = document.createElement("span");
+              txt.textContent = f;
+              li.append(chk, txt);
+              ul.appendChild(li);
+            });
+            top.appendChild(ul);
+          }
+
+          const cta = document.createElement("a");
+          cta.href = course.id
+            ? `../admissions-registration/AdmissionsRegistration.html?course=${encodeURIComponent(course.id)}&pkg=${encodeURIComponent(pkg.id || "")}`
+            : "../admissions-registration/AdmissionsRegistration.html";
+          cta.className = pkg.is_featured
+            ? "w-full inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container"
+            : "w-full inline-flex items-center justify-center px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container";
+          cta.textContent = window.TGI_I18N?.t("modalSelectApply", "Select & Apply") || "Select & Apply";
+          card.append(top, cta);
+          pkgGrid.appendChild(card);
+        });
+      }
+
+      // Single-line feature comparison table across all dynamic tiers
+      if (cmpWrap && cmpSection) {
+        cmpWrap.textContent = "";
+        const allFeatures = [];
+        const seen = new Set();
+        pkgs.forEach((p) => {
+          const list = Array.isArray(p.features) ? p.features : [];
+          list.forEach((raw) => {
+            const key = String(raw).trim();
+            if (key && !seen.has(key.toLowerCase())) {
+              seen.add(key.toLowerCase());
+              allFeatures.push(key);
+            }
+          });
+        });
+
+        if (!allFeatures.length) {
+          cmpSection.classList.add("hidden");
+        } else {
+          cmpSection.classList.remove("hidden");
+          const tbl = document.createElement("table");
+          tbl.className = "w-full text-left border-collapse text-[13px]";
+          const thead = document.createElement("thead");
+          thead.className = "bg-light-surface-container-low border-b border-light-outline-variant";
+          const hRow = document.createElement("tr");
+          const fTh = document.createElement("th");
+          fTh.className = "px-3 py-2 font-label text-label-sm text-light-on-surface-variant";
+          fTh.textContent = isUr ? "خصوصیت / سہولت" : "Single-Line Feature";
+          hRow.appendChild(fTh);
+          pkgs.forEach((p) => {
+            const th = document.createElement("th");
+            th.className = "px-3 py-2 font-title text-title-md text-light-on-surface text-center whitespace-nowrap";
+            th.textContent = `${window.TGI_I18N?.translatePkgField(p, "tier_name") || p.tier_name} (Rs. ${Number(p.fee_pkr).toLocaleString()})`;
+            hRow.appendChild(th);
+          });
+          thead.appendChild(hRow);
+          tbl.appendChild(thead);
+
+          const tbody = document.createElement("tbody");
+          tbody.className = "divide-y divide-light-outline-variant";
+          allFeatures.forEach((featKey) => {
+            const tr = document.createElement("tr");
+            const tdLabel = document.createElement("td");
+            tdLabel.className = "px-3 py-2 text-light-on-surface font-medium";
+            tdLabel.textContent = window.TGI_I18N?.translatePhrase(featKey) || featKey;
+            tr.appendChild(tdLabel);
+
+            pkgs.forEach((p) => {
+              const td = document.createElement("td");
+              td.className = "px-3 py-2 text-center font-semibold";
+              const hasIt = (p.features || []).some((x) => String(x).trim().toLowerCase() === featKey.toLowerCase());
+              td.textContent = hasIt ? "✓" : "—";
+              td.className += hasIt ? " text-success" : " text-light-outline";
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          cmpWrap.appendChild(tbl);
+        }
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    fetch("/api/v1/public/site-config")
+      .then(r => r.json())
+      .then(res => {
+        const rate = Number(res?.data?.credit_rate_pkr);
+        if (rate > 0) liveCreditRatePkr = rate;
+      })
+      .catch(() => {});
+
+    fetch("/api/v1/courses")
+      .then(r => r.json())
+      .then(res => {
+        if (res && res.success && Array.isArray(res.data?.courses) && res.data.courses.length) {
+          courses.length = 0;
+          res.data.courses.forEach(item => {
+            courses.push({
+              id: item.id,
+              slug: item.slug || "",
+              name: item.title,
+              title_ur: item.title_ur || "",
+              cat: item.category,
+              label: item.category_label,
+              icon: item.icon_name,
+              thumb: item.thumbnail_url,
+              rating: item.rating,
+              reviews: item.review_count,
+              show_stars: item.show_stars,
+              desc: item.description,
+              description_ur: item.description_ur || "",
+              target_audience: item.target_audience || "",
+              target_audience_ur: item.target_audience_ur || "",
+              benefits: Array.isArray(item.benefits) ? item.benefits : [],
+              benefits_ur: Array.isArray(item.benefits_ur) ? item.benefits_ur : [],
+              feature_video_url: item.feature_video_url || "",
+              policy_video_url: item.policy_video_url || "",
+              packages: item.packages || []
+            });
+          });
+          renderCourses();
+          const qs = new URLSearchParams(window.location.search);
+          const qCourse = qs.get("course");
+          if (qCourse) {
+            const match = courses.find(c => String(c.id) === qCourse || (c.slug && c.slug === qCourse));
+            if (match) openCourseModal(match, qs.get("full") === "1");
+          }
+        }
+      })
+      .catch(() => {});
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      const vw = document.getElementById("modalCourseVideoWrap");
+      if (vw) vw.textContent = "";
+      currentModalCourse = null;
+      applyPackagesLayoutMode(false);
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        const vw = document.getElementById("modalCourseVideoWrap");
+        if (vw) vw.textContent = "";
+        currentModalCourse = null;
+        applyPackagesLayoutMode(false);
+      }
+    });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-category");
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = "cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change";
+        });
+        btn.className = "cat-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change";
+        renderCourses();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCourses);
+
+    window.addEventListener("tgi:langchange", () => {
+      renderCourses();
+      if (currentModalCourse && !modal.classList.contains("hidden")) {
+        openCourseModal(currentModalCourse);
+      }
+    });
+
+    renderCourses();
+  </script>
+
+
+</body></html>

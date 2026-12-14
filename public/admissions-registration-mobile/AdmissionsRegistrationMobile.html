@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions &amp; Registration — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Contextual Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+    <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-1 text-light-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span data-i18n="backHome">Back</span>
+    </a>
+    <span data-i18n="headerTitle" class="font-title text-title-md text-light-on-surface">Admissions</span>
+    <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">اردو</button>
+  </header>
+
+  <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="border-b border-light-outline-variant pb-gutter-sm">
+        <h1 data-i18n="formHeading" class="font-title text-title-lg text-light-on-surface">New Student or Agent Application</h1>
+        <p class="text-body-md text-light-on-surface-variant mt-1">One account per verified identity. Static ID is issued after CNIC or Bay-Form review.</p>
+      </div>
+
+      <!-- Application Type -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface">Application Type</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="roleStudentBtn" class="p-gutter-sm rounded border-2 border-light-primary bg-light-surface-container-low text-start flex flex-col gap-1">
+            <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">school</span>
+            <span class="font-title text-title-md text-light-on-surface">Student</span>
+            <span class="text-body-md text-light-on-surface-variant">Course enrollment</span>
+          </button>
+          <button type="button" id="roleAgentBtn" class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-start flex flex-col gap-1">
+            <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">hub</span>
+            <span class="font-title text-title-md text-light-on-surface">Agent</span>
+            <span class="text-body-md text-light-on-surface-variant">Refer &amp; earn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Course & Mode (Students) -->
+      <div id="courseSelectionSection" class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Select Course</span>
+          <select id="regCourseSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value="1">AMAZON</option>
+            <option value="2">EBAY</option>
+            <option value="3">SHOPIFY</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Pricing Tier / Package</span>
+          <select id="regPackageSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value="">Default / Standard Package</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Study Mode &amp; Schedule</span>
+          <select id="regScheduleSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value="ONLINE|DAY">Online — Day Batch</option>
+            <option value="ONLINE|NIGHT">Online — Night Batch</option>
+            <option value="PHYSICAL|DAY">Physical (Mian Channu) — Day Batch</option>
+            <option value="PHYSICAL|EVENING">Physical (Mian Channu) — Evening Batch</option>
+          </select>
+        </label>
+        <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant">
+          <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-warning text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span id="regCourseMetaStars" class="font-label text-label-sm font-semibold text-light-on-surface tabular-nums">4.9 (reviews)</span>
+          </div>
+          <span id="regCourseMetaFee" class="font-label text-label-sm font-semibold text-light-primary tabular-nums">Dynamic Tiers</span>
+        </div>
+        <div id="regCourseVideoMount" class="w-full"></div>
+      </div>
+
+      <!-- Agent Signup & Target Package (shown for Agents) -->
+      <div id="agentOnboardingSection" class="hidden flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+        <div class="font-title text-title-md text-light-on-surface">Agent Signup &amp; Target Package</div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Agency / Outreach Focus</span>
+          <input id="regAgentOutreach" type="text" placeholder="e.g., Digital Admissions Partner" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Preferred Payout Wallet / Bank</span>
+          <input id="regAgentWallet" type="text" placeholder="e.g., JazzCash 03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Monthly Target Package (Credits)</span>
+          <select id="regAgentTargetSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value="1">Starter: 4 Admissions (500 Cr)</option>
+            <option value="2">Growth: 8 Admissions (900 Cr)</option>
+            <option value="3">Pro: 15 Admissions (1,500 Cr)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Form Fields -->
+      <form id="regForm" class="flex flex-col gap-gutter-sm" novalidate>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Full Name *</span>
+          <input id="regFullName" type="text" required placeholder="e.g., Muhammad Bilal" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Father Name *</span>
+          <input id="regFatherName" type="text" required placeholder="e.g., Tariq Mahmood" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Gender *</span>
+            <select id="regGender" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Date of Birth *</span>
+            <input id="regDob" type="date" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Email Address *</span>
+          <input id="regEmail" type="email" required placeholder="applicant@email.com" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Phone Number (SMS OTP) *</span>
+          <input id="regPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">WhatsApp Number (WhatsApp OTP) *</span>
+          <input id="regWhatsapp" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+        </label>
+
+        <!-- Single-Channel OTP Verification -->
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-title text-title-md text-light-on-surface">OTP Verification (1 Channel)</span>
+              <span id="signupOtpModeBadge" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-[11px] text-light-primary">Auto</span>
+            </div>
+            <button id="sendSignupOtpBtn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Send OTP</button>
+          </div>
+          <p id="signupOtpDesc" class="text-body-md text-light-on-surface-variant">Select 1 channel (Email, Phone SMS, or WhatsApp) to verify before submitting.</p>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Preferred OTP Channel *</span>
+            <select id="signupOtpChannelSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option value="EMAIL">Email Address OTP</option>
+              <option value="PHONE">Phone Number (SMS) OTP</option>
+              <option value="WHATSAPP">WhatsApp Number OTP</option>
+            </select>
+          </label>
+          <div id="otpSandboxHint" class="hidden p-gutter-xs rounded bg-warning-container text-on-warning-container font-mono text-label-sm"></div>
+          <label class="flex flex-col gap-1">
+            <span id="signupOtpInputLabel" class="font-label text-label-sm text-light-on-surface">6-Digit Email OTP *</span>
+            <input id="signupOtpCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+          </label>
+          <button id="verifySignupOtpBtn" type="button" class="w-full py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Verify Selected OTP</button>
+          <p id="signupOtpStatus" class="hidden text-body-md text-success font-medium"></p>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Street Address *</span>
+          <input id="regAddress" type="text" required placeholder="House / Street / Mohalla" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">City *</span>
+            <input id="regCity" type="text" value="Mian Channu" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Province *</span>
+            <input id="regProvince" type="text" value="Punjab" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Country *</span>
+          <input id="regCountry" type="text" value="Pakistan" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Portal Password (Min 6 chars) *</span>
+          <input id="regPassword" type="password" required minlength="6" maxlength="128" placeholder="Create portal password" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Confirm Password *</span>
+          <input id="regConfirmPassword" type="password" required minlength="6" maxlength="128" placeholder="Confirm portal password" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+
+        <!-- Identity Document Upload -->
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Identity Verification *</h2>
+            <p class="text-body-md text-light-on-surface-variant">Stored privately; never publicly exposed.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" id="docCnicBtn" class="px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">CNIC (2 Sides)</button>
+            <button type="button" id="docBayFormBtn" class="px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Bay-Form (1 Side)</button>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">CNIC / Bay-Form Number *</span>
+            <input id="regDocNumber" type="text" required placeholder="36102-1234567-1" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+          </label>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-dashed border-light-outline flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Applicant Photo *</span>
+              <input id="regPhotoFile" type="file" accept="image/*" class="text-label-sm text-light-on-surface-variant w-full">
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-dashed border-light-outline flex flex-col gap-1">
+              <span id="primaryDocLabel" class="font-label text-label-sm text-light-on-surface">CNIC Front Side *</span>
+              <input id="regDocFrontFile" type="file" accept="image/*,.pdf" class="text-label-sm text-light-on-surface-variant w-full">
+            </div>
+            <div id="cnicBackBox" class="p-gutter-sm rounded bg-light-surface-container-lowest border border-dashed border-light-outline flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">CNIC Back Side *</span>
+              <input id="regDocBackFile" type="file" accept="image/*,.pdf" class="text-label-sm text-light-on-surface-variant w-full">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface">Referral / Free-Signup Code (Optional)</span>
+          <div class="flex gap-gutter-xs">
+            <input id="refCodeInput" type="text" placeholder="e.g., TGI-FREE-STU26" class="flex-1 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+            <button id="applyRefCodeBtn" type="button" class="px-3 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Apply</button>
+          </div>
+          <p id="refCodeStatus" class="hidden text-body-md text-success">Free-Signup Code applied (Rs. 0 fee).</p>
+          <label class="flex items-center gap-gutter-xs cursor-pointer pt-1">
+            <input id="regUseCreditsChk" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+            <span class="text-body-md text-light-on-surface">Apply available promo/signup credits toward fee</span>
+          </label>
+          <div id="regCreditSummaryBox" class="p-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-2 gap-gutter-xs text-label-sm">
+            <div><div class="text-light-on-surface-variant">Service Fee</div><div id="regSumFee" class="font-mono tabular-nums">Rs. 0</div></div>
+            <div><div class="text-light-on-surface-variant">Credit Rate</div><div id="regSumRate" class="font-mono tabular-nums">Rs. 10 / Cr</div></div>
+            <div><div class="text-light-on-surface-variant">Deducted</div><div id="regSumDeduct" class="font-mono text-warning tabular-nums">0 Cr</div></div>
+            <div><div class="text-light-on-surface-variant">Remaining</div><div id="regSumRemain" class="font-mono text-success tabular-nums">0 Cr</div></div>
+            <div class="col-span-2 pt-1 border-t border-light-outline-variant flex items-center justify-between">
+              <span class="text-light-on-surface-variant">Net Payable</span>
+              <span id="regSumNet" class="font-mono font-bold text-light-primary tabular-nums">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-gutter-xs cursor-pointer">
+          <input id="regEnable2faChk" type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-light-primary">
+          <span class="text-body-md text-light-on-surface">Enable Two-Step Verification (2FA) for portal logins</span>
+        </label>
+
+        <label class="flex items-start gap-gutter-xs cursor-pointer">
+          <input id="regTermsChk" type="checkbox" required class="mt-1 rounded border-light-outline-variant text-light-primary">
+          <span class="text-body-md text-light-on-surface-variant">I confirm my identity documents are authentic and consent to private admin verification.</span>
+        </label>
+
+        <div id="regFormErrorsSummary" class="hidden p-gutter-sm rounded bg-light-error-container text-light-on-error-container text-body-md flex flex-col gap-1"></div>
+
+        <div id="submitSuccessBanner" class="hidden p-gutter-sm rounded bg-success-container text-on-success-container text-body-md">
+          Application queued for Admin Review. Static ID will be issued after verification.
+        </div>
+
+        <button id="regSubmitBtn" type="submit" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-i18n="submitBtn">Submit Application</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Contact Desk -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <h2 class="font-title text-title-md text-light-on-surface">Mian Channu Admissions Desk</h2>
+      <p class="font-mono text-mono-md text-light-primary tabular-nums">03309996272 – M Awais</p>
+      <p class="font-mono text-mono-md text-light-primary tabular-nums">03048094651 – Rana Shawal</p>
+    </section>
+  </main>
+
+  <script>
+    const roleStudentBtn = document.getElementById("roleStudentBtn");
+    const roleAgentBtn = document.getElementById("roleAgentBtn");
+    const courseSelectionSection = document.getElementById("courseSelectionSection");
+    const agentOnboardingSection = document.getElementById("agentOnboardingSection");
+
+    roleStudentBtn.addEventListener("click", () => {
+      roleStudentBtn.className = "p-gutter-sm rounded border-2 border-light-primary bg-light-surface-container-low text-start flex flex-col gap-1";
+      roleAgentBtn.className = "p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-start flex flex-col gap-1";
+      courseSelectionSection.classList.remove("hidden");
+      agentOnboardingSection.classList.add("hidden");
+      agentOnboardingSection.classList.remove("flex");
+    });
+
+    roleAgentBtn.addEventListener("click", () => {
+      roleAgentBtn.className = "p-gutter-sm rounded border-2 border-light-primary bg-light-surface-container-low text-start flex flex-col gap-1";
+      roleStudentBtn.className = "p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-start flex flex-col gap-1";
+      courseSelectionSection.classList.add("hidden");
+      agentOnboardingSection.classList.remove("hidden");
+      agentOnboardingSection.classList.add("flex");
+    });
+
+    const docCnicBtn = document.getElementById("docCnicBtn");
+    const docBayFormBtn = document.getElementById("docBayFormBtn");
+    const cnicBackBox = document.getElementById("cnicBackBox");
+    const primaryDocLabel = document.getElementById("primaryDocLabel");
+
+    docCnicBtn.addEventListener("click", () => {
+      docCnicBtn.className = "px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
+      docBayFormBtn.className = "px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm";
+      cnicBackBox.classList.remove("hidden");
+      primaryDocLabel.textContent = "CNIC Front Side *";
+    });
+
+    docBayFormBtn.addEventListener("click", () => {
+      docBayFormBtn.className = "px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
+      docCnicBtn.className = "px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm";
+      cnicBackBox.classList.add("hidden");
+      primaryDocLabel.textContent = "Bay-Form (Single Side) *";
+    });
+  </script>
+
+
+</body></html>

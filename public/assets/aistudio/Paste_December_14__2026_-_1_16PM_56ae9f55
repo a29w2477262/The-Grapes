@@ -1,0 +1,1505 @@
+# MASTER PROMPT — THE GRAPES WEBSITE: SAFE VERSION UPDATES, DATABASE PRESERVATION, MOBILE API, OTP CONFIGURATION & COMPLETE ADMIN CONTROL CENTER
+
+## Project Instruction
+
+Act as a senior full-stack software architect, database migration specialist, cybersecurity engineer, UI/UX designer, QA engineer, and Hostinger deployment specialist.
+
+I have an existing website for **The Grapes Institute of IT & E-Commerce**. I will provide the existing website source code, project ZIP, or GitHub repository.
+
+Your task is to inspect the existing project and upgrade it into a professional, production-ready system without destroying existing functionality, customer records, financial records, uploaded files, or database information.
+
+This is an enhancement of my existing website, not a request to create an unrelated new demo project.
+
+**Do not simply generate a new website or replace my existing application with a blank installation. Inspect the existing project first, understand its architecture, database, relationships, permissions, and business logic, and then implement the required improvements.**
+
+---
+
+# 1. CRITICAL REQUIREMENT: DATABASE PRESERVATION DURING FUTURE WEBSITE UPDATES
+
+This is one of the most important requirements.
+
+In the future, I may rebuild or upgrade my website using Google Studio AI, download the new source ZIP, open Hostinger File Manager, and extract the new website files into my existing website directory.
+
+The new version must upgrade my existing website without deleting or replacing the existing database.
+
+## 1.1 Existing database detection
+
+Create an intelligent installation and update mechanism that:
+
+1. Detects whether an existing database is already configured.
+2. Connects to the existing database using the existing secure configuration.
+3. Checks the database name and connection.
+4. Detects existing tables, columns, indexes, foreign keys, relationships, and migration history.
+5. Compares the existing database structure with the new application's required structure.
+6. Identifies missing tables, columns, indexes, relationships, and required schema changes.
+7. Creates only missing database structures.
+8. Adds new fields without destroying existing fields or values.
+9. Updates existing structures through safe, version-controlled migrations.
+10. Preserves existing student, agent, teacher, administrator, financial, course, service, payment, commission, ticket, referral, and other records.
+
+**NEVER automatically drop, truncate, recreate, or replace the existing database during a website update.**
+
+Never execute destructive SQL such as:
+
+- DROP DATABASE
+- DROP TABLE
+- TRUNCATE TABLE
+- Uncontrolled table recreation
+- Uncontrolled deletion of existing columns
+- Bulk deletion of existing users or transactions
+
+If a breaking schema change is genuinely necessary, create a safe migration strategy with data transformation, backup, validation, and rollback.
+
+## 1.2 Database migration management
+
+Implement a database migration system with:
+
+- Migration version tracking.
+- Unique migration identifiers.
+- Migration execution history.
+- Pending migration detection.
+- Successful and failed migration records.
+- Database schema comparison.
+- Duplicate migration prevention.
+- Transaction-based migrations wherever supported.
+- Safe retry after failed migrations.
+- Pre-migration validation.
+- Post-migration validation.
+- Rollback scripts where technically possible.
+- Admin-visible migration history.
+
+Use an appropriate migration tracking table, such as `schema_migrations`.
+
+The updater must never execute the same migration twice.
+
+If a migration fails, stop the update safely, record the error, preserve existing data, and provide recovery instructions.
+
+## 1.3 Existing data compatibility
+
+When introducing new functionality:
+
+- Reuse existing tables and relationships wherever appropriate.
+- Add missing tables only when required.
+- Add optional fields with safe defaults.
+- Preserve existing user IDs and relationships.
+- Preserve passwords and authentication records.
+- Preserve wallet balances and financial ledgers.
+- Preserve deposits, withdrawals, payments, and commissions.
+- Preserve courses, enrollments, lectures, and progress.
+- Preserve agent referrals and target progress.
+- Preserve service subscriptions and credit transactions.
+- Preserve support tickets and chat history.
+- Preserve announcements and uploaded content.
+- Preserve all existing uploads and media files.
+
+Do not reset administrator accounts, application settings, or existing user permissions during upgrades.
+
+If old database structures are inconsistent, create a documented repair migration instead of deleting and recreating the tables.
+
+---
+
+# 2. HOSTINGER FILE UPDATE & REPLACEMENT SYSTEM
+
+I want a professional update process that allows me to upload and extract a new website version through Hostinger File Manager.
+
+The update process must replace or update application files while preserving the existing database and important user-generated files.
+
+## 2.1 Safe website update workflow
+
+Design an update package and administrator-controlled update process with these stages:
+
+**Stage 1 — Pre-update inspection**
+
+- Detect the existing website installation.
+- Detect the existing database connection.
+- Identify the current website version.
+- Identify the incoming website version.
+- Compare existing and new application files.
+- Identify configuration files that must be preserved.
+- Identify uploads, documents, certificates, profile pictures, and other user-generated files.
+- Check available disk space.
+- Check required PHP/Node.js/runtime compatibility.
+- Check database connectivity.
+- Check permissions and required directories.
+- Check whether another update is already running.
+
+**Stage 2 — Mandatory backup**
+
+Before replacing any existing application files or executing database migrations:
+
+- Create a database backup.
+- Create a website file backup.
+- Preserve uploads and user-generated files.
+- Preserve environment configuration.
+- Preserve application secrets and API credentials.
+- Preserve existing installation information.
+- Generate a backup ID and timestamp.
+- Verify that the backup files are readable and non-empty.
+- Display backup status and file locations in the Admin Dashboard.
+
+Never continue with a database migration if the required backup has failed.
+
+**Stage 3 — Safe file replacement**
+
+- Upload or extract new application files into a staging directory.
+- Validate the extracted package.
+- Compare the incoming files with the existing application.
+- Preserve existing `.env` and production configuration files.
+- Preserve database credentials.
+- Preserve uploads, storage, media, logs, and user-generated content.
+- Preserve existing SSL and domain-specific settings.
+- Replace outdated application files only after validation.
+- Do not overwrite user-generated files with default or demo files.
+- Do not overwrite production configuration with development configuration.
+- Do not delete unknown files without an explicit, documented reason.
+
+**Stage 4 — Database upgrade**
+
+- Connect to the existing database.
+- Run the schema comparison.
+- Execute only the required migrations.
+- Create missing tables and columns.
+- Update compatible structures safely.
+- Preserve every existing record.
+- Verify foreign keys and relationships.
+- Verify existing administrator access.
+- Verify financial records and balances.
+
+**Stage 5 — Final validation**
+
+Test:
+
+- Homepage.
+- Login and signup.
+- Student Dashboard.
+- Agent Dashboard.
+- Teacher Dashboard, if enabled.
+- SuperAdmin Dashboard.
+- Database connectivity.
+- Existing user accounts.
+- Existing wallet balances.
+- Existing course enrollments.
+- Existing services.
+- Existing uploaded files.
+- Payments and deposits.
+- Referral and commission calculations.
+- API authentication.
+- OTP and email settings.
+- Announcements and promotions.
+- Live updates and notifications.
+
+**Stage 6 — Deployment completion**
+
+Only activate the new version after successful validation.
+
+If the update fails:
+
+- Stop deployment safely.
+- Restore the previous application files when possible.
+- Restore the database backup only when necessary and after confirming the migration state.
+- Never automatically restore an old database over newer customer transactions.
+- Provide an administrator-visible recovery process.
+- Record the failure and recovery actions in the audit log.
+
+## 2.2 Important update safety rules
+
+The updater must distinguish between:
+
+1. Application source files.
+2. Production configuration files.
+3. Database records.
+4. User-generated uploads.
+5. Application logs.
+6. Cache and temporary files.
+7. Installation and migration metadata.
+
+Never treat all files as disposable.
+
+Do not automatically delete the old website directory before the new version has passed validation.
+
+Provide a documented manual recovery method if the hosting environment does not support automatic rollback.
+
+## 2.3 Admin Dashboard update controls
+
+Create a separate **Website Updates & Deployment** section containing:
+
+- Current website version.
+- Incoming website version.
+- Update availability.
+- Upload new version ZIP.
+- Validate ZIP package.
+- Preview changed files.
+- Preview new database migrations.
+- Create backup before update.
+- Download backup.
+- View backup history.
+- Start update.
+- Update progress.
+- View migration logs.
+- View deployment logs.
+- View failed updates.
+- Restore previous application version.
+- Maintenance mode toggle.
+- Update completion report.
+
+Require SuperAdmin confirmation before applying updates.
+
+Require additional confirmation before any exceptional operation that could affect existing customer data.
+
+---
+
+# 3. COMPLETE ADMIN BACKUP & RESTORE CENTER
+
+Create a separate **Backup & Restore Management** section.
+
+The SuperAdmin must have control over:
+
+### Database backups
+
+- Full database backup.
+- Selected-table backup.
+- Automatic scheduled backup.
+- Manual backup.
+- Backup before every website update.
+- Backup before major database migrations.
+- Backup history.
+- Backup download.
+- Backup verification.
+- Backup deletion with confirmation.
+- Restore from selected backup.
+
+### Website file backups
+
+- Complete website backup.
+- Application-only backup.
+- Uploads and media backup.
+- Configuration backup.
+- Backup before file replacement.
+- Backup download and restore.
+
+### Backup settings
+
+- Daily, weekly, and monthly schedules.
+- Retention period.
+- Maximum backup storage.
+- Backup destination.
+- Backup encryption.
+- Backup status notifications.
+- Backup failure alerts.
+
+Backups must not be publicly accessible.
+
+Store backups outside the public web root where possible. Protect them with access controls and encryption where appropriate.
+
+A restore operation must require strong SuperAdmin authorization, a confirmation step, and a fresh backup of the current state.
+
+---
+
+# 4. FUTURE MOBILE APPLICATION API SYSTEM
+
+I plan to develop Android APK and potentially iOS applications in the future.
+
+I need an API management system in the SuperAdmin Dashboard so that mobile applications can securely connect to the same website backend and database.
+
+**The mobile application and website must share the same backend services and database. Do not create a separate database for the mobile app unless there is a documented technical requirement.**
+
+## 4.1 API Management Dashboard
+
+Create a separate sidebar section named:
+
+**API Management**
+
+Include individual pages and controls for:
+
+- API overview.
+- API documentation.
+- API key generation.
+- API key list.
+- API key permissions.
+- API key expiry.
+- API key revocation.
+- API activity logs.
+- API usage statistics.
+- Rate-limit settings.
+- API version management.
+- API error logs.
+- Mobile application connections.
+- Device and session management.
+
+## 4.2 API key generation
+
+Allow SuperAdmin to:
+
+1. Generate a new API credential for a mobile application.
+2. Enter an application name.
+3. Add an application description.
+4. Assign permissions and API scopes.
+5. Set an expiry date.
+6. Set rate limits.
+7. Restrict access where appropriate.
+8. Activate, suspend, rotate, or revoke credentials.
+9. View the last-used date.
+10. View API requests and failed authentication attempts.
+
+Display a newly generated secret only once. Store only a secure hash of API secrets where applicable.
+
+Never expose database usernames, database passwords, internal server credentials, or environment secrets to a mobile application.
+
+API keys must not be treated as a replacement for individual user authentication.
+
+## 4.3 Mobile application authentication
+
+Implement secure mobile authentication using an appropriate token-based system.
+
+Requirements:
+
+- Login.
+- Registration.
+- Logout.
+- Access-token expiry.
+- Secure refresh-token rotation.
+- Token revocation.
+- Device/session management.
+- Password reset.
+- Email OTP verification when enabled.
+- Role-based access.
+- Account suspension checks.
+- Rate limiting.
+- Brute-force protection.
+
+Never trust a role, balance, price, discount, commission, or payment amount sent by a mobile client.
+
+Verify all sensitive operations on the server.
+
+## 4.4 API endpoints
+
+Prepare versioned API routes for future mobile integration.
+
+Examples:
+
+- `/api/v1/auth/register`
+- `/api/v1/auth/login`
+- `/api/v1/auth/logout`
+- `/api/v1/auth/refresh`
+- `/api/v1/student/profile`
+- `/api/v1/student/dashboard`
+- `/api/v1/student/courses`
+- `/api/v1/student/enrollments`
+- `/api/v1/student/wallet`
+- `/api/v1/student/transactions`
+- `/api/v1/student/deposits`
+- `/api/v1/student/withdrawals`
+- `/api/v1/student/notifications`
+- `/api/v1/student/tickets`
+- `/api/v1/agent/dashboard`
+- `/api/v1/agent/referrals`
+- `/api/v1/agent/commissions`
+- `/api/v1/courses`
+- `/api/v1/services`
+- `/api/v1/announcements`
+- `/api/v1/chat`
+
+Adjust endpoint names to match the existing application architecture.
+
+Do not expose administrator-only endpoints to students or agents.
+
+## 4.5 API security
+
+Implement:
+
+- HTTPS-only production API access.
+- Strong authentication.
+- Role and permission checks.
+- API scopes.
+- Rate limiting.
+- Request validation.
+- Input sanitization.
+- SQL injection protection.
+- CORS restrictions.
+- CSRF protection where applicable.
+- Secure error responses.
+- Request logging.
+- Abuse detection.
+- API version compatibility.
+- Idempotency for financial operations.
+- Protection against replay attacks where applicable.
+
+Students must never access another student's private data.
+
+Agents must never access another agent's private data.
+
+Mobile applications must not be able to change wallet balances, approve deposits, approve withdrawals, assign commissions, or modify course prices directly.
+
+All financial operations must use the same secure backend business logic as the website.
+
+---
+
+# 5. EMAIL OTP CONFIGURATION AFTER DOMAIN CONNECTION
+
+I want to configure email verification after connecting my domain to Hostinger.
+
+The SuperAdmin Dashboard must contain a separate **Email & OTP Settings** section.
+
+## 5.1 Email provider configuration
+
+Provide separate configuration options for:
+
+- Gmail.
+- Google Workspace / business email.
+- Custom SMTP email provider.
+- Hostinger business email.
+- Other SMTP-compatible providers.
+
+Allow the administrator to configure:
+
+- Sender name.
+- Sender email address.
+- SMTP host.
+- SMTP port.
+- Encryption method.
+- SMTP username.
+- SMTP password or app password.
+- Provider authentication method.
+- Reply-to address.
+- Test recipient email.
+
+For Gmail and Google Workspace, prefer secure OAuth/API integration when supported.
+
+If SMTP is used, support provider-compatible authentication such as an app password where permitted. Do not assume an ordinary Gmail account password will work.
+
+Store credentials securely and never display full secrets after saving.
+
+## 5.2 Email connection testing
+
+Provide:
+
+- Test email connection.
+- Test OTP delivery.
+- Email sending status.
+- Failed email logs.
+- Delivery error messages.
+- Provider connection status.
+- Last successful test.
+- Email configuration update history.
+
+Display clear instructions for configuring the required domain DNS records, such as SPF, DKIM, and DMARC, where applicable.
+
+Do not claim that domain email is configured merely because an email address has been entered.
+
+## 5.3 OTP management
+
+Admin must be able to enable or disable OTP independently for:
+
+- Student registration.
+- Agent registration.
+- Login, if required.
+- Password reset.
+- Sensitive account changes.
+- Other supported verification actions.
+
+Provide configurable settings for:
+
+- OTP length.
+- OTP expiry time.
+- Resend cooldown.
+- Maximum verification attempts.
+- Maximum resend attempts.
+- Daily email limits.
+- Temporary lockout after repeated failures.
+- Email templates.
+- English and Urdu email content.
+
+OTP requirements:
+
+- Generate cryptographically secure codes.
+- Store OTPs securely, preferably hashed.
+- Never store plaintext OTPs unnecessarily.
+- Expire OTPs automatically.
+- Prevent OTP reuse.
+- Rate-limit requests.
+- Prevent brute-force attempts.
+- Do not expose OTPs in application logs.
+- Do not allow an unverified account to bypass verification when OTP is required.
+
+Provide a secure fallback and clear administrator warning if the email provider is unavailable.
+
+---
+
+# 6. FIX ALL SIGNUP AND REGISTRATION VALIDATION PROBLEMS
+
+I have demo Student and Agent accounts and have noticed problems in the signup pages.
+
+Some users can continue registration without completing required fields.
+
+This must be fixed completely.
+
+## 6.1 Student registration
+
+Inspect every Student registration field and identify which fields are required, optional, or conditionally required.
+
+Examples may include:
+
+- Full name.
+- Email address.
+- Phone number.
+- Password.
+- Confirm password.
+- Referral code.
+- Terms and conditions.
+- Other existing required fields.
+
+Do not arbitrarily make every field mandatory. Follow the approved registration rules.
+
+## 6.2 Agent registration
+
+Inspect every Agent registration field.
+
+Ensure all required information is validated before account creation.
+
+## 6.3 Validation requirements
+
+Implement validation on both frontend and backend.
+
+- Required fields cannot be empty.
+- Empty spaces cannot satisfy required fields.
+- Email format must be valid.
+- Phone number format must be validated.
+- Password must meet security rules.
+- Confirm password must match.
+- Duplicate email addresses must be rejected.
+- Duplicate phone numbers must be handled according to policy.
+- Referral codes must be validated against real records.
+- Invalid referral codes must not create referral relationships.
+- Terms acceptance must be recorded when required.
+- File uploads must be validated where applicable.
+- Prevent duplicate form submissions.
+- Prevent automatic account creation from incomplete forms.
+- Show field-specific error messages.
+- Preserve valid input after validation errors.
+- Prevent registration while required server-side checks fail.
+
+Frontend validation is not enough. The backend must independently reject invalid requests.
+
+## 6.4 Registration completion
+
+After successful registration:
+
+- Create the correct account role.
+- Apply the correct default permissions.
+- Apply OTP verification if enabled.
+- Record referral attribution correctly.
+- Create required profile and wallet records.
+- Initialize dashboard data safely.
+- Redirect the user to the correct dashboard after required verification.
+
+If OTP is disabled, registration must complete according to the existing authentication policy without requiring an unnecessary verification step.
+
+## 6.5 Demo account inspection
+
+Inspect existing demo Students and Agents to identify:
+
+- Missing required profile data.
+- Invalid role assignments.
+- Broken referral relationships.
+- Duplicate accounts.
+- Incorrect wallet initialization.
+- Broken dashboard access.
+- Missing related records.
+
+Do not automatically delete demo accounts or existing customers. Provide a safe, administrator-controlled demo-data cleanup option with a preview and confirmation.
+
+---
+
+# 7. COMPLETE ADMIN CONTROL CENTER — EVERY FEATURE MUST BE MANAGEABLE
+
+I need full control over my website from the SuperAdmin Dashboard.
+
+Do not merge many unrelated features into one generic settings page or hide important functions inside complicated submenus.
+
+Use a professional, organized sidebar with separate pages for different management areas.
+
+Every feature that can reasonably be enabled, disabled, created, edited, published, unpublished, archived, or removed must have an appropriate administrator control.
+
+## 7.1 Separate sidebar structure
+
+Create a detailed sidebar similar to the following. Adapt it to the existing application while retaining separate management options.
+
+### A. Dashboard & Monitoring
+- Overview.
+- Live Activity.
+- Website Statistics.
+- Student Statistics.
+- Agent Statistics.
+- Teacher Statistics.
+- Financial Overview.
+- System Health.
+- Recent Activities.
+
+### B. User Management
+- All Students.
+- Add Student.
+- Student Profiles.
+- Student Permissions.
+- Student Suspension.
+- Student Reactivation.
+- Student Data Management.
+- All Agents.
+- Add Agent.
+- Agent Profiles.
+- Agent Permissions.
+- Agent Suspension.
+- Agent Reactivation.
+- Agent Referral History.
+- Agent Target Management.
+- Teacher Accounts.
+- Administrator Accounts.
+- Roles & Permissions.
+
+### C. Student Dashboard Management
+- Student Dashboard Layout.
+- Student Dashboard Widgets.
+- Student Dashboard Features.
+- Student Menu Management.
+- Student Notifications.
+- Student Announcements.
+- Student Profile Fields.
+- Student Course Access.
+- Student Wallet Visibility.
+- Student Support Options.
+
+### D. Agent Dashboard Management
+- Agent Dashboard Layout.
+- Agent Dashboard Widgets.
+- Agent Dashboard Features.
+- Agent Menu Management.
+- Agent Referral Settings.
+- Agent Commission Settings.
+- Agent Targets.
+- Agent Notifications.
+- Agent Promotions.
+- Agent Profile Fields.
+
+Never expose agent commission information to students.
+
+### E. Teacher Management
+- Teacher Accounts.
+- Teacher Dashboard Settings.
+- Teacher Performance.
+- Teacher Health Score.
+- Teacher Ratings.
+- Lecture Feedback.
+- Teacher Warnings.
+- Teacher Appeals.
+- Teacher Suspension.
+
+### F. Course Management
+- All Courses.
+- Add Course.
+- Course Categories.
+- Course Pricing.
+- Course Discounts.
+- Course Enrollment.
+- Course Duration.
+- Weekly Billing.
+- Course Access Rules.
+- Lecture Management.
+- Game/Learning Content Management.
+
+### G. Service Management
+- All Services.
+- Add Service.
+- Service Categories.
+- Service Pricing.
+- Credit Pricing.
+- Service Activation.
+- Service Renewals.
+- Service Restrictions.
+- Service Usage History.
+
+### H. Finance & Wallet
+- Student Wallets.
+- Agent Commission Ledger.
+- Deposits.
+- Deposit Approvals.
+- Withdrawals.
+- Withdrawal Approvals.
+- Transactions.
+- Credit Management.
+- Refund Management.
+- Financial Reports.
+- Payment Methods.
+- Bank Accounts.
+- Manual Payment Settings.
+
+### I. Website Content Management
+- Homepage Management.
+- Header Management.
+- Footer Management.
+- Navigation Management.
+- Pages Management.
+- About Us.
+- Contact Us.
+- FAQ Management.
+- Privacy Policy.
+- Terms & Conditions.
+- Custom Content Sections.
+- Media Library.
+- SEO Settings.
+
+### J. Announcement Management
+- Announcement Bar.
+- Website Announcements.
+- Student Announcements.
+- Agent Announcements.
+- Teacher Announcements.
+- Dashboard Announcements.
+- Announcement Scheduling.
+- Announcement History.
+
+### K. Promotion Management
+- Promotions.
+- Discount Campaigns.
+- Referral Promotions.
+- Coupon Codes.
+- Promotional Banners.
+- Promotional Popups.
+- Targeted Promotions.
+- Promotion Scheduling.
+- Promotion Analytics.
+
+### L. Popup & Message Management
+- Website Popups.
+- Login Popups.
+- Signup Popups.
+- Dashboard Popups.
+- Student Messages.
+- Agent Messages.
+- Teacher Messages.
+- Maintenance Messages.
+- Emergency Notices.
+- Popup Scheduling.
+- Popup Display Rules.
+
+### M. Communication Center
+- Live Chat.
+- Support Tickets.
+- WhatsApp Settings.
+- WhatsApp Click-to-Chat.
+- Chatbot Management.
+- FAQ Chatbot.
+- Email Templates.
+- OTP Templates.
+- SMS Settings, if supported.
+- Notification Templates.
+
+### N. API Management
+- API Overview.
+- API Keys.
+- API Permissions.
+- Mobile Applications.
+- API Documentation.
+- API Usage.
+- API Logs.
+- API Security.
+- API Versioning.
+
+### O. Email & OTP
+- Gmail Settings.
+- Google Workspace Settings.
+- Business Email Settings.
+- SMTP Settings.
+- OTP Configuration.
+- Email Templates.
+- Email Logs.
+- Test Email.
+
+### P. Website & System Settings
+- General Settings.
+- Domain Settings.
+- Branding.
+- Logo & Favicon.
+- Language Settings.
+- Urdu/English Translation.
+- Currency Settings.
+- Timezone.
+- Security Settings.
+- Login Settings.
+- Registration Settings.
+- Maintenance Mode.
+- File Upload Settings.
+- System Logs.
+
+### Q. Backup & Deployment
+- Database Backup.
+- Website Backup.
+- Backup Scheduling.
+- Backup History.
+- Restore Center.
+- Website Version.
+- Upload New Version.
+- Update Validation.
+- Database Migrations.
+- Deployment Logs.
+- Rollback Management.
+
+### R. Security & Audit
+- Security Overview.
+- Login History.
+- Failed Login Attempts.
+- Active Sessions.
+- API Access Logs.
+- Admin Activity Logs.
+- Permission Changes.
+- Financial Audit Logs.
+- Security Alerts.
+- Data Retention Settings.
+
+### S. Support & Configuration
+- Support Departments.
+- Ticket Categories.
+- Ticket Priority.
+- Support Working Hours.
+- System Notifications.
+- Background Jobs.
+- Scheduled Tasks.
+- Integration Settings.
+
+**Important:** These are separate management pages, not merely labels in a sidebar. Each page must have working backend functionality, database persistence, validation, permissions, and a complete user interface.
+
+Do not create empty pages or decorative buttons.
+
+---
+
+# 8. FULL ANNOUNCEMENT BAR MANAGEMENT
+
+My current announcement bar is not fully functional.
+
+Rebuild it as a complete content-management feature.
+
+SuperAdmin must be able to:
+
+- Create an announcement bar.
+- Edit existing announcement bars.
+- Update text instantly.
+- Change background color.
+- Change text color.
+- Change font size.
+- Add links.
+- Add call-to-action buttons.
+- Add icons.
+- Enable or disable scrolling text.
+- Set scrolling speed.
+- Set display position.
+- Set start date and end date.
+- Schedule publication.
+- Set priority.
+- Preview desktop appearance.
+- Preview mobile appearance.
+- Publish.
+- Unpublish.
+- Archive.
+- Delete with confirmation.
+
+Provide targeting rules:
+
+- All website visitors.
+- Logged-in users.
+- Students only.
+- Agents only.
+- Teachers only.
+- Specific user groups.
+- Selected pages.
+- Homepage only.
+- Dashboard only.
+
+Support multiple announcements with priority and scheduling rules.
+
+Prevent expired or unpublished announcements from appearing.
+
+Changes must appear on the website without requiring users to refresh the page when real-time updates are available.
+
+---
+
+# 9. COMPLETE PROMOTION MANAGEMENT
+
+I need full control over all promotions.
+
+Create a separate Promotion Management module.
+
+Allow SuperAdmin to:
+
+- Create promotions.
+- Edit promotions.
+- Delete promotions.
+- Enable or disable promotions.
+- Schedule promotions.
+- Set start and end dates.
+- Set discount percentage.
+- Set fixed discount.
+- Set course-specific discount.
+- Set service-specific discount.
+- Set referral discount.
+- Set coupon codes.
+- Set usage limits.
+- Set user eligibility.
+- Set minimum purchase amount.
+- Set maximum discount.
+- Set promotion priority.
+- Set promotional images.
+- Set promotional banners.
+- Set popup promotions.
+- Preview before publishing.
+
+Allow separate targeting for Students, Agents, Teachers, visitors, and selected user groups.
+
+Ensure promotion calculations are performed on the server.
+
+Prevent expired, invalid, or unauthorized promotions from being applied.
+
+Never expose internal agent commission calculations to student-facing pages or APIs.
+
+---
+
+# 10. COMPLETE POPUP MESSAGE MANAGEMENT
+
+Create a separate popup management system.
+
+SuperAdmin must be able to:
+
+- Create a popup.
+- Edit a popup.
+- Delete a popup.
+- Enable or disable a popup.
+- Set popup title and message.
+- Add images.
+- Add buttons and links.
+- Set popup dimensions.
+- Set colors and design.
+- Set display position.
+- Set start and end dates.
+- Set display frequency.
+- Set a delay before display.
+- Set a close button.
+- Set a dismiss option.
+- Set user targeting.
+- Set page targeting.
+- Preview mobile and desktop versions.
+
+Frequency options should include:
+
+- Every visit.
+- Once per session.
+- Once per day.
+- Once per user.
+- Only until dismissed.
+- Custom frequency.
+
+Prevent repeated popup spam.
+
+Respect the user's dismissal settings and applicable privacy requirements.
+
+Support English and Urdu popup content.
+
+---
+
+# 11. COMPLETE CONTROL OVER STUDENT, AGENT AND TEACHER DASHBOARDS
+
+I want to manage dashboards without requiring a developer to edit source code for routine configuration.
+
+For each dashboard, provide separate controls for:
+
+- Dashboard layout.
+- Sidebar items.
+- Menu labels.
+- Dashboard cards.
+- Statistics widgets.
+- Quick actions.
+- Notifications.
+- Announcements.
+- Promotional content.
+- Available features.
+- Feature visibility.
+- Feature permissions.
+- Display order.
+- Mobile layout.
+- Empty-state messages.
+
+Allow SuperAdmin to enable or disable individual features.
+
+Allow changing labels, descriptions, icons, and display order where appropriate.
+
+Allow separate dashboard configuration for Student, Agent, and Teacher roles.
+
+**Important distinction:** Hiding a feature in the interface must never replace backend authorization. Disabled or unauthorized functionality must also be blocked by the backend API.
+
+Do not allow an administrator to accidentally disable essential security controls, authentication, database protections, or audit logging.
+
+---
+
+# 12. EVERY ADDABLE FEATURE MUST HAVE A COMPLETE LIFECYCLE
+
+For every administrator-managed item, implement the appropriate actions:
+
+- Create.
+- View.
+- Edit.
+- Update.
+- Enable.
+- Disable.
+- Publish.
+- Unpublish.
+- Schedule.
+- Archive.
+- Restore.
+- Delete.
+
+Not every item needs every action. For example, financial transactions must not be deleted simply because an administrator wants to remove a dashboard item.
+
+Use soft deletion or archival for content wherever appropriate.
+
+Use permanent deletion only when legally and technically appropriate and after confirmation.
+
+Provide:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Bulk actions where safe.
+- Status indicators.
+- Created date.
+- Updated date.
+- Created by.
+- Last modified by.
+- Audit history.
+
+Never leave orphaned records or broken relationships after deleting content.
+
+When an item is referenced by an active user, course, payment, subscription, or financial record, use safe deactivation or archival instead of destructive deletion.
+
+---
+
+# 13. LIVE UPDATES AND REAL-TIME DASHBOARDS
+
+All dashboards must support real-time updates without requiring manual page refreshes.
+
+Use a suitable real-time approach supported by the actual hosting environment, such as WebSockets, Socket.IO, Server-Sent Events, or secure polling fallback.
+
+Update relevant information immediately after successful database transactions:
+
+- New user registration.
+- Student profile changes.
+- Agent referral updates.
+- Deposit approval.
+- Wallet credit.
+- Wallet deduction.
+- Course enrollment.
+- Course billing.
+- Service activation.
+- Service credit deduction.
+- Withdrawal status.
+- Commission changes.
+- Announcement publication.
+- Promotion changes.
+- Popup changes.
+- Chat messages.
+- Ticket updates.
+- Account suspension.
+- Account reactivation.
+- API credential changes.
+
+The database remains the source of truth.
+
+Only broadcast financial events after the corresponding database transaction has successfully committed.
+
+Ensure users can only receive events belonging to their own account or authorized role.
+
+If WebSockets are not supported by the hosting plan, provide a secure alternative and document the limitations. Do not pretend that real-time functionality is working when it is not.
+
+---
+
+# 14. SECURITY, ADMIN PERMISSIONS AND AUDIT LOGGING
+
+Implement a strict role-based access control system.
+
+Roles may include:
+
+- SuperAdmin.
+- Admin.
+- Student.
+- Agent.
+- Teacher.
+- Support Staff, if enabled.
+
+Provide granular permissions for individual management pages and actions.
+
+Examples:
+
+- View students.
+- Edit students.
+- Suspend students.
+- Delete/anonymize eligible user data.
+- Approve deposits.
+- Approve withdrawals.
+- Change course prices.
+- Manage promotions.
+- Generate API keys.
+- Configure email.
+- Run website updates.
+- Restore backups.
+
+Only authorized SuperAdmins should access critical deployment, database, backup, API secret, and security settings unless explicitly delegated.
+
+Log all sensitive administrator actions:
+
+- Who performed the action.
+- What was changed.
+- Previous value where appropriate.
+- New value where appropriate.
+- Date and time.
+- IP address where legally appropriate.
+- Related record.
+- Success or failure.
+
+Protect all forms and API endpoints with server-side validation, secure sessions, CSRF protection where applicable, prepared database queries, secure password hashing, access control, and rate limiting.
+
+Never expose secrets in frontend source code, JavaScript bundles, public logs, or API responses.
+
+---
+
+# 15. DATABASE RELATIONSHIPS AND DATA INTEGRITY AUDIT
+
+Inspect the entire existing database.
+
+Create a database relationship report covering:
+
+- Users.
+- Roles.
+- Student profiles.
+- Agent profiles.
+- Teacher profiles.
+- Courses.
+- Course categories.
+- Enrollments.
+- Lectures.
+- Feedback.
+- Teacher ratings.
+- Wallets.
+- Transactions.
+- Deposits.
+- Withdrawals.
+- Commissions.
+- Referrals.
+- Services.
+- Service subscriptions.
+- Credit transactions.
+- Announcements.
+- Promotions.
+- Popups.
+- Notifications.
+- Chat conversations.
+- Chat messages.
+- Support tickets.
+- API credentials.
+- Email settings.
+- OTP records.
+- Backups.
+- Database migrations.
+- Audit logs.
+
+Check:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Nullability.
+- Data types.
+- Referential integrity.
+- Duplicate records.
+- Missing relationships.
+- Orphaned records.
+- Incorrect role ownership.
+- Invalid financial references.
+
+Do not create duplicate tables simply because the new version uses different naming conventions.
+
+If an existing table can be safely reused, reuse it.
+
+If a table must be renamed or transformed, use a migration that preserves the original data and relationships.
+
+Use appropriate decimal types for financial amounts and atomic database transactions for financial operations.
+
+---
+
+# 16. LANGUAGE, RESPONSIVE DESIGN AND USER EXPERIENCE
+
+Maintain complete English and Urdu (Pakistan) language support.
+
+Requirements:
+
+- English interface.
+- Urdu (Pakistan) interface.
+- Correct right-to-left layout.
+- Language-aware forms.
+- Language-aware email templates.
+- Language-aware OTP messages.
+- Language-aware announcements.
+- Language-aware popups.
+- Language-aware chatbot content.
+- Language-aware validation errors.
+
+Ensure all pages are responsive for:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android mobile.
+- iPhone.
+
+Use a premium, professional design consistent with The Grapes Institute branding.
+
+The Admin Dashboard must be organized, readable, and easy to operate.
+
+Do not overcrowd the sidebar or combine unrelated settings.
+
+Use expandable sidebar groups, but maintain separate pages for separate management functions.
+
+---
+
+# 17. COMPLETE WEBSITE AUDIT BEFORE FINAL DELIVERY
+
+Before considering the project complete, inspect the entire source code and database.
+
+Check for:
+
+- Missing pages.
+- Missing backend functions.
+- Missing frontend functionality.
+- Broken links.
+- Nonfunctional buttons.
+- Incomplete forms.
+- Signup validation failures.
+- Incorrect redirects.
+- Permission bypasses.
+- Missing database relationships.
+- Duplicate records.
+- Incorrect financial calculations.
+- Broken API endpoints.
+- Missing API authentication.
+- Incorrect email configuration.
+- OTP bypasses.
+- Broken announcement bar.
+- Broken promotion management.
+- Broken popup management.
+- Dashboard configuration errors.
+- Backup failures.
+- Unsafe update procedures.
+- Database migration failures.
+- Missing error handling.
+- Missing mobile responsiveness.
+- Security vulnerabilities.
+- Demo content and placeholder data.
+
+Test each feature using realistic test accounts for Student, Agent, Teacher, Admin, and SuperAdmin.
+
+Do not use production customer accounts or real financial balances for destructive testing.
+
+Create automated tests and safe test fixtures.
+
+Do not report a feature as complete merely because its page or button exists. Verify the complete frontend-to-backend-to-database workflow.
+
+---
+
+# 18. HOSTINGER PRODUCTION COMPATIBILITY
+
+The final project must include a complete Hostinger deployment package.
+
+Inspect the existing technology stack before choosing the deployment strategy.
+
+If the application uses Node.js/Express, verify that the selected Hostinger hosting plan supports the required Node.js application runtime, persistent processes, and any real-time services required.
+
+Do not assume that ordinary static hosting or PHP-only hosting can run a persistent Express server or WebSocket service.
+
+If the hosting environment cannot support a required feature, provide a genuine compatible alternative and clearly explain the limitation.
+
+Prepare:
+
+- Production configuration.
+- Secure environment variable handling.
+- Database connection setup.
+- Database migration runner.
+- Backup system.
+- File update package.
+- Required cron configuration.
+- API documentation.
+- Email configuration guide.
+- OTP setup guide.
+- Domain and DNS configuration guide.
+- SSL/HTTPS requirements.
+- Error logging.
+- Deployment instructions.
+- Recovery instructions.
+
+My goal is to upload/extract the prepared ZIP through Hostinger File Manager and complete only the necessary one-time hosting configuration.
+
+Do not require unnecessary manual development commands on the hosting server.
+
+Where dependencies must be installed or application assets must be built, prepare them in advance when technically and legally appropriate. Include required runtime dependencies or a properly bundled deployment package.
+
+Do not remove essential production dependencies just to make the ZIP smaller.
+
+---
+
+# 19. FINAL DELIVERY REQUIREMENTS
+
+Deliver a complete upgraded project, not just a design or a list of recommendations.
+
+Provide:
+
+1. Complete updated source code.
+2. Complete frontend and backend.
+3. Updated database migration files.
+4. Safe database upgrade system.
+5. Backup and restore system.
+6. Website file update system.
+7. API Management Dashboard.
+8. Mobile API endpoints and documentation.
+9. Gmail and business email configuration.
+10. OTP management.
+11. Fixed Student and Agent registration.
+12. Complete announcement management.
+13. Complete promotion management.
+14. Complete popup management.
+15. Individual dashboard management controls.
+16. Full role and permission management.
+17. Security and audit logging.
+18. Responsive English and Urdu interface.
+19. Automated tests.
+20. Hostinger deployment guide.
+21. Database migration guide.
+22. Backup and recovery guide.
+23. Mobile application API integration guide.
+24. Final ZIP package.
+25. README with clear installation and update instructions.
+
+## Final ZIP structure
+
+Organize the project professionally. Adapt the structure to the actual framework.
+
+Include clearly separated directories for:
+
+- Application source.
+- Backend.
+- Frontend.
+- API.
+- Database migrations.
+- Deployment scripts.
+- Backup utilities.
+- Documentation.
+- Tests.
+- Production assets.
+
+Do not include:
+
+- Demo users in production.
+- Fake payment records.
+- Placeholder API credentials.
+- Default production passwords.
+- Exposed environment secrets.
+- Unnecessary temporary files.
+- Development-only configuration in production.
+
+---
+
+# 20. FINAL ACCEPTANCE CHECKLIST
+
+Before delivery, verify each item.
+
+### Database safety
+- [ ] Existing database is detected.
+- [ ] Existing database is never automatically replaced.
+- [ ] Missing tables are created safely.
+- [ ] Missing columns and indexes are migrated safely.
+- [ ] Existing customer data is preserved.
+- [ ] Existing financial records are preserved.
+- [ ] Migration history is recorded.
+- [ ] Failed migrations stop safely.
+
+### Website updates
+- [ ] Existing configuration is preserved.
+- [ ] User uploads are preserved.
+- [ ] Application files can be updated safely.
+- [ ] Database backup runs before migration.
+- [ ] Website backup runs before file replacement.
+- [ ] Update logs are available.
+- [ ] Recovery instructions are provided.
+
+### Mobile API
+- [ ] API key generation works.
+- [ ] API permissions work.
+- [ ] API credentials can be revoked.
+- [ ] Mobile authentication works.
+- [ ] User roles are enforced.
+- [ ] Financial endpoints are protected.
+- [ ] API documentation is provided.
+
+### Email and OTP
+- [ ] Gmail configuration is available.
+- [ ] Business email configuration is available.
+- [ ] SMTP/OAuth configuration is secure.
+- [ ] Test email works.
+- [ ] OTP settings are configurable.
+- [ ] OTP expiry and rate limits work.
+
+### Registration
+- [ ] Student required fields are enforced.
+- [ ] Agent required fields are enforced.
+- [ ] Backend validation works.
+- [ ] Invalid referrals are rejected.
+- [ ] Duplicate submissions are prevented.
+- [ ] Registration redirects correctly.
+
+### Admin Control Center
+- [ ] Announcement bar can be created, edited, disabled, and removed.
+- [ ] Promotions are individually manageable.
+- [ ] Popups are individually manageable.
+- [ ] Student dashboard features are manageable.
+- [ ] Agent dashboard features are manageable.
+- [ ] Teacher dashboard features are manageable.
+- [ ] Separate management pages exist.
+- [ ] Role permissions are enforced.
+- [ ] All important changes are logged.
+
+### Final quality
+- [ ] No critical bugs.
+- [ ] No broken buttons.
+- [ ] No missing pages.
+- [ ] No major database relationship errors.
+- [ ] No critical security vulnerabilities.
+- [ ] No fake functionality.
+- [ ] Desktop, tablet, and mobile tested.
+- [ ] English and Urdu tested.
+- [ ] Hostinger deployment compatibility verified.
+
+---
+
+# FINAL INSTRUCTIONS — DO NOT IGNORE
+
+1. First inspect my actual existing source code and database structure.
+2. Do not assume that my existing database is empty.
+3. Do not replace my existing database with a fresh database.
+4. Do not delete existing users, financial data, courses, enrollments, or uploads.
+5. Do not create duplicate functionality when an existing working feature can be upgraded.
+6. Do not create empty pages or decorative controls.
+7. Every admin control must connect to real backend functionality and persistent database storage.
+8. Every sensitive action must have appropriate authorization and audit logging.
+9. Every update must be designed to preserve existing data.
+10. Test the entire system before final delivery.
+11. Fix detected bugs instead of merely listing them.
+12. Clearly document anything that cannot be implemented because of hosting, provider, or external integration limitations.
+13. Do not claim success for an untested feature.
+14. Do not remove existing working features unless there is a documented technical reason and a safe migration plan.
+15. Prioritize data preservation, security, backward compatibility, and reliable future updates over shortcuts.
+
+**The final objective:** I should be able to continue operating The Grapes Institute website, add new features, rebuild the website in future, upload and extract a new version through Hostinger File Manager, and safely upgrade the application while keeping my existing database, users, balances, payments, courses, records, settings, and uploaded files intact.

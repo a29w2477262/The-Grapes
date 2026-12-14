@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Referral Portal — The Grapes Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/tgi-recruitment-hero-media.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Sidebar -->
+  <aside class="w-64 shrink-0 bg-light-surface-container-lowest border-e border-light-outline-variant min-h-[1024px] hidden md:flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm px-2">
+        <div data-site-logo-wrap class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+        </div>
+        <div>
+          <div class="font-title text-title-md text-light-on-surface leading-tight">The Grapes</div>
+          <div class="font-label text-label-sm text-light-on-surface-variant">Agent Portal</div>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Agent Navigation">
+        <button type="button" data-agent-tab="overview" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span>Target &amp; Network</span>
+        </button>
+        <button type="button" data-agent-tab="banking" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+          <span>Banking &amp; Payouts</span>
+        </button>
+        <button type="button" data-agent-tab="profile" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+          <span>Professional Profile</span>
+        </button>
+        <button type="button" data-agent-tab="updates" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          <span>Offers, News &amp; Policies</span>
+        </button>
+        <button type="button" data-agent-tab="tickets" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          <span>Support Tickets</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Static Agent ID / Referral</span>
+      <span id="agtSidebarId" class="font-mono text-mono-md text-light-primary">—</span>
+      <span class="self-start inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Identity Verified</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 id="agtHeaderName" data-i18n="agentHeading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Agent Dashboard</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Referral Code: <span id="agtHeaderId" class="font-mono text-mono-md text-light-primary">—</span></p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">اردو</span>
+        </button>
+        <a href="../home/Home.html" class="px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg">Public Site</a>
+        <button type="button" data-logout="1" class="px-3.5 py-2 rounded bg-light-error-container text-light-on-error-container font-label text-label-lg">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div id="agent-panel-overview" class="agent-panel flex flex-col gap-gutter-lg">
+      <!-- Startup Offer & Target Banner -->
+      <section id="overview" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-light-secondary uppercase">Admin-Configured Monthly Plan</span>
+            <h2 id="agtTargetHeading" class="font-headline text-headline-md text-light-on-surface">Monthly Target: —</h2>
+          </div>
+          <span id="agtTargetBadge" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Progress: —</span>
+        </div>
+
+        <div class="w-full bg-light-surface-container-low rounded-full h-3 overflow-hidden border border-light-outline-variant">
+          <div id="agtTargetBar" class="bg-light-primary h-3 rounded-full transition-all" style="width: 0%;"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-on-surface-variant">First-Month Fee Commission</div>
+            <div id="agtCommissionPct" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">—</div>
+            <div id="agtPerAdmBonusText" class="text-[12px] text-success font-medium mt-0.5">Per approved referred student</div>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Monthly Salary Eligibility</div>
+            <div id="agtSalaryPkr" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">—</div>
+            <div id="agtSalaryStatus" class="text-body-md text-success">Base salary for active plan</div>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Available Wallet (Credits &amp; PKR)</div>
+            <div id="agtWalletText" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">—</div>
+            <div id="agtCreditRateText" class="text-body-md text-light-on-surface-variant">1 Credit = Rs. 10 (Admin Rate)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent Performance, Info-Required & Inquiry Notifications -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+          <div class="flex items-center gap-2">
+            <h2 class="font-title text-title-lg text-light-on-surface">Performance, Info-Required &amp; Inquiry Notifications</h2>
+            <span id="agtNotifBadge" class="hidden px-2 py-0.5 rounded-full bg-warning text-white font-label text-[11px] tabular-nums">0</span>
+          </div>
+          <button id="agtMarkAllReadBtn" type="button" class="px-3 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low">Mark All Read</button>
+        </div>
+        <div id="agtNotificationsList" class="flex flex-col gap-2">
+          <div class="text-body-md text-light-on-surface-variant">Checking notifications...</div>
+        </div>
+      </section>
+
+      <!-- Referral Attribution Ledger -->
+      <section id="network" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-title text-title-lg text-light-on-surface">Referred Students &amp; Downstream Agents</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="agtReferralLinkInput" type="text" readonly class="px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-[12px] min-w-[240px]">
+            <button type="button" id="copyCodeBtn" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Copy Referral Link</button>
+          </div>
+        </div>
+        <p id="agtCopyStatus" class="hidden text-body-md"></p>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto border border-light-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Referred ID / Name</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Role</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Attribution State</th>
+                <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Registered</th>
+              </tr>
+            </thead>
+            <tbody id="agtNetworkTbody" class="divide-y divide-light-outline-variant">
+              <tr><td colspan="4" class="px-4 py-3 text-body-md text-light-on-surface-variant">Loading referral network...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Monthly Target Package Selection (Using Credits) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Monthly Target Packages (Activate with Credits)</h2>
+            <p class="text-body-md text-light-on-surface-variant">Select or upgrade your monthly admission target using your available Credit balance.</p>
+          </div>
+          <span id="activePkgBadge" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active: Starter Target (4 Admissions)</span>
+        </div>
+        <div id="agtTargetPackagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-md border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading target packages...</div>
+        </div>
+      </section>
+
+      <!-- Account Credit Top-Up & Withdrawal -->
+      <section id="withdrawals" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Top-Up Agent Credit Account</h2>
+          <p class="text-body-md text-light-on-surface-variant">Add Credits (1 Cr = Rs. 10) via JazzCash, Easypaisa, or Meezan Bank to activate higher monthly target packages.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <select id="agtTopupAmountSelect" aria-label="Top-up amount" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+              <option value="5000">Rs. 5,000 → 500 Credits</option>
+              <option value="10000">Rs. 10,000 → 1,000 Credits</option>
+              <option value="15000">Rs. 15,000 → 1,500 Credits</option>
+            </select>
+            <select id="agtTopupMethodSelect" aria-label="Top-up payment method" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option value="2">JazzCash (0330-9996272)</option>
+              <option value="3">Easypaisa (0304-8094651)</option>
+              <option value="1">Meezan Bank IBAN</option>
+            </select>
+          </div>
+          <div id="agtTopupMethodInfoCard" class="hidden p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5 flex-1 min-w-[180px]">
+              <div id="agtTopupPmTitle" class="font-label text-label-sm text-light-secondary"></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="agtTopupPmNumber" class="font-mono text-[12px] text-light-primary"></span>
+                <button id="agtTopupCopyBtn" type="button" class="px-2 py-0.5 rounded border border-light-outline-variant bg-white text-[11px] font-label">Copy</button>
+              </div>
+              <p id="agtTopupPmInstructions" class="text-[12px] text-light-on-surface-variant"></p>
+            </div>
+            <div id="agtTopupQrWrap" class="hidden p-1.5 rounded bg-white border border-light-outline-variant shrink-0">
+              <img id="agtTopupQrImg" src="" alt="Top-Up QR Code" class="w-24 h-24 object-contain">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <input id="topupTxInput" type="text" placeholder="Enter Transaction / TID Reference" class="flex-1 min-w-[180px] px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+            <button id="topupBtn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Submit Top-Up</button>
+          </div>
+          <p id="topupMsg" class="hidden text-body-md text-success">Top-up request submitted for admin credit verification.</p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-title text-title-lg text-light-on-surface">Withdraw Eligible Credits to PKR</h2>
+              <span id="agtMinWithdrawBadge" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">Min: 500 Cr</span>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant mt-1">Subject to admin-configured minimum withdrawal, verification, and payout schedule.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <input id="agtWithdrawCreditsInput" type="number" min="1" placeholder="Credits to withdraw (e.g., 500)" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+              <div id="agtWithdrawPkrPreview" class="text-[12px] font-mono text-light-primary">= Rs. 0 PKR at live rate</div>
+            </div>
+            <input id="agtWithdrawDetailsInput" type="text" placeholder="Receiving JazzCash / EasyPaisa / IBAN" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md self-start">
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="agtWithdrawBtn" type="button" class="self-start px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">Request Withdrawal</button>
+            <p id="agtWithdrawMsg" class="hidden text-body-md"></p>
+          </div>
+        </div>
+      </section>
+      <div id="agtCourseCatalogueMount" class="flex flex-col gap-gutter-md"></div>
+      <div id="packAgentFinanceMount" class="flex flex-col gap-gutter-md"></div>
+      </div>
+
+      <!-- Tab 2: Banking & Payout Information -->
+      <section id="agent-panel-banking" class="agent-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Banking &amp; Payout Information</h2>
+            <p class="text-body-md text-light-on-surface-variant">Manage your verified bank account, JazzCash, or Easypaisa details for salary and commission withdrawals.</p>
+          </div>
+          <span id="agtBankStatusBadge" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Payout Account Verified</span>
+        </div>
+
+        <form id="bankingForm" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Bank / Wallet Provider *</span>
+            <select id="agtBankProvider" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option>Meezan Bank</option>
+              <option>HBL (Habib Bank Limited)</option>
+              <option>JazzCash Mobile Account</option>
+              <option>Easypaisa Mobile Account</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Account Title *</span>
+            <input id="agtAccountTitle" type="text" required class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">IBAN / Account Number *</span>
+            <input id="agtIban" type="text" required class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Branch / City</span>
+            <input id="agtBranchCity" type="text" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <div class="md:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Banking Details</button>
+            <span id="bankSavedMsg" class="hidden text-body-md text-success">Banking details updated and queued for verification if changed.</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 3: Professional Profile & Details -->
+      <section id="agent-panel-profile" class="agent-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Agent Professional Profile</h2>
+            <p class="text-body-md text-light-on-surface-variant">Static Agent ID <span id="agtProfileStaticId" class="font-mono text-mono-md text-light-primary">—</span> • Identity documents remain private.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">CNIC Verified</span>
+        </div>
+
+        <form id="profileForm" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Full Name</span>
+            <input id="agtFullName" type="text" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">WhatsApp / Contact Number</span>
+            <input id="agtPhone" type="tel" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">City / Region</span>
+            <input id="agtCity" type="text" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Primary Outreach Focus</span>
+            <input id="agtOutreachFocus" type="text" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Professional Bio</span>
+            <textarea id="agtBio" rows="3" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></textarea>
+          </label>
+          <div class="md:col-span-2 flex flex-wrap items-center gap-gutter-md">
+            <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Update Profile</button>
+            <span id="profileSavedMsg" class="hidden text-body-md text-success">Professional profile saved.</span>
+          </div>
+        </form>
+
+        <!-- Two-Step Verification (2FA) Control -->
+        <div class="pt-4 mt-2 border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Two-Step Verification (2FA)</h3>
+              <p class="text-body-md text-light-on-surface-variant">Enable or disable Two-Step Verification and select your preferred OTP delivery channel.</p>
+            </div>
+            <span id="twoFactorStatusBadge" class="px-3 py-1 rounded-full bg-light-surface-container-high font-label text-label-sm">2FA: OFF</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-center">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input id="twoFactorToggleChk" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-lg text-light-on-surface">Enable Two-Step Verification on Login</span>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface">Verification Channel</span>
+              <select id="twoFactorChannelSelect" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="EMAIL">Email OTP</option>
+                <option value="PHONE">Phone (SMS) OTP</option>
+                <option value="WHATSAPP">WhatsApp OTP</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="saveTwoFactorBtn" type="button" class="px-5 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Save 2FA Settings</button>
+            <span id="twoFactorMsg" class="hidden text-body-md"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Upcoming Offers, News & Policies -->
+      <section id="agent-panel-updates" class="agent-panel hidden flex-col gap-gutter-lg">
+        <div id="agtUpdatesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg text-body-md text-light-on-surface-variant">Loading institute updates...</div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Agent Support Tickets -->
+      <section id="agent-panel-tickets" class="agent-panel hidden flex-col gap-gutter-md">
+        <form id="agtTicketForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface">Open Support Ticket / Reply to Admin Inquiry</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <input id="agtTicketSubject" type="text" required placeholder="Subject" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <select id="agtTicketCategory" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="GENERAL">GENERAL</option>
+              <option value="COMMISSION">COMMISSION</option>
+              <option value="PAYOUT">PAYOUT</option>
+              <option value="ADMISSION">ADMISSION</option>
+            </select>
+            <select id="agtTicketPriority" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="NORMAL">NORMAL</option>
+              <option value="HIGH">HIGH</option>
+              <option value="URGENT">URGENT</option>
+            </select>
+          </div>
+          <textarea id="agtTicketBody" rows="3" required placeholder="Enter message or inquiry response..." class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-white font-label text-label-sm">Submit Ticket</button>
+            <p id="agtTicketMsg" class="hidden text-body-md"></p>
+          </div>
+        </form>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">Ticket History</h3>
+          <div id="agtTicketsList" class="flex flex-col gap-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".agent-nav").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-agent-tab");
+        document.querySelectorAll(".agent-nav").forEach(b => {
+          b.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start";
+        });
+        btn.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start";
+        document.querySelectorAll(".agent-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("agent-panel-" + target).classList.remove("hidden");
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "The Grapes Institute",
+  "description": "The Grapes Official academic portal, admin control center, LMS, recruitment platform, and mobile API suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

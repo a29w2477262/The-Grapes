@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Grapes Institute — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/home/Home.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Grapes Institute – 20 IT &amp; E-Commerce Courses" />
+  <meta property="og:description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+  <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
+  <meta property="og:url" content="__APP_ORIGIN__/home/Home.html" />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Grapes Institute – 20 IT &amp; E-Commerce Courses" />
+  <meta name="twitter:description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/seo-adsense.js" defer></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/tgi-recruitment-hero-media.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Address & Contact Bar (Admin-Customizable) -->
+  <div id="topUtilityBar" class="bg-light-primary text-light-on-primary px-gutter-md py-1.5 text-[11px] font-label border-b border-light-primary-container">
+    <div class="flex flex-wrap items-center justify-between gap-1.5">
+      <span class="inline-flex items-center gap-1 truncate">
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
+        <span id="topbarAddressText">Mian Channu Campus — Online &amp; Physical Classes</span>
+      </span>
+      <span class="inline-flex items-center gap-2 tabular-nums">
+        <span id="topbarPhonePrimary">03309996272 – M Awais</span>
+        <a id="topbarWhatsappLink" href="https://wa.me/923309996272" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-full bg-success text-on-success font-semibold">WhatsApp</a>
+      </span>
+    </div>
+    <div id="topbarNoticeWrap" class="hidden mt-1">
+      <a id="topbarNoticeLink" href="../admissions-registration/AdmissionsRegistration.html" class="underline font-semibold"></a>
+    </div>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <div data-site-logo-wrap="1" class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center overflow-hidden shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+      </div>
+      <div>
+        <div id="mobBrandTitle" data-i18n="brandTitle" class="font-title text-title-md text-light-on-surface leading-tight">The Grapes Institute</div>
+        <div id="mobBrandSub" data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant">Mian Channu</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-xs">
+      <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">اردو</button>
+      <a href="../admissions-registration/AdmissionsRegistration.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Apply</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+    <!-- Mobile Hero -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+      <img src="/assets/images/campus_lab.jpg" alt="The Grapes Institute computer lab" class="w-full h-44 object-cover rounded-md">
+      <h1 data-i18n="heroTitle" class="font-display text-display-lg-mobile text-light-on-surface text-balance">IT &amp; E-Commerce Training</h1>
+      <p data-i18n="heroSubtitle" class="text-body-md text-light-on-surface-variant">Online (Day/Night) &amp; Physical (Day/Evening) batches. Admin-verified Static IDs.</p>
+      <div class="flex flex-col gap-gutter-xs">
+        <a data-i18n="heroPrimaryCta" href="../admissions-registration-mobile/AdmissionsRegistrationMobile.html" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-center">Start Admission</a>
+        <a data-i18n="navPortal" href="../login-mobile/LoginMobile.html" class="w-full py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-lg text-center">Portal Sign In (Role-Based)</a>
+      </div>
+    </section>
+
+    <div id="adSlotHeader" class="hidden"></div>
+
+    <!-- Searchable Dynamic Courses List -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex flex-col gap-1">
+        <h2 data-i18n="catalogueTitle" class="font-headline text-headline-lg-mobile text-light-on-surface">Course &amp; Program Catalogue</h2>
+        <p data-i18n="catalogueSub" class="text-body-md text-light-on-surface-variant">Dynamic pricing tiers, benefits &amp; feature comparison for every course.</p>
+      </div>
+      <input id="mobCourseSearchInput" type="search" placeholder="Search Amazon, Python, SEO..." class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-cat="all" class="mob-cat-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+        <button type="button" data-cat="ecommerce" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">E-Commerce</button>
+        <button type="button" data-cat="digital" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Digital</button>
+        <button type="button" data-cat="programming" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Coding</button>
+        <button type="button" data-cat="it" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">IT</button>
+      </div>
+      <div id="adSlotInfeed" class="hidden"></div>
+      <div id="mobCoursesList" class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading live programs...</div>
+      </div>
+    </section>
+
+    <!-- Grand Seminars, Scholarships & Career Counselling -->
+    <section id="packPublicShowcase" class="flex flex-col gap-gutter-sm"></section>
+
+    <!-- Public Media, Social & YouTube Showcase -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 data-i18n="socialHeading" class="font-title text-title-md text-light-on-surface">Social Media &amp; YouTube</h2>
+      <div id="publicYoutubeShowcase" class="hidden"></div>
+      <div data-social-links="1" class="flex flex-wrap gap-2"></div>
+      <h3 data-i18n="publicMediaHeading" class="font-title text-title-md text-light-on-surface pt-2">Campus Media &amp; Brochures</h3>
+      <div id="publicMediaShowcaseGrid" class="flex flex-col gap-gutter-sm"></div>
+    </section>
+
+    <div id="adSlotFooter" class="hidden"></div>
+
+    <!-- Contact Card -->
+    <section class="bg-light-inverse-surface text-light-inverse-on-surface rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+      <div class="font-title text-title-md">Mian Channu Contacts</div>
+      <div id="footerPhone1" class="font-mono text-mono-md tabular-nums">03309996272 – M Awais</div>
+      <div id="footerPhone2" class="font-mono text-mono-md tabular-nums">03048094651 – Rana Shawal</div>
+      <div id="footerEmailText" class="text-body-md opacity-90">admissions@thegrapesinstitute.pk</div>
+      <div id="footerAddressText" class="text-body-md opacity-80">Mian Channu Campus — Online &amp; Physical Classes</div>
+    </section>
+  </main>
+
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-6 mt-8 border-t border-light-outline-variant"><div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs"><span id="footerCopyrightText">© 2026 The Grapes Institute, Mian Channu</span><nav class="flex flex-wrap gap-4"><a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a><a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a><a href="../legal/Terms.html" class="hover:underline">Terms</a><a href="../legal/CookiePolicy.html" class="hover:underline">Cookies</a></nav></div></footer>
+
+  <!-- Mobile Course Detail & Dynamic Tiers Modal / Full Page View -->
+  <div id="mobCourseModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-2" role="dialog" aria-modal="true">
+    <div id="mobCourseModalDialog" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-lg max-h-[88vh] overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-start justify-between gap-2 border-b border-light-outline-variant pb-2">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <img id="mobModalCourseThumb" src="" alt="Course banner" class="hidden w-14 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <span id="mobModalCategory" class="font-label text-label-sm text-light-secondary uppercase"></span>
+            <h3 id="mobModalTitle" class="font-headline text-title-lg text-light-on-surface"></h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="mobToggleFullPageBtn" type="button" class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary text-label-sm">Full Page</button>
+          <button id="mobCloseModalBtn" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant text-label-sm">Close</button>
+        </div>
+      </div>
+      <div id="mobModalCreditBadge" class="inline-flex self-start px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-[11px] tabular-nums">1 Cr = Rs. 10 PKR</div>
+      <p id="mobModalDesc" class="text-body-md text-light-on-surface-variant"></p>
+      <div id="mobModalCourseVideoWrap"></div>
+      <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+        <div data-i18n="modalTargetAudience" class="font-title text-title-md text-light-on-surface">Who This Course Is For</div>
+        <p id="mobModalAudience" class="text-body-md text-light-on-surface-variant mt-0.5"></p>
+      </div>
+      <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+        <div data-i18n="modalCourseBenefits" class="font-title text-title-md text-light-on-surface">Course Benefits</div>
+        <ul id="mobModalBenefits" class="list-disc pl-5 text-body-md text-light-on-surface-variant mt-1 flex flex-col gap-0.5"></ul>
+      </div>
+      <div data-i18n="modalPricingTiers" class="font-title text-title-md text-light-on-surface">Pricing Tiers &amp; Offers</div>
+      <div id="mobModalPackages" class="flex flex-col gap-gutter-xs"></div>
+      <div data-i18n="modalCompareTitle" class="font-title text-title-md text-light-on-surface pt-1">Feature Comparison</div>
+      <div id="mobModalComparison" class="overflow-x-auto border border-light-outline-variant rounded"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let mobCourses = [];
+      let mobActiveCat = "all";
+      let mobActiveCourse = null;
+      let mobIsFullPage = false;
+      let mobCreditRatePkr = 10;
+      const listEl = document.getElementById("mobCoursesList");
+      const searchEl = document.getElementById("mobCourseSearchInput");
+      const modalEl = document.getElementById("mobCourseModal");
+      const modalDialogEl = document.getElementById("mobCourseModalDialog");
+
+      function applyMobPackagesMode(full) {
+        mobIsFullPage = Boolean(full);
+        if (modalDialogEl) {
+          modalDialogEl.className = mobIsFullPage
+            ? "bg-light-surface-container-lowest w-screen h-screen max-w-none max-h-none rounded-none overflow-y-auto p-4 flex flex-col gap-gutter-sm"
+            : "bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-lg max-h-[88vh] overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm";
+        }
+        if (modalEl) {
+          modalEl.className = mobIsFullPage
+            ? "fixed inset-0 z-50 bg-light-surface-container-lowest flex flex-col"
+            : "fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-2";
+          if (!mobActiveCourse) modalEl.classList.add("hidden");
+        }
+        const tBtn = document.getElementById("mobToggleFullPageBtn");
+        if (tBtn) tBtn.textContent = mobIsFullPage ? "Compact" : "Full Page";
+      }
+
+      document.getElementById("mobToggleFullPageBtn")?.addEventListener("click", () => {
+        applyMobPackagesMode(!mobIsFullPage);
+      });
+
+      function trC(c, field) {
+        return window.TGI_I18N ? window.TGI_I18N.translateCourseField(c, field) : (c[field] || "");
+      }
+
+      function renderMobCourses() {
+        if (!listEl) return;
+        const q = (searchEl?.value || "").trim().toLowerCase();
+        const filtered = mobCourses.filter((c) => {
+          const okCat = mobActiveCat === "all" || c.category === mobActiveCat;
+          const okQ = !q || (c.title || "").toLowerCase().includes(q) || (c.description || "").toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+        listEl.textContent = "";
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface-variant text-center";
+          empty.textContent = window.TGI_I18N?.getLang() === "ur" ? "کوئی کورس نہیں ملا۔" : "No courses match your filter.";
+          listEl.appendChild(empty);
+          return;
+        }
+        filtered.forEach((c) => {
+          const card = document.createElement("article");
+          card.className = "bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex items-stretch gap-gutter-sm";
+          const img = document.createElement("img");
+          img.src = /^(https?:\/\/|\/)/.test(c.thumbnail_url || "") ? c.thumbnail_url : "";
+          img.alt = c.title;
+          img.className = "w-24 object-cover shrink-0";
+          const body = document.createElement("div");
+          body.className = "p-gutter-sm flex-1 flex flex-col justify-between gap-1";
+          const top = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "font-title text-title-md text-light-on-surface";
+          title.textContent = trC(c, "title") || c.title;
+          const desc = document.createElement("div");
+          desc.className = "text-[12px] text-light-on-surface-variant line-clamp-2";
+          desc.textContent = trC(c, "description") || c.description;
+          top.append(title, desc);
+          const foot = document.createElement("div");
+          foot.className = "flex flex-wrap items-center justify-between gap-1.5 pt-1";
+          const meta = document.createElement("span");
+          meta.className = "font-label text-[11px] text-warning font-semibold tabular-nums";
+          meta.textContent = c.show_stars !== 0 ? `★ ${Number(c.rating || 4.8).toFixed(1)} (${c.review_count || 0})` : `${(c.packages || []).length} Tiers`;
+          const actions = document.createElement("div");
+          actions.className = "flex items-center gap-1 shrink-0";
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "inline-flex items-center gap-0.5 px-2 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap";
+          playBtn.textContent = window.TGI_I18N?.t("btnPlayVideo", "Play Video") || "Play Video";
+          playBtn.addEventListener("click", () => {
+            if (window.TGICourseVideo) window.TGICourseVideo.openCourseVideoModal(c, c.feature_video_url ? "feature" : "policy");
+          });
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] whitespace-nowrap";
+          btn.textContent = window.TGI_I18N?.t("viewPackages", "View Packages") || "View Packages";
+          btn.addEventListener("click", () => openMobModal(c));
+          actions.append(playBtn, btn);
+          foot.append(meta, actions);
+          body.append(top, foot);
+          card.append(img, body);
+          listEl.appendChild(card);
+        });
+      }
+
+      function openMobModal(c, forceFull) {
+        mobActiveCourse = c;
+        document.getElementById("mobModalCategory").textContent = `${trC(c, "category_label") || c.category_label} • ★ ${Number(c.rating || 4.8).toFixed(1)}`;
+        document.getElementById("mobModalTitle").textContent = trC(c, "title") || c.title;
+        document.getElementById("mobModalDesc").textContent = trC(c, "description") || c.description;
+        document.getElementById("mobModalAudience").textContent = trC(c, "target_audience") || "Students, freelancers & professionals.";
+        const thumbEl = document.getElementById("mobModalCourseThumb");
+        if (thumbEl) {
+          if (/^(https?:\/\/|\/)/.test(c.thumbnail_url || "")) {
+            thumbEl.src = c.thumbnail_url;
+            thumbEl.classList.remove("hidden");
+          } else {
+            thumbEl.classList.add("hidden");
+          }
+        }
+        const crBadge = document.getElementById("mobModalCreditBadge");
+        if (crBadge) {
+          const minFee = (c.packages || []).reduce((m, p) => Math.min(m, Number(p.fee_pkr) || m), Number(c.packages?.[0]?.fee_pkr || 12000));
+          const eqCredits = Math.ceil(minFee / Math.max(1, mobCreditRatePkr));
+          crBadge.textContent = `1 Cr = Rs. ${mobCreditRatePkr} PKR • From ${eqCredits} Cr`;
+        }
+        if (typeof forceFull === "boolean") applyMobPackagesMode(forceFull);
+        else applyMobPackagesMode(mobIsFullPage);
+
+        const vw = document.getElementById("mobModalCourseVideoWrap");
+        if (vw) {
+          vw.textContent = "";
+          if (window.TGICourseVideo) vw.appendChild(window.TGICourseVideo.createInlineBriefingWidget(c, { compact: true }));
+        }
+
+        const benEl = document.getElementById("mobModalBenefits");
+        benEl.textContent = "";
+        const bens = trC(c, "benefits");
+        (Array.isArray(bens) ? bens : []).forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          benEl.appendChild(li);
+        });
+
+        const pkgWrap = document.getElementById("mobModalPackages");
+        pkgWrap.textContent = "";
+        const pkgs = c.packages || [];
+        pkgs.forEach((p) => {
+          const box = document.createElement("div");
+          box.className = "p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1";
+          const h = document.createElement("div");
+          h.className = "font-title text-title-md text-light-on-surface";
+          h.textContent = `${window.TGI_I18N?.translatePkgField(p, "tier_name") || p.tier_name} — Rs. ${Number(p.fee_pkr).toLocaleString()}`;
+          const d = document.createElement("div");
+          d.className = "text-[12px] text-light-on-surface-variant";
+          d.textContent = window.TGI_I18N?.translatePkgField(p, "duration_summary") || p.duration_summary || "";
+          const a = document.createElement("a");
+          a.href = `../admissions-registration-mobile/AdmissionsRegistrationMobile.html?course=${encodeURIComponent(c.id)}&pkg=${encodeURIComponent(p.id || "")}`;
+          a.className = "mt-1 inline-flex justify-center px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
+          a.textContent = window.TGI_I18N?.t("modalSelectApply", "Select & Apply") || "Select & Apply";
+          box.append(h, d, a);
+          pkgWrap.appendChild(box);
+        });
+
+        const cmpEl = document.getElementById("mobModalComparison");
+        cmpEl.textContent = "";
+        const allF = [];
+        const seen = new Set();
+        pkgs.forEach((p) => (p.features || []).forEach((f) => {
+          const k = String(f).trim();
+          if (k && !seen.has(k.toLowerCase())) { seen.add(k.toLowerCase()); allF.push(k); }
+        }));
+        if (allF.length) {
+          const tbl = document.createElement("table");
+          tbl.className = "w-full text-[12px] border-collapse";
+          const thead = document.createElement("thead");
+          const hr = document.createElement("tr");
+          const h0 = document.createElement("th");
+          h0.className = "p-2 text-left bg-light-surface-container-low";
+          h0.textContent = "Feature";
+          hr.appendChild(h0);
+          pkgs.forEach((p) => {
+            const th = document.createElement("th");
+            th.className = "p-2 text-center bg-light-surface-container-low whitespace-nowrap";
+            th.textContent = window.TGI_I18N?.translatePkgField(p, "tier_name") || p.tier_name;
+            hr.appendChild(th);
+          });
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+          const tb = document.createElement("tbody");
+          allF.forEach((fk) => {
+            const tr = document.createElement("tr");
+            tr.className = "border-t border-light-outline-variant";
+            const td0 = document.createElement("td");
+            td0.className = "p-2";
+            td0.textContent = window.TGI_I18N?.translatePhrase(fk) || fk;
+            tr.appendChild(td0);
+            pkgs.forEach((p) => {
+              const td = document.createElement("td");
+              td.className = "p-2 text-center font-semibold";
+              const ok = (p.features || []).some((x) => String(x).trim().toLowerCase() === fk.toLowerCase());
+              td.textContent = ok ? "✓" : "—";
+              td.className += ok ? " text-success" : " text-light-outline";
+              tr.appendChild(td);
+            });
+            tb.appendChild(tr);
+          });
+          tbl.appendChild(tb);
+          cmpEl.appendChild(tbl);
+        }
+
+        modalEl.classList.remove("hidden");
+      }
+
+      document.getElementById("mobCloseModalBtn")?.addEventListener("click", () => {
+        modalEl.classList.add("hidden");
+        const vw = document.getElementById("mobModalCourseVideoWrap");
+        if (vw) vw.textContent = "";
+        mobActiveCourse = null;
+        applyMobPackagesMode(false);
+      });
+      document.querySelectorAll(".mob-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mobActiveCat = btn.getAttribute("data-cat") || "all";
+          document.querySelectorAll(".mob-cat-btn").forEach((b) => {
+            b.className = "mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm";
+          });
+          btn.className = "mob-cat-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm";
+          renderMobCourses();
+        });
+      });
+      searchEl?.addEventListener("input", renderMobCourses);
+
+      fetch("/api/v1/public/site-config").then((r) => r.json()).then((res) => {
+        const rate = Number(res?.data?.credit_rate_pkr);
+        if (rate > 0) mobCreditRatePkr = rate;
+      }).catch(() => {});
+
+      fetch("/api/v1/courses").then((r) => r.json()).then((res) => {
+        if (res?.success && Array.isArray(res.data?.courses)) {
+          mobCourses = res.data.courses;
+          renderMobCourses();
+          const qs = new URLSearchParams(window.location.search);
+          const qCourse = qs.get("course");
+          if (qCourse) {
+            const match = mobCourses.find((c) => String(c.id) === qCourse || (c.slug && c.slug === qCourse));
+            if (match) openMobModal(match, qs.get("full") === "1");
+          }
+        }
+      }).catch(() => {});
+
+      window.addEventListener("tgi:langchange", () => {
+        renderMobCourses();
+        if (mobActiveCourse && !modalEl.classList.contains("hidden")) {
+          openMobModal(mobActiveCourse);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

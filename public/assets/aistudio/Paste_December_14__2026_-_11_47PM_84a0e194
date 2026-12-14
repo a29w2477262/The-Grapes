@@ -1,0 +1,504 @@
+THE GRAPES OFFICIAL — ALL-IN-ONE MASTER PROMPTS Complete Admin
+Dashboard, Content Management, Permissions, API, SMTP, and Hostinger
+Reliability Upgrade
+
+PROJECT CONTEXT Project/brand: The Grapes Official Domain:
+thegrapesofficial.com Hosting: Hostinger, Node.js application Existing
+project: The user will upload the complete original project ZIP to
+Google AI Studio. Existing files previously edited manually: -
+public/assets/js/tgi-admin-control-center.js -
+public/admin-dashboard/AdminDashboard.html -
+public/admin-dashboard-mobile/AdminDashboardMobile.html
+
+IMPORTANT CURRENT ISSUES REPORTED 1. Hostinger repeatedly shows: “Failed
+to fetch”. 2. Promotions/Coupons error:
+window.TGIApi.adminCreatePromotion is not a function 3. Mobile API,
+Email SMTP & Roles error: window.TGIApi.adminUpdateApiConfig is not a
+function 4. Email SMTP & OTP error: window.TGIApi.adminVerifySmtp is not
+a function 5. SMTP status has also shown: “Not Configured — Last Error:
+SMTP credentials are incomplete. Save Host, Username, and Password/App
+Password first.” 6. SMTP mailbox intended for sending:
+noreply@thegrapesofficial.com 7. A permanent SETTINGS_ENCRYPTION_KEY was
+added in Hostinger environment variables during troubleshooting. Do not
+assume it is correctly wired until code and runtime configuration are
+inspected. 8. The user previously replaced the three frontend files
+listed above. Do not assume those replacements are correct, complete,
+compatible, or still deployed. Inspect the live project ZIP and every
+reference/call site.
+
+YOUR ROLE Act as a senior full-stack software architect, security
+engineer, database engineer, QA lead, and Hostinger deployment
+specialist. You must work on the uploaded, complete project source. Do
+not merely provide advice, snippets, mockups, or a checklist. Diagnose,
+implement, test, and return a complete deployable application ZIP.
+
+NON-NEGOTIABLE WORK RULES - First inspect the entire uploaded project:
+directory tree, package.json, server entry point, routes, middleware,
+database layer, schemas/migrations, frontend assets, admin pages, API
+client, permissions, and all relevant feature modules. - Identify the
+actual framework, runtime, database, build process, and deployment
+structure from the source. Do not assume a framework or invent
+files/paths. - Treat existing source as authoritative. Do not replace
+working architecture with an unrelated template. - Make changes in the
+real codebase and preserve all existing functionality. - Never fabricate
+successful test results. Run tests and report exactly what passed,
+failed, or could not be run. - Do not create fake UI controls that do
+not persist or execute real backend operations. - Every Add, View, Edit,
+Delete, Restore, Enable/Disable, Assign, Reply, Approve/Reject, and
+Export action shown in the UI must have a working, authorized backend
+implementation where applicable. - Use database-backed CRUD and durable
+persistence. Do not use browser localStorage as the authoritative store
+for business records, permissions, or settings. - Use transactions for
+multi-step destructive or financial operations where supported. - Add
+validation, useful error messages, loading states, empty states,
+confirmation dialogs, and success feedback. - Keep desktop and mobile
+interfaces functionally consistent and responsive. - Use accessible
+controls, keyboard navigation, clear labels, and appropriate focus
+behavior. - Do not expose secrets, passwords, tokens, encryption keys,
+database credentials, or sensitive personal information in frontend
+code, logs, API responses, or downloadable diagnostics. - Never hardcode
+production credentials. Use environment variables and document required
+names. - Do not change or rotate SETTINGS_ENCRYPTION_KEY,
+SESSION_SECRET, database credentials, or any existing production secret
+automatically. - If encryption-key migration is needed, implement a safe
+migration/compatibility strategy and provide explicit operator
+instructions. Never silently make existing encrypted settings
+unreadable. - Back up the database and files before migrations or
+destructive deployment steps. Provide rollback instructions. - Avoid
+destructive schema changes. Prefer additive, reversible migrations. - Do
+not delete student, teacher, agent, CRM, history, media, course, or
+other existing records during development or deployment. - Do not claim
+that a ZIP is production-ready unless the tests and deployment checks
+support that claim. - If Google AI Studio cannot execute a test
+requiring live Hostinger access, clearly mark it as not tested and
+provide a safe manual test.
+
+PHASE 1 — FULL SOURCE AUDIT AND ROOT-CAUSE REPORT Before editing, map
+the application architecture and create an issue matrix containing: -
+User-visible symptom - Exact frontend file and function - Exact API
+client method - Backend route/controller/service - Database
+table/model/field - Root cause supported by source evidence - Fix to
+implement - Test that proves the fix
+
+Specifically trace every occurrence and registration of: -
+TGIApi.adminCreatePromotion - TGIApi.adminUpdateApiConfig -
+TGIApi.adminVerifySmtp - Every other admin* method referenced by the
+admin dashboards - The “Failed to fetch” error path
+
+Check for: - Missing API client methods - Methods defined on the wrong
+object or loaded in the wrong order - Script
+enqueue/path/case-sensitivity errors - HTML pages loading stale or
+duplicate scripts - JavaScript syntax/runtime errors before TGIApi
+initialization - API base URL and relative URL errors - CORS,
+credentials, cookies, session, CSRF, and authentication problems - Wrong
+HTTP methods, request payload shapes, headers, and response parsing -
+Backend route not mounted, wrong route prefix, or missing controller -
+Hostinger reverse proxy, port binding, process startup, and environment
+configuration - Static asset caching, cache-busting, minification,
+bundling, and deployment mismatch - Database connection failures,
+migrations, missing tables/columns, and transaction errors - Permission
+checks that block legitimate admin operations - API errors hidden by
+generic frontend messages
+
+Do not fix symptoms with arbitrary timeouts, hardcoded URLs, fake
+functions, or blanket disabling of security controls.
+
+PHASE 2 — ADMIN DASHBOARD SIDEBAR AND ROLE CONTROL CENTRE Build a
+professional, individually collapsible sidebar navigation system with
+separate control groups for:
+
+A. Students - Student overview and profile management - Add, view, edit,
+archive, restore, and delete with safeguards - Enrollment and course
+access - Payments/fees if supported by the existing system -
+Attendance/progress if supported - Documents and verification -
+Media/lecture permissions - Ratings, comments, and activity - History
+and audit records - Search, filters, bulk actions, and export where safe
+
+B. Teachers - Teacher profiles and status -
+Add/edit/remove/archive/restore - Assigned courses, classes, seminars,
+and lectures - Student access and teaching permissions - Media upload
+and lecture permissions - Ratings/comments and moderation - Teacher
+activity/history - Search, filters, and bulk actions
+
+C. Agents - Agent profiles and status -
+Add/edit/remove/archive/restore - Assigned leads, candidates, students,
+and referrals - Commission or performance controls only if supported by
+the current business model - Course/media access controls - Job
+candidate and interview access where appropriate - Agent
+activity/history - Search, filters, and bulk actions
+
+D. Others - Separate controls for every other role actually present in
+the project - Role-specific navigation and permissions - Avoid inventing
+roles without confirming the current role model
+
+SIDEBAR REQUIREMENTS - Each major category must collapse/expand
+independently. - Preserve expanded/collapsed state appropriately without
+using localStorage as the source of authorization. - Highlight active
+page and show useful counts only when based on real data. - Enforce
+role-based access in both frontend and backend. - Hiding a menu item is
+not security; every API route must authorize the action server-side. -
+Provide a permission matrix with
+view/create/edit/delete/restore/export/approve/reply/manage
+permissions. - Admin/super-admin access must follow the existing secure
+role hierarchy. - Prevent privilege escalation and unauthorized
+self-promotion. - Provide responsive desktop/mobile navigation.
+
+PHASE 3 — SEMINARS, SCHOLARSHIPS, CRM, AND POLICIES For each module,
+provide complete lifecycle management, not Add-only forms: -
+Create/add - View/list/detail - Edit/update - Publish/unpublish or
+activate/deactivate where appropriate - Archive/restore - Delete with
+confirmation and dependency checks - Search, filter, sort, pagination -
+Status management - Audit trail identifying who changed what and when -
+Validation and duplicate prevention - Bulk actions where safe
+
+CRM: - Preserve existing CRM entities and relationships. - Manage leads,
+contacts, follow-ups, notes, stages, assignments, and communication
+history where present. - Make ownership and access permissions
+explicit. - Do not invent external integrations; if one is configured,
+validate it.
+
+Policies: - Manage policy documents and versions. - Add, edit, publish,
+unpublish, archive, restore, and remove. - Keep version history and
+effective dates. - Record acknowledgement/acceptance only if the current
+system supports it.
+
+PHASE 4 — COURSES, SERVICES, INVENTORY, AND DYNAMIC TIERS Replace
+fixed/hardcoded course assumptions with database-driven management while
+preserving existing course data.
+
+Admin must be able to: - Add new courses and services - Edit all
+course/service details - Remove/archive/restore courses and services
+safely - Set active/inactive, draft/published, and availability status -
+Manage title, description, category, image/media, duration,
+prerequisites, delivery mode, instructor, schedule, price, capacity, and
+other fields supported by the project - Create custom fields/options
+without code edits where practical - Manage course tiers/packages
+dynamically: add, edit, reorder, activate/deactivate, archive/remove -
+Manage service inventory/listings and availability - Track capacity/seat
+inventory if relevant - Prevent deleting a course that has active
+enrollments without an explicit safe migration/archive path - Keep
+existing enrollments and historical records intact - Update public
+website listings dynamically from the database - Validate references and
+prevent orphan records
+
+Build a clear inventory interface for courses and services with filters,
+status, capacity/availability, and management actions. Do not invent
+payment, stock, or billing behavior not supported by the existing
+architecture.
+
+PHASE 5 — FULLY MANAGEABLE HISTORY AND AUDIT CONTROL The admin currently
+needs more than read-only history.
+
+Design an appropriate history/audit management system that supports: -
+Search, filter, sort, and view details - Correct records where policy
+and data integrity allow - Add an administrative annotation or
+correction event rather than falsifying immutable security events -
+Redact or remove eligible personal/content data under a documented
+retention policy - Archive/restore where appropriate - Export authorized
+records - Record who performed each administrative action, timestamp,
+reason, and before/after values when safe - Protect critical security
+and financial audit events from silent alteration - Make deletion
+permissions explicit and restricted - Maintain referential integrity and
+retention rules
+
+Important: Do not allow administrators to silently rewrite security logs
+or financial history. Provide controlled corrections with traceability.
+
+PHASE 6 — MEDIA LIBRARY AND RECORDED LECTURES The existing product has
+two concepts: 1. Media Library Upload & Control (Video, Photo, PDF &
+Docs) 2. Recorded Lectures & Student Permissions
+
+Refactor the UX and backend so these are distinct but integrated modules
+with one consistent media asset model where appropriate.
+
+A. Media Library - Upload/manage videos, images, PDFs, and documents
+supported by the project - Add metadata, title, description, category,
+tags, thumbnail, and visibility - Preview supported formats - Edit
+metadata, replace files safely, archive, restore, and delete - Validate
+MIME type, extension, size, and file signatures - Secure file storage
+and access URLs - Prevent path traversal, executable uploads, and public
+exposure of private files - Enforce upload limits and safe file handling
+
+B. Recorded Lectures - Create lectures and associate them with courses,
+tiers, teachers, and schedules - Attach media assets rather than
+duplicating uploads unnecessarily - Add, edit, reorder,
+publish/unpublish, archive, restore, and remove lectures - Manage access
+at individual student and agent level as well as group/course/role
+level - Permission settings must be explicit and auditable
+
+C. Per-user permissions For each student and agent, administrators can
+control: - Can view/watch - Can download - Eligible to rate - Can submit
+ratings - Can comment - Can edit own comment if allowed - Can delete own
+comment if allowed - Can access specific media/lecture/course -
+Permission start/end dates if supported
+
+D. Admin moderation - Admin can add/edit/remove/reply to comments -
+Admin can moderate ratings and comments with traceable actions - Admin
+can grant/revoke individual access - Admin can see permission source
+(individual, group, course, role) and resolve conflicts predictably -
+Admin can review access attempts and relevant activity - Prevent users
+from bypassing permissions by guessing media URLs - Enforce access on
+the server for every protected media request, not only by hiding buttons
+
+PHASE 7 — COURSE-MATCHED JOB OPPORTUNITIES AND RECRUITMENT Expand job
+management beyond matching only by course.
+
+Build complete job and recruitment management with: - Add, view, edit,
+publish/unpublish, archive/restore, delete - Employer/company and
+contact details - Job title, description, category, employment type,
+seniority, salary range (optional), benefits, and application deadline -
+Required courses/skills/certifications as optional matching criteria,
+not the only eligibility rule - Custom eligibility requirements and
+custom fields - Education, experience, skills, language, location, work
+mode, availability, and other configurable criteria - Gender field only
+when legitimately required, lawful, justified, and configured with
+appropriate privacy safeguards; do not use it for discriminatory
+automatic rejection - Job location, remote/hybrid/on-site,
+city/region/country - Candidate eligibility rules with transparent
+reasons and admin override/audit - Candidate application form
+configurable per job - Public interest/apply form with validation and
+anti-spam protection - Store candidate submissions securely and show
+them in admin - Candidate status pipeline: received, reviewing,
+shortlisted, rejected, hired, withdrawn, or configurable equivalent -
+Interview scheduling, rescheduling, cancellation, interviewer
+assignment, meeting details, reminders if supported - Separate
+collapsible sidebar groups for Jobs, Employers, Candidates,
+Applications, Eligibility, Interviews, Schedules, and Reports - Manage
+interview schedules, feedback, decisions, and communication history -
+Admin can view/edit/remove candidate submissions according to retention
+and privacy rules - Provide candidate-facing confirmation and clear
+privacy notice - Avoid exposing candidate personal data to unauthorized
+students, teachers, or agents
+
+PHASE 8 — HERO SECTION FULL ADMIN CONTROL Make the website hero section
+fully manageable through the admin panel.
+
+Admin controls should include: - Add/create hero sections or slides -
+Edit all text, headings, descriptions, buttons, URLs, images,
+video/background assets, alignment, ordering, and display settings
+supported by the frontend - Preview desktop and mobile -
+Publish/unpublish, schedule if supported, archive/restore, and delete -
+Manage CTA button labels and safe destinations - Validate image/video
+dimensions, file type, size, and accessibility text - Set responsive
+variants and focal points if supported - Restore previous version where
+feasible - Keep public homepage in sync with saved configuration -
+Provide a safe default/fallback hero if content is removed - Never leave
+broken image links or blank hero sections after failed uploads
+
+PHASE 9 — API CLIENT, “FAILED TO FETCH”, AND CONNECTION RELIABILITY Fix
+the entire frontend/backend API contract, not only the three known
+functions.
+
+Known missing-function errors: - window.TGIApi.adminCreatePromotion is
+not a function - window.TGIApi.adminUpdateApiConfig is not a function -
+window.TGIApi.adminVerifySmtp is not a function
+
+Required approach: 1. Search the entire project for all TGIApi
+references and all admin* method calls. 2. Create a complete API method
+inventory. 3. Ensure every frontend method is defined exactly once or
+has a documented compatibility alias. 4. Ensure the API client is loaded
+before dependent dashboard scripts. 5. Ensure TGIApi initialization
+happens before any page invokes it. 6. Ensure desktop and mobile pages
+use the same compatible API contract. 7. Match frontend URL, HTTP
+method, headers, request body, response format, and backend route. 8.
+Add automated contract tests for every admin API method. 9. Remove
+duplicate/stale scripts and fix case-sensitive path errors. 10. Add
+deterministic asset versioning/cache busting based on build version or
+file hash. 11. Ensure HTML pages do not load stale cached JS after
+deployment. 12. Avoid relying on a browser hard refresh as the permanent
+fix.
+
+“Failed to fetch” investigation: - Distinguish DNS/network failure,
+server unavailable, CORS, TLS, timeout, aborted request, invalid URL,
+authentication/session expiry, CSRF rejection, and backend 5xx. - Check
+Hostinger process startup, correct listen port, host binding, reverse
+proxy behavior, health route, and runtime logs. - Ensure the server
+binds to the hosting platform’s required port and interface using
+environment configuration. - Validate API base URL in production and
+local environments. - Validate cookie Secure/SameSite settings and
+credentialed fetch behavior. - Configure CORS narrowly for actual
+allowed origins; do not use wildcard origins with credentials. -
+Validate CSRF protection for state-changing requests. - Add request IDs
+and safe structured logs. - Add health/readiness endpoints that do not
+disclose secrets. - Add timeouts and safe retry only for idempotent
+requests. - Do not automatically retry destructive POST/DELETE
+operations. - Return consistent JSON errors with appropriate HTTP status
+codes. - Frontend should show actionable, sanitized error messages and
+preserve diagnostic detail for authorized admins.
+
+PHASE 10 — PROMOTIONS AND COUPONS Fix adminCreatePromotion and implement
+complete promotions/coupons lifecycle: - Add, list, view, edit,
+activate/deactivate, archive/restore, delete - Validate coupon code
+uniqueness, dates, usage limits, eligibility, discount type/value, and
+applicable courses/services - Validate discount calculations
+server-side - Prevent invalid, expired, overused, or unauthorized coupon
+use - Use transactions/locking where needed to prevent race conditions -
+Keep audit trail for changes - Do not trust client-supplied discount
+amounts or eligibility
+
+PHASE 11 — MOBILE API, EMAIL SMTP, AND ROLES Fix adminUpdateApiConfig
+and the entire Mobile API / Email SMTP / Roles configuration area.
+
+API configuration: - Add/view/edit/enable/disable/delete only where
+safe - Validate endpoint, keys, provider settings, and configuration
+schema - Encrypt sensitive credentials at rest - Never return secrets to
+frontend; return only masked status such as configured/not configured -
+Provide connection tests with safe diagnostics - Do not expose raw
+provider errors containing secrets
+
+Roles: - Display actual roles and permissions in the project -
+Create/edit roles only if supported safely by the current authorization
+architecture - Assign/revoke roles with audit records - Enforce
+permissions server-side on every protected endpoint - Prevent privilege
+escalation
+
+PHASE 12 — SMTP, OTP, AND EMAIL DELIVERY Fix adminVerifySmtp and the
+full SMTP settings lifecycle.
+
+Expected sending mailbox: noreply@thegrapesofficial.com
+
+Potential provider configurations must be selectable/configurable based
+on the actual mailbox product: - Hostinger Email may use
+smtp.hostinger.com - Titan Email may use smtp.titan.email Do not assume
+which product is active. Admin must enter or select the correct
+provider/host based on actual account details.
+
+SMTP requirements: - Host, port, encryption mode, username, password/app
+password, sender name, sender email, reply-to - Validate required fields
+with field-specific errors - Save encrypted credentials securely -
+Retrieve and decrypt with the same stable key - Verify connection and
+authentication - Send a test email to an admin-specified recipient -
+Show distinct errors for missing settings, decryption failure, DNS,
+connection timeout, TLS/certificate, authentication failure, sender
+rejection, and provider throttling - Support appropriate SSL/TLS and
+STARTTLS combinations without silently downgrading security - Do not log
+passwords, app passwords, full credential payloads, or encryption keys -
+Ensure the frontend password field is blank/masked on reload while
+preserving configured status - Save operation must clearly confirm
+whether password was updated or retained - Never overwrite a saved
+password with an empty string - Verify operation must use the saved,
+decrypted credentials from the backend - Ensure encryption key is stable
+across restarts and instances - Check key length/format and use a
+documented key derivation strategy if required by existing encryption
+implementation - Use authenticated encryption with versioned ciphertext
+and correct IV/nonce/tag handling - Provide backward-compatible
+migration for existing encrypted values where possible - If old
+ciphertext cannot be decrypted, explain exactly how to safely re-enter
+the mailbox password without losing unrelated settings - Add tests for
+encrypt/decrypt roundtrip, wrong key, missing key, malformed ciphertext,
+restart persistence, password-retention behavior, SMTP verification, and
+test send - Ensure OTP email sending uses the same validated mail
+service and has rate limiting, expiration, replay prevention, and secure
+verification
+
+Environment variables: - Inspect the real code to determine exact
+supported variable names. - Do not assume SETTINGS_ENCRYPTION_KEY or
+SESSION_SECRET is the only key source. - Document each required
+variable, format, and purpose in an .env.example without real secrets. -
+Validate production startup when required variables are missing. - Never
+generate or rotate production secrets automatically. - Do not print
+secrets in startup logs or admin UI. - Preserve current database
+environment variables and credentials.
+
+PHASE 13 — SECURITY, PRIVACY, AND DATA INTEGRITY Perform a security
+review covering: - Authentication and session handling - Authorization
+and role checks - CSRF, CORS, XSS, SQL injection, command injection,
+path traversal, SSRF, unsafe file upload - Password hashing and reset
+flows - Secrets management and encryption - Rate limiting and
+brute-force protection - Input validation and output encoding - Audit
+logging - Candidate/student/teacher/agent privacy - Secure media
+access - Backup and restore - Dependency vulnerabilities
+
+Use secure defaults. Do not weaken authentication or disable security
+middleware to make a test pass.
+
+PHASE 14 — UI/UX QUALITY Create a coherent, professional admin
+experience: - Clear dashboard information architecture - Independently
+collapsible sidebar groups for all requested categories - Searchable
+navigation if useful - Consistent buttons, forms, modals, tables,
+filters, pagination, and status indicators - Clear separation between
+content library and lecture access management - Useful confirmation
+dialogs for destructive operations - Responsive layouts and mobile
+controls - Loading, empty, error, success, and permission-denied
+states - No dead buttons, placeholder actions, fake counters, or
+nonfunctional tabs - Preserve existing brand identity and design
+language unless a specific improvement is necessary
+
+PHASE 15 — TESTING AND ACCEPTANCE CRITERIA Create and run tests
+appropriate to the actual stack.
+
+At minimum: A. Static/code checks - Syntax/lint/build - No missing
+TGIApi methods - No duplicate/undefined global API functions - No broken
+asset paths - No unhandled promise rejections in critical admin flows
+
+B. API tests - Every dashboard method maps to a real route - Correct
+method, payload, response schema, auth, CSRF, and permissions - Tests
+for 401, 403, 404, 422, 429, and 500 handling as appropriate
+
+C. CRUD tests - Add/view/edit/archive/restore/delete for each requested
+module - Data persistence after process restart - Referential integrity
+and audit trail
+
+D. Media and permissions tests - Unauthorized user cannot access
+protected media by direct URL - Student and agent permissions are
+independently enforced - Download/watch/rating/comment permissions work
+as configured - Admin moderation actions are recorded
+
+E. SMTP tests - Encrypt/decrypt roundtrip - Wrong key and missing key
+produce distinct safe errors - Save then reload preserves configured
+status - Empty password does not erase saved password - Restart does not
+invalidate encrypted credentials - Verification uses decrypted stored
+credentials - SMTP test email and OTP flow work when valid provider
+credentials are supplied
+
+F. Deployment tests - Production build starts using Hostinger’s
+configured port - Health endpoint responds - Database connection and
+migrations work - Static assets load - Desktop and mobile admin pages
+load the correct API client - No “Failed to fetch” under a healthy
+configured deployment
+
+Do not claim SMTP delivery is verified unless a real test was performed
+with valid credentials and a real recipient. If credentials are
+unavailable, mark SMTP live delivery as pending while passing code-level
+tests.
+
+PHASE 16 — DEPLOYMENT PACKAGE AND DELIVERABLES Return a single complete
+ZIP that the user can upload to Hostinger, not a patch-only ZIP.
+
+The final ZIP must: - Contain the complete application with all required
+runtime files - Preserve required directory structure - Exclude
+node_modules unless the hosting deployment process specifically requires
+it - Include package.json and lockfile consistent with the tested
+dependencies - Include migrations and migration instructions - Include
+.env.example with placeholder values only - Include a README with exact
+Hostinger deployment steps - Include backup and rollback instructions -
+Include a changelog and root-cause report - Include a list of required
+environment variables and what each does - Include a test report with
+pass/fail/not-tested status - Include a deployment checklist - Include
+no production secrets, private keys, mailbox passwords, database
+passwords, or user data - Be tested for ZIP integrity and completeness
+
+Hostinger instructions must be specific to the detected application
+layout. Explain whether the user should upload/extract to the existing
+Node.js application root, whether a redeploy/restart is needed, how to
+preserve environment variables, and how to run migrations safely. Do not
+tell the user to overwrite the wrong directory.
+
+FINAL RESPONSE FORMAT When finished, provide: 1. A concise summary of
+root causes found, backed by source locations. 2. A list of implemented
+features and fixes. 3. Test report: passed, failed, and not tested. 4.
+Exact environment variable names required, without secret values. 5.
+Exact Hostinger deployment instructions. 6. Backup and rollback
+instructions. 7. A direct downloadable link to the complete final
+application ZIP. 8. Any remaining actions requiring the user’s Hostinger
+account or valid SMTP mailbox credentials.
+
+If the project cannot be fully repaired in one pass, do not pretend it
+is complete. Explain blockers and continue implementing as much as
+possible.
+
+EXECUTION INSTRUCTION Now inspect the uploaded original project ZIP and
+implement all phases above in the actual source code. Do not stop after
+producing an analysis or recommendations. Produce the complete repaired
+application ZIP and supporting reports. Preserve all existing user data
+and functionality.

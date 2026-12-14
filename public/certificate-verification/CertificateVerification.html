@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Verification &amp; Faculty Portal — The Grapes Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="description" content="Verify an official Grapes Institute certificate by non-sensitive verification code or access the Faculty Portal." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="__APP_ORIGIN__/certificate-verification/CertificateVerification.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/certificate-verification/CertificateVerification.html" />
+  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/certificate-verification/CertificateVerification.html" />
+  <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/certificate-verification/CertificateVerification.html" />
+  <link rel="alternate" media="only screen and (max-width: 640px)" href="__APP_ORIGIN__/certificate-verification-mobile/CertificateVerificationMobile.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Certificate Verification &amp; Faculty – The Grapes Institute" />
+  <meta property="og:description" content="Verify an official Grapes Institute certificate by non-sensitive verification code or access the Faculty Portal." />
+  <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
+  <meta property="og:url" content="__APP_ORIGIN__/certificate-verification/CertificateVerification.html" />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Certificate Verification &amp; Faculty – The Grapes Institute" />
+  <meta name="twitter:description" content="Verify an official Grapes Institute certificate by non-sensitive verification code or access the Faculty Portal." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Public Certificate Verification — The Grapes Institute","url":"__APP_ORIGIN__/certificate-verification/CertificateVerification.html"}</script>
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/seo-adsense.js" defer></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/teacher-health-ui.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3.5 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+        <div data-site-logo-wrap="1" class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center overflow-hidden shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified</span>
+        </div>
+        <div>
+          <span class="font-title text-title-md text-light-on-surface">The Grapes Institute</span>
+          <div class="font-label text-label-sm text-light-on-surface-variant">Certificate Verification &amp; Faculty Workspace</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span id="langToggleLabel">اردو</span>
+        </button>
+        <a href="../home/Home.html" class="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Public Certificate Verification -->
+      <section class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h1 data-i18n="certHeading" class="font-headline text-headline-md text-light-on-surface">Public Certificate Verification</h1>
+        <p class="text-body-md text-light-on-surface-variant">Enter a non-sensitive certificate verification code to confirm authenticity. Only admin-approved certificates appear.</p>
+        <form id="verifyForm" class="flex flex-col gap-gutter-sm">
+          <input id="certCodeInput" type="text" value="CERT-TGI-2026-881" placeholder="e.g., CERT-TGI-2026-881" class="px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+          <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Verify Certificate</button>
+        </form>
+
+        <div id="certResult" class="p-gutter-md rounded-md bg-success-container text-on-success-container flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs font-title text-title-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span>Valid Institute Certificate</span>
+          </div>
+          <div class="text-body-md">Holder: Muhammad Bilal (TGI-STU-1042)</div>
+          <div class="text-body-md">Program: C.I.T – Certificate in Information Technology</div>
+        </div>
+      </section>
+
+      <!-- Faculty / Teacher Workspace -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Instructor &amp; Teacher Portal</h2>
+            <p class="text-body-md text-light-on-surface-variant">Publish study modules, attach notes, and grade student assignment submissions.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="facultyPortalRoleBadge" class="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm">Sign In Required</span>
+            <button id="facultySignOutBtn" type="button" data-logout="1" class="hidden px-3 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="facultyLoginPrompt" class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">Faculty Authentication Required</div>
+            <p class="text-body-md text-light-on-surface-variant">Sign in with your Faculty ID or Admin account to publish modules and grade student submissions.</p>
+          </div>
+          <a href="../login/Login.html" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0">Sign In to Faculty Portal</a>
+        </div>
+
+        <div id="facultyWorkspace" class="hidden flex-col gap-gutter-md">
+          <div id="facultyStatsRow" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+          <div id="facNotificationsList" class="flex flex-col gap-1.5"></div>
+          <div id="teacherHealthFacultyMount" class="flex flex-col gap-gutter-sm"></div>
+
+          <form id="facultyModuleForm" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="md:col-span-2 font-title text-title-md text-light-on-surface">Publish Course Module &amp; Study Notes</div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Course *</span>
+              <select id="facModCourseSelect" required class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Module Title *</span>
+              <input id="facModTitle" type="text" required placeholder="e.g., Week 3 – Supplier Sourcing Sheet" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Module / Assignment Brief</span>
+              <input id="facModDesc" type="text" placeholder="Instructions for student deliverable..." class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Study Notes Summary</span>
+              <input id="facModNotes" type="text" placeholder="Key takeaways or reference checklist" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Due Date</span>
+              <input id="facModDueDate" type="date" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            </label>
+            <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="facModMsg" class="hidden text-body-md text-success"></span>
+              <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Publish Module</button>
+            </div>
+          </form>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-title text-title-md text-light-on-surface">Student Assignment Submissions</h3>
+              <span id="facGradeMsg" class="hidden text-body-md"></span>
+            </div>
+            <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Student &amp; Module</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Submission &amp; Status</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">Grade &amp; Feedback</th>
+                  </tr>
+                </thead>
+                <tbody id="facultySubmissionsTbody" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface mb-2">Published Modules &amp; Notes</h3>
+            <div id="facultyModulesList" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+          </div>
+
+          <div id="packFacultyAcademicsMount" class="flex flex-col gap-gutter-sm"></div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <h3 data-i18n="stuTicketsHeading" class="font-title text-title-md text-light-on-surface">Faculty Support Tickets</h3>
+            <form id="facTicketForm" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+              <input id="facTicketSubject" type="text" required placeholder="Ticket Subject *" class="md:col-span-2 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <select id="facTicketCategory" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="ACADEMIC">ACADEMIC</option>
+                <option value="TECHNICAL">TECHNICAL</option>
+                <option value="GENERAL">GENERAL</option>
+              </select>
+              <select id="facTicketPriority" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+                <option value="NORMAL">NORMAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="URGENT">URGENT</option>
+              </select>
+              <input id="facTicketBody" type="text" required placeholder="Describe request for admin..." class="md:col-span-2 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-2">
+                <span id="facTicketMsg" class="hidden text-body-md"></span>
+                <button data-i18n="btnOpenTicket" type="submit" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Open Support Ticket</button>
+              </div>
+            </form>
+            <div id="facTicketsContainer" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-md">
+      <div id="adSlotFooter" class="hidden"></div>
+    </div>
+  </main>
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-6 mt-8 border-t border-light-outline-variant"><div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs"><span>© 2026 The Grapes Institute, Mian Channu</span><div data-social-links="1" class="flex flex-wrap gap-2 text-light-on-surface"></div><nav class="flex flex-wrap gap-4"><a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a><a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a><a href="../legal/Terms.html" class="hover:underline">Terms</a><a href="../legal/CookiePolicy.html" class="hover:underline">Cookies</a></nav></div></footer>
+
+
+</body></html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Checkout — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1F335C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E9A8D8',
+        'dark-on-secondary': '#3D1533',
+        'dark-secondary-container': '#5C244E',
+        'dark-on-secondary-container': '#F5EAF2',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#111113',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#111113',
+        'dark-surface-dim': '#111113',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323236',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#3F3F46',
+        'dark-on-surface-variant': '#AAAAB2',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#14213D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+    <a href="../student-dashboard-mobile/StudentDashboardMobile.html" class="inline-flex items-center gap-1 text-light-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      <span>Portal</span>
+    </a>
+    <span class="font-title text-title-md text-light-on-surface">Fee Checkout</span>
+    <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">اردو</button>
+  </header>
+
+  <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 data-i18n="mobCheckoutTitle" class="font-title text-title-lg text-light-on-surface">Course Package &amp; Fee Slip</h1>
+        <span id="checkoutStudentIdHeader" class="font-mono text-[12px] text-light-primary">Guest / Sign In</span>
+      </div>
+      <select id="checkoutCourseSelect" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        <option value="1">AMAZON • Online Night</option>
+      </select>
+      <select id="checkoutScheduleSelect" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        <option value="ONLINE|NIGHT">Online — Night Batch</option>
+        <option value="ONLINE|DAY">Online — Day Batch</option>
+        <option value="PHYSICAL|DAY">Physical (Mian Channu) — Day</option>
+        <option value="PHYSICAL|EVENING">Physical (Mian Channu) — Evening</option>
+      </select>
+      <div id="checkoutCourseVideoMount"></div>
+
+      <div id="checkoutPackagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-xs">
+        <button type="button" data-fee="12000" data-pkg="Foundation" class="pkg-btn p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-center">
+          <div class="font-label text-label-sm">Foundation</div>
+          <div class="font-title text-title-md text-light-primary tabular-nums">12,000</div>
+        </button>
+      </div>
+
+      <label class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm cursor-pointer">
+        <div>
+          <div id="creditsOffsetTitle" class="font-label text-label-sm text-light-on-surface">Wallet Credits</div>
+          <div id="creditsOffsetSub" class="text-body-md text-light-on-surface-variant">Sign in to apply wallet credits</div>
+        </div>
+        <input id="applyCreditsChk" type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+      </label>
+
+      <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+        <label class="font-label text-label-sm text-light-on-surface" for="checkoutPromoCodeInput">Promo / Discount Code</label>
+        <div class="flex gap-1.5">
+          <input id="checkoutPromoCodeInput" type="text" placeholder="e.g., WELCOME10" class="flex-1 min-w-0 px-3 py-1.5 rounded bg-white border border-light-outline-variant font-mono text-label-sm uppercase">
+          <button id="applyCheckoutPromoBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0">Apply</button>
+        </div>
+        <p id="checkoutPromoMsg" class="hidden text-[12px]"></p>
+      </div>
+
+      <div class="flex justify-between text-body-md">
+        <span class="text-light-on-surface-variant">Selected Package</span>
+        <span id="summaryPkg" class="font-title text-title-md text-light-on-surface">Standard Lab</span>
+      </div>
+      <div class="flex justify-between text-body-md">
+        <span class="text-light-on-surface-variant">Package Fee</span>
+        <span id="summaryFee" class="tabular-nums text-light-on-surface">Rs. 18,000</span>
+      </div>
+      <div id="summaryDiscountRow" class="hidden flex justify-between text-body-md text-success">
+        <span>Promo Discount</span>
+        <span id="summaryDiscountAmt" class="tabular-nums">- Rs. 0</span>
+      </div>
+      <div class="flex justify-between items-baseline pt-1 border-t border-light-outline-variant">
+        <span class="font-title text-title-md text-light-on-surface">Total Payable</span>
+        <span id="summaryTotal" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">Rs. 18,000</span>
+      </div>
+    </section>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-light-on-surface">Payment Method &amp; Receipt</h2>
+      <select id="checkoutPayMethodSelect" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        <option value="1">Meezan Bank</option>
+      </select>
+      <p class="text-[12px] text-light-on-surface-variant">Account: <span id="selectedAccountText" class="font-mono text-light-primary">—</span></p>
+      <div id="selectedPaymentDetailsBox" class="hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+        <div id="selectedPmProviderText" class="font-label text-[11px] text-light-secondary uppercase"></div>
+        <div id="selectedPmHolderText" class="text-[13px] font-semibold text-light-on-surface"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="selectedPmNumberText" class="font-mono text-[12px] text-light-primary"></span>
+          <button id="copySelectedPmBtn" type="button" class="px-2 py-0.5 rounded border border-light-outline-variant bg-white text-[11px] font-label">Copy Account</button>
+        </div>
+        <p id="selectedPmInstructionsText" class="text-[12px] text-light-on-surface-variant"></p>
+        <div id="selectedPmQrWrap" class="hidden self-start flex flex-col items-center gap-1 p-2 rounded bg-white border border-light-outline-variant">
+          <img id="selectedPmQrImg" src="" alt="Payment QR Code" class="w-28 h-28 object-contain">
+          <span class="text-[10px] font-label text-light-on-surface-variant">Scan QR to Pay</span>
+        </div>
+      </div>
+      <form id="checkoutForm" class="flex flex-col gap-gutter-sm">
+        <div id="checkoutStudentIdBox">
+          <input id="checkoutStudentIdentifier" type="text" placeholder="Student Static ID or Email *" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+        </div>
+        <input id="checkoutTidInput" type="text" required placeholder="Transaction Reference / TID *" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md">
+        <input id="checkoutReceiptInput" type="file" accept="image/*,.pdf" class="text-label-sm text-light-on-surface-variant">
+        <div id="checkoutSuccess" class="hidden p-gutter-sm rounded bg-success-container text-on-success-container text-body-md">
+          Receipt submitted for Admin verification.
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Submit Fee Receipt</button>
+      </form>
+    </section>
+  </main>
+
+
+</body></html>

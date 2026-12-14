@@ -1,0 +1,1650 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP-Admin Control Centre — The Grapes Institute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F335C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5C244E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5EAF2',
+        'light-on-secondary-container': '#3D1533',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#EAE7E1',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1EC',
+        'light-surface-container': '#ECEAE4',
+        'light-surface-container-high': '#E4E2DC',
+        'light-surface-container-highest': '#DDDAD2',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E4E2DC',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E2DC',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#93C5FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      }
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!-- TGI-SEO-START -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+<!-- TGI-SEO-END -->
+  <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-i18n.js" defer></script>
+  <script src="/assets/js/api-client.js" defer></script>
+  <script src="/assets/js/tgi-pack-features.js" defer></script>
+  <script src="/assets/js/teacher-health-ui.js" defer></script>
+  <script src="/assets/js/tgi-public-campaigns.js" defer></script>
+  <script src="/assets/js/tgi-admin-control-center.js" defer></script>
+  <script src="/assets/js/tgi-recruitment-hero-media.js" defer></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- WordPress-Style Sticky Admin Bar -->
+  <header class="sticky top-0 z-40 h-12 bg-light-primary text-light-on-primary border-b border-white/10 px-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="wpMobileMenuBtn" type="button" aria-label="Toggle Admin Menu" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded hover:bg-white/10">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+      <a href="../home/Home.html" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:bg-white/10 px-2 py-1 rounded transition-colors">
+        <span class="material-symbols-outlined text-[20px] text-light-inverse-primary" aria-hidden="true">dashboard_customize</span>
+        <span class="font-title text-[14px] font-semibold truncate">The Grapes WP-Admin</span>
+        <span class="hidden sm:inline text-[11px] opacity-75">↗ Visit Site</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-1 border-s border-white/15 ps-3">
+        <button type="button" data-jump-tab="customize" class="px-2.5 py-1 rounded text-[12px] font-label hover:bg-white/10 inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">tune</span>
+          <span>Customize Top Bar</span>
+        </button>
+        <button type="button" data-jump-tab="sitekit" class="px-2.5 py-1 rounded text-[12px] font-label hover:bg-white/10 inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">hub</span>
+          <span>Site Kit &amp; AdSense</span>
+        </button>
+        <button type="button" data-jump-tab="verifications" class="px-2.5 py-1 rounded text-[12px] font-label hover:bg-white/10 inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pending_actions</span>
+          <span>Queue: <strong id="wpTopPendingCount" class="tabular-nums">0</strong></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-light-on-secondary font-label text-[12px]">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">translate</span>
+        <span id="langToggleLabel">اردو</span>
+      </button>
+      <span id="wpAdminIdentity" class="hidden sm:inline text-[12px] opacity-90 px-2">Howdy, SuperAdmin</span>
+      <button type="button" data-logout="1" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 font-label text-[12px]">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-w-0 relative">
+    <!-- WordPress-Style Left Sidebar Navigation -->
+    <aside id="wpAdminSidebar" class="w-64 shrink-0 bg-light-primary text-light-on-primary border-e border-white/10 hidden md:flex flex-col justify-between p-3 z-30">
+      <nav class="flex flex-col gap-1" aria-label="WordPress Admin Menu">
+        <div class="px-2.5 py-1 text-[11px] uppercase tracking-wider text-white/50 font-label">Core Workspace</div>
+        <button type="button" data-admin-tab="dashboard" class="admin-nav flex items-center justify-between px-3 py-2 rounded bg-light-secondary text-white font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span><span data-i18n="navDash">Dashboard</span></span>
+        </button>
+        <button type="button" data-admin-tab="customize" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">web</span><span>Appearance &amp; Top Bar</span></span>
+        </button>
+        <button type="button" data-admin-tab="sitekit" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span>Site Kit &amp; AdSense</span></span>
+          <span id="wpSiteKitBadge" class="px-1.5 py-0.5 rounded bg-success text-white text-[10px]">Live</span>
+        </button>
+        <button type="button" data-admin-tab="seoads" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span><span>SEO, Logo, CSS &amp; Social/Ads</span></span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[11px] uppercase tracking-wider text-white/50 font-label">Admissions &amp; Users</div>
+        <button type="button" data-admin-tab="verifications" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span><span>ID Verifications</span></span>
+          <span id="wpPendingBadge" class="px-2 py-0.5 rounded-full bg-warning text-white text-[11px] tabular-nums">0</span>
+        </button>
+        <button type="button" data-admin-tab="users" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span><span>Manage Users</span></span>
+        </button>
+        <button type="button" data-admin-tab="students" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span><span>Manage Students &amp; Credits</span></span>
+        </button>
+        <button type="button" data-admin-tab="student_rules" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span><span>Student Commission Rules</span></span>
+        </button>
+        <button type="button" data-admin-tab="agents" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span><span>Manage Agents &amp; Offers</span></span>
+        </button>
+        <button type="button" data-admin-tab="agent_rules" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">percent</span><span>Agent Commission Rules</span></span>
+        </button>
+        <button type="button" data-admin-tab="faculty" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span><span>Faculty &amp; Certificates</span></span>
+        </button>
+        <button type="button" data-admin-tab="teacher_health" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span><span data-i18n="admNavTeacherHealth">Teacher Health &amp; Rating</span></span>
+        </button>
+        <button type="button" data-admin-tab="teacher_appeals" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">gavel</span><span data-i18n="admNavTeacherAppeals">Appeals &amp; Reinstatement</span></span>
+          <span id="wpAppealsBadge" class="px-2 py-0.5 rounded-full bg-light-secondary text-white text-[11px] tabular-nums">0</span>
+        </button>
+        <button type="button" data-admin-tab="packcontrols" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span><span data-i18n="admNavPackControls">Seminars, CRM &amp; Policies</span></span>
+        </button>
+        <button type="button" data-admin-tab="tickets" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span><span>Support Tickets</span></span>
+          <span id="wpTicketsBadge" class="px-2 py-0.5 rounded-full bg-light-secondary text-white text-[11px] tabular-nums">0</span>
+        </button>
+        <button type="button" data-admin-tab="inquiries" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span><span>Inquiries &amp; Subscribers</span></span>
+          <span id="wpInquiriesBadge" class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] tabular-nums">0</span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[11px] uppercase tracking-wider text-white/50 font-label">Academics &amp; Commerce</div>
+        <button type="button" data-admin-tab="pricing" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span><span>Courses &amp; Dynamic Tiers</span></span>
+        </button>
+        <button type="button" data-admin-tab="payments" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span><span>Payments &amp; Ledger</span></span>
+        </button>
+        <button type="button" data-admin-tab="lectures" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_library</span><span>Media &amp; Lectures</span></span>
+        </button>
+        <button type="button" data-admin-tab="upcoming" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span><span>Batches, Jobs &amp; News</span></span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[11px] uppercase tracking-wider text-white/50 font-label">System</div>
+        <button type="button" data-admin-tab="exports" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span><span>Export Records (XLS/CSV/TXT)</span></span>
+        </button>
+        <button type="button" data-admin-tab="referrals" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Master Credits &amp; Promo Codes</span></span>
+        </button>
+        <button type="button" data-admin-tab="profile" class="admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span><span>Admin Profile &amp; Security</span></span>
+        </button>
+      </nav>
+
+      <div class="mt-6 p-3 rounded-md bg-white/10 border border-white/15 flex flex-col gap-2 text-[12px]">
+        <div class="flex items-center gap-2.5">
+          <img id="adminSidebarDpImg" src="" alt="Admin avatar" class="hidden w-10 h-10 rounded-full object-cover border border-white/30 shrink-0">
+          <div id="adminSidebarDpFallback" class="w-10 h-10 rounded-full bg-light-secondary text-white flex items-center justify-center font-title text-[15px] shrink-0">A</div>
+          <div class="min-w-0">
+            <div id="adminSidebarName" class="font-semibold truncate">Principal Admin</div>
+            <div id="adminSidebarBio" class="opacity-80 text-[11px] line-clamp-2">Institute Operations Director</div>
+          </div>
+        </div>
+        <button type="button" data-jump-tab="profile" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-label text-[11px] text-start">Edit Profile, DP &amp; Password</button>
+      </div>
+    </aside>
+
+    <!-- Main WP-Admin Content Workspace -->
+    <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto flex flex-col gap-5 min-w-0">
+      <!-- Live Feedback Notice -->
+      <div id="wpAdminToast" class="hidden px-4 py-3 rounded-md border text-body-md font-semibold"></div>
+
+      <!-- Page Heading -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <h1 data-i18n="adminHeading" class="font-headline text-headline-md text-light-on-surface">Dashboard</h1>
+          <p class="text-body-md text-light-on-surface-variant">Control every element of The Grapes Institute website, Google Site Kit, AdSense, users, and courses.</p>
+        </div>
+        <button id="wpRefreshAllBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+          <span>Sync Live Data</span>
+        </button>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 1: WORDPRESS-STYLE "AT A GLANCE" DASHBOARD                   -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-dashboard" class="admin-panel flex flex-col gap-5">
+        <!-- Welcome Banner -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-light-on-surface">Welcome to The Grapes Institute WordPress-Style Control Centre</h2>
+            <p class="text-body-md text-light-on-surface-variant">Customize your top address bar, connect Google Site Kit &amp; AdSense, approve Static IDs, and manage all 20+ courses live.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-jump-tab="customize" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Edit Top Bar &amp; Site Text</button>
+            <button type="button" data-jump-tab="sitekit" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Connect Site Kit &amp; AdSense</button>
+          </div>
+        </div>
+
+        <!-- KPI Widgets Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Pending ID Reviews</div>
+            <div id="kpiPendingIds" class="font-headline text-headline-md text-warning tabular-nums mt-1">0</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Published Courses</div>
+            <div id="kpiCourses" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">20</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Registered Students &amp; Agents</div>
+            <div id="kpiUsers" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">0</div>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+            <div class="font-label text-label-sm text-light-on-surface-variant">Pending Financial Approvals</div>
+            <div id="kpiPendingTx" class="font-headline text-headline-md text-success tabular-nums mt-1">0</div>
+          </article>
+        </div>
+
+        <!-- WP Widgets Row: At a Glance + Quick Draft + Site Health -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Widget 1: At a Glance & Connectivity Health -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">At a Glance &amp; Connectivity</h3>
+            <div id="wpAtAGlanceList" class="flex flex-col gap-2 text-body-md text-light-on-surface"></div>
+            <div class="pt-2 border-t border-light-outline-variant flex flex-wrap gap-2">
+              <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="text-label-sm text-light-primary underline">sitemap.xml</a>
+              <a href="/robots.txt" target="_blank" rel="noopener noreferrer" class="text-label-sm text-light-primary underline">robots.txt</a>
+              <a href="/ads.txt" target="_blank" rel="noopener noreferrer" class="text-label-sm text-light-primary underline">ads.txt</a>
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="text-label-sm text-light-primary underline">llms.txt</a>
+            </div>
+          </div>
+
+          <!-- Widget 2: Quick Draft Announcement (WordPress Classic) -->
+          <form id="wpQuickDraftForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Quick Draft (Publish Offer / News / Notice)</h3>
+            <input id="quickDraftTitle" type="text" required placeholder="Announcement or offer title" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <textarea id="quickDraftBody" rows="3" required placeholder="What should students and agents see on their portal?" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <select id="quickDraftCategory" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-body-md">
+                  <option value="OFFER">OFFER</option>
+                  <option value="NEWS">NEWS</option>
+                  <option value="NOTICE">NOTICE</option>
+                  <option value="POLICY">POLICY</option>
+                </select>
+                <select id="quickDraftAudience" class="px-2.5 py-1.5 rounded border border-light-outline-variant text-body-md">
+                  <option value="ALL">All Portals</option>
+                  <option value="STUDENT">Students Only</option>
+                  <option value="AGENT">Agents Only</option>
+                </select>
+              </div>
+              <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Publish</button>
+            </div>
+          </form>
+
+          <!-- Widget 3: Recent Audit Activity -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Recent Activity Log</h3>
+            <ul id="wpAuditFeed" class="flex flex-col gap-2 text-body-md max-h-56 overflow-y-auto"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 2: APPEARANCE, TOP ADDRESS/CONTACT BAR & FULL SITE EDITOR   -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-customize" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Top Address &amp; Contact Bar Customizer</h2>
+              <p class="text-body-md text-light-on-surface-variant">Every detail on the public top bar (visibility, colors, address, phone numbers, email, timings, and notice link) updates live.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <input id="cmsTopbarEnabled" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+              <span>Show Top Bar on Public Site</span>
+            </label>
+          </div>
+
+          <!-- Live Preview Strip -->
+          <div>
+            <div class="font-label text-label-sm text-light-on-surface-variant mb-1">Live Top Bar Preview</div>
+            <div id="cmsTopbarPreview" class="px-4 py-2 rounded border border-light-outline-variant bg-light-primary text-white text-[12px] flex flex-wrap items-center justify-between gap-2">
+              <span id="cmsPreviewLeft">Mian Channu Campus • 03309996272 – M Awais | 03048094651 – Rana Shawal</span>
+              <span id="cmsPreviewRight">Online: Day &amp; Night • Physical: Day &amp; Evening</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Top Bar Address</span>
+              <input id="cmsTopbarAddress" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Primary Contact Phone</span>
+              <input id="cmsTopbarPhone1" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Secondary Contact Phone</span>
+              <input id="cmsTopbarPhone2" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Admissions Email</span>
+              <input id="cmsTopbarEmail" type="email" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Schedule / Timings Label</span>
+              <input id="cmsTopbarSchedule" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Bar Background</span>
+                <input id="cmsTopbarBg" type="color" value="#14213D" class="h-10 w-full rounded border border-light-outline-variant p-1">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Text Color</span>
+                <input id="cmsTopbarText" type="color" value="#FFFFFF" class="h-10 w-full rounded border border-light-outline-variant p-1">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Optional Top Notice Badge Text (leave empty to hide)</span>
+              <input id="cmsTopbarNoticeText" type="text" placeholder="e.g., 20% Scholarship on Morning Batches — Apply Now" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Top Notice Link URL</span>
+              <input id="cmsTopbarNoticeUrl" type="text" placeholder="../admissions-registration/AdmissionsRegistration.html" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+          </div>
+        </div>
+
+        <!-- Branding, Hero, Modes & Footer Editor -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-2">Site Branding, Hero, Study Modes &amp; Footer Content</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Institute Brand Title</span>
+              <input id="cmsBrandTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Brand Subtitle / Tagline</span>
+              <input id="cmsBrandSubtitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Hero Top Pill Text</span>
+              <input id="cmsHeroBadge" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Admissions Status Badge</span>
+              <input id="cmsAdmissionsBadge" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Hero Headline (H1)</span>
+              <input id="cmsHeroTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Hero Subtitle Paragraph</span>
+              <textarea id="cmsHeroSubtitle" rows="2" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Primary CTA Button Text</span>
+              <input id="cmsHeroPrimaryCta" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Secondary CTA Button Text</span>
+              <input id="cmsHeroSecondaryCta" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Online Mode Title</span>
+              <input id="cmsOnlineTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Online Mode Description</span>
+              <input id="cmsOnlineDesc" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Physical Mode Title</span>
+              <input id="cmsPhysicalTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Physical Mode Description</span>
+              <input id="cmsPhysicalDesc" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Catalogue Heading</span>
+              <input id="cmsCatalogueTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Hero Caption Strip</span>
+              <input id="cmsHeroCaption" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Catalogue Subtitle</span>
+              <input id="cmsCatalogueSubtitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Footer About Description</span>
+              <input id="cmsFooterAbout" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1 md:col-span-2">
+              <span class="font-label text-label-sm">Footer Copyright Notice</span>
+              <input id="cmsFooterCopyright" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="saveSiteConfigBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Publish Site &amp; Top Bar Changes</button>
+            <a href="../home/Home.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Preview Public Home ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 3: GOOGLE SITE KIT, ADSENSE & ALL CONNECTIVITY OPTIONS       -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-sitekit" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Google Site Kit, AdSense &amp; Indexing Connectivity Hub</h2>
+            <p class="text-body-md text-light-on-surface-variant">Connect Google Search Console, GA4, Tag Manager, AdSense, Bing Webmaster, IndexNow, Meta Pixel, Google Business Profile &amp; WhatsApp.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm cursor-pointer">
+            <input id="intSiteKitConnected" type="checkbox" class="rounded border-light-outline-variant text-success">
+            <span>Google Site Kit Connected</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Google Analytics 4 + Tag Manager + Search Console -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Google Site Kit Modules (Analytics, GTM &amp; Search Console)</h3>
+            <div class="flex flex-col gap-3">
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm">Google Analytics 4 (GA4)</span>
+                  <label class="inline-flex items-center gap-1.5 text-[12px]"><input id="intGa4Enabled" type="checkbox" class="rounded"> Enabled</label>
+                </div>
+                <input id="intGa4Id" type="text" placeholder="G-XXXXXXXXXX" class="px-3 py-2 rounded bg-white border border-light-outline-variant font-mono text-mono-md">
+              </div>
+
+              <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm">Google Tag Manager (GTM)</span>
+                  <label class="inline-flex items-center gap-1.5 text-[12px]"><input id="intGtmEnabled" type="checkbox" class="rounded"> Enabled</label>
+                </div>
+                <input id="intGtmId" type="text" placeholder="GTM-XXXXXXX" class="px-3 py-2 rounded bg-white border border-light-outline-variant font-mono text-mono-md">
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Google Search Console Verification Token (<code>google-site-verification</code>)</span>
+                <input id="intGscToken" type="text" placeholder="Paste Google Search Console verification code" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+              </label>
+            </div>
+          </div>
+
+          <!-- Google AdSense Integration -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Google AdSense Monetization &amp; Policy Controls</h3>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">AdSense Publisher ID (automatically updates <code>/ads.txt</code> &amp; meta tag)</span>
+              <input id="intAdsenseId" type="text" placeholder="pub-1234567890123456" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+            <div class="flex flex-col gap-2 p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+              <label class="inline-flex items-center justify-between cursor-pointer">
+                <span>Enable Auto Ads on Public Pages (never injected on Admin/Login/Portals)</span>
+                <input id="intAdsenseAuto" type="checkbox" class="rounded">
+              </label>
+              <label class="inline-flex items-center justify-between cursor-pointer">
+                <span>In-Feed Catalogue Ad Slot Eligibility</span>
+                <input id="intAdsenseInfeed" type="checkbox" class="rounded">
+              </label>
+              <label class="inline-flex items-center justify-between cursor-pointer">
+                <span>Footer Editorial Ad Slot Eligibility</span>
+                <input id="intAdsenseFooter" type="checkbox" class="rounded">
+              </label>
+            </div>
+            <div class="p-3 rounded bg-success-container text-on-success-container text-[12px]">
+              <strong>AdSense Policy Compliance:</strong> Privacy Policy, Terms &amp; Cookie Policy pages are published, cookie consent banner is active, and ads are automatically blocked on login, registration, checkout, and dashboard pages.
+            </div>
+          </div>
+
+          <!-- Bing Webmaster, IndexNow & Meta Pixel -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Webmaster Tools, IndexNow &amp; Social Pixel</h3>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Bing Webmaster Token (<code>msvalidate.01</code> &amp; <code>/BingSiteAuth.xml</code>)</span>
+              <input id="intBingToken" type="text" placeholder="32-char Bing verification token" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">IndexNow API Key (serves <code>/&lt;key&gt;.txt</code> automatically)</span>
+              <input id="intIndexNowKey" type="text" placeholder="e.g., tgi-indexnow-2026-key" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Meta (Facebook) Pixel ID</span>
+              <input id="intMetaPixel" type="text" placeholder="15-digit numeric Pixel ID" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+          </div>
+
+          <!-- Google Business Profile, AI Hub & WhatsApp Business -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-2">Google Business Profile, AI Business Hub &amp; WhatsApp</h3>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Google Business Profile Place ID</span>
+              <input id="intGbpPlaceId" type="text" placeholder="ChIJ... (optional)" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Opening Hours Specification (Schema.org + AI Business Hub)</span>
+              <input id="intGbpHours" type="text" placeholder="Mo-Sa 08:00-22:00" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm">WhatsApp Business Quick-Chat Button</span>
+                <label class="inline-flex items-center gap-1.5 text-[12px]"><input id="intWhatsappEnabled" type="checkbox" class="rounded"> Enabled</label>
+              </div>
+              <input id="intWhatsappNumber" type="text" placeholder="923309996272" class="px-3 py-2 rounded bg-white border border-light-outline-variant font-mono text-mono-md">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+          <button id="saveIntegrationsBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Connectivity &amp; Site Kit Settings</button>
+          <div class="flex flex-wrap gap-2">
+            <button id="testEndpointsBtn" type="button" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Verify Live SEO &amp; AI Hub Endpoints</button>
+          </div>
+        </div>
+        <div id="endpointCheckResult" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[12px]"></div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 4: ID VERIFICATIONS & STATIC ID ISSUANCE                     -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-verifications" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <div>
+          <h2 class="font-title text-title-lg text-light-on-surface">Identity Verification &amp; Static ID Issuance Queue</h2>
+          <p class="text-body-md text-light-on-surface-variant">Inspect CNIC / Bay-Form records, verify uniqueness, and issue permanent Student (`TGI-STU-*`) or Agent (`TGI-AGT-*`) Static IDs.</p>
+        </div>
+        <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-2.5 font-label text-label-sm uppercase">Applicant</th>
+                <th class="px-4 py-2.5 font-label text-label-sm uppercase">Role &amp; Contact</th>
+                <th class="px-4 py-2.5 font-label text-label-sm uppercase">Document / Duplicate</th>
+                <th class="px-4 py-2.5 font-label text-label-sm uppercase">Status / Static ID</th>
+                <th class="px-4 py-2.5 font-label text-label-sm uppercase">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="verificationsTbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 5: COURSES, STUDY MODES & PACKAGES CRUD                      -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-pricing" class="admin-panel hidden flex-col gap-5">
+        <!-- Create New Course -->
+        <form id="createCourseForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-light-on-surface">Add New Course to Institute Catalogue</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <input id="newCourseTitle" type="text" required placeholder="Course Title (e.g., AI AUTOMATION)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <select id="newCourseCategory" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="ecommerce">E-Commerce</option>
+              <option value="digital">Digital Skills</option>
+              <option value="programming">Programming &amp; Web</option>
+              <option value="it">IT &amp; Certificates</option>
+            </select>
+            <input id="newCourseFee" type="number" min="1000" value="12000" placeholder="Starting Fee (PKR)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">+ Add Course</button>
+          </div>
+          <input id="newCourseDesc" type="text" required placeholder="Course short syllabus description..." class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="newCourseAudience" type="text" placeholder="Who this course is for (e.g., Students, freelancers, business owners)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newCourseBenefits" type="text" placeholder="Course benefits (comma or newline separated)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+          </div>
+          <div class="flex flex-wrap items-center gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <img id="newCourseThumbPreview" src="" alt="New course thumbnail preview" class="hidden w-16 h-11 rounded object-cover border border-light-outline-variant bg-white">
+            <input id="newCourseThumbFile" type="file" accept="image/png,image/jpeg,image/webp" class="text-[12px]">
+            <button id="uploadNewCourseThumbBtn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-white font-label text-label-sm">Upload Thumbnail</button>
+            <input id="newCourseThumbUrl" type="text" placeholder="Course Thumbnail URL (/uploads/... or https://...)" class="flex-1 min-w-[200px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-on-surface">Course Features &amp; Overview Video (MP4/WebM or YouTube URL)</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="newCourseFeatureVideoFile" type="file" accept="video/mp4,video/webm" class="text-[12px] flex-1 min-w-[160px]">
+                <button id="uploadNewCourseFeatureVideoBtn" type="button" class="px-3 py-1.5 rounded bg-light-primary text-white font-label text-label-sm whitespace-nowrap">Upload Video</button>
+              </div>
+              <input id="newCourseFeatureVideoUrl" type="text" placeholder="/uploads/feature.mp4 or https://youtube.com/..." class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-on-surface">Course Policies &amp; Guidelines Video (MP4/WebM or YouTube URL)</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="newCoursePolicyVideoFile" type="file" accept="video/mp4,video/webm" class="text-[12px] flex-1 min-w-[160px]">
+                <button id="uploadNewCoursePolicyVideoBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-white font-label text-label-sm whitespace-nowrap">Upload Video</button>
+              </div>
+              <input id="newCoursePolicyVideoUrl" type="text" placeholder="/uploads/policies.mp4 or https://youtube.com/..." class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            </div>
+          </div>
+        </form>
+
+        <!-- Edit Existing Course, Benefits, Target Audience, SEO & Dynamic Pricing Tiers -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Edit Course, Benefits, Target Audience, SEO &amp; Dynamic Pricing Tiers</h2>
+              <p class="text-body-md text-light-on-surface-variant">Add or remove any number of tiers, manage single-line comparison features, Urdu fields, and per-course SEO.</p>
+            </div>
+            <select id="adminCourseSelect" class="px-3.5 py-2 rounded border border-light-outline-variant text-body-md min-w-[260px]"></select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Title (EN)</span>
+              <input id="editCourseTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Title (Urdu optional)</span>
+              <input id="editCourseTitleUr" type="text" dir="rtl" placeholder="اردو عنوان" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Star Rating (1.0–5.0)</span>
+                <input id="editCourseRating" type="number" step="0.1" min="1" max="5" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums">
+              </label>
+              <label class="flex items-center gap-2 pt-6 font-label text-label-sm cursor-pointer">
+                <input id="editCourseShowStars" type="checkbox" class="rounded">
+                <span>Show Stars on Catalogue</span>
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Who This Course Is For (Target Audience - EN)</span>
+              <input id="editCourseTargetAudience" type="text" placeholder="Beginners, freelancers, agency founders..." class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Description (EN)</span>
+              <textarea id="editCourseDesc" rows="2" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Description (Urdu optional)</span>
+              <textarea id="editCourseDescUr" rows="2" dir="rtl" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Benefits (1 per line - EN)</span>
+              <textarea id="editCourseBenefits" rows="3" placeholder="Live portfolio projects&#10;Client acquisition mentorship" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course Benefits (Urdu - 1 per line) &amp; Target Audience UR</span>
+              <textarea id="editCourseBenefitsUr" rows="2" dir="rtl" placeholder="اردو فوائد" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea>
+              <input id="editCourseTargetAudienceUr" type="text" dir="rtl" placeholder="یہ کورس کن افراد کے لیے ہے (اردو)" class="px-3 py-1.5 rounded border border-light-outline-variant text-[12px]">
+            </label>
+          </div>
+
+          <!-- Course Thumbnail Upload & URL -->
+          <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center gap-3">
+            <img id="editCourseThumbPreview" src="" alt="Course thumbnail preview" class="hidden w-20 h-14 rounded object-cover border border-light-outline-variant bg-white shrink-0">
+            <div class="flex flex-col gap-1 min-w-[200px]">
+              <span class="font-label text-label-sm text-light-on-surface">Course Card Thumbnail (PNG / JPG / WebP)</span>
+              <input id="editCourseThumbFile" type="file" accept="image/png,image/jpeg,image/webp" class="text-[12px]">
+            </div>
+            <button id="uploadCourseThumbBtn" type="button" class="px-3.5 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Upload Thumbnail</button>
+            <input id="editCourseThumbUrl" type="text" placeholder="/uploads/thumb.jpg or https://..." class="flex-1 min-w-[220px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <button id="resetCourseThumbBtn" type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-white text-light-on-surface-variant font-label text-label-sm">Clear</button>
+          </div>
+
+          <!-- Per-Course Feature Video & Policy Video Upload & URL -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface">Features &amp; Overview Video (MP4 / WebM / YouTube)</span>
+                <button id="previewCourseFeatureVideoBtn" type="button" class="px-2.5 py-1 rounded bg-light-primary text-white font-label text-[11px] whitespace-nowrap">Play Preview</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="editCourseFeatureVideoFile" type="file" accept="video/mp4,video/webm" class="text-[12px] flex-1 min-w-[160px]">
+                <button id="uploadCourseFeatureVideoBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-white font-label text-label-sm whitespace-nowrap">Upload Video</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="editCourseFeatureVideoUrl" type="text" placeholder="/uploads/course_feature.mp4 or https://..." class="flex-1 px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+                <button id="clearCourseFeatureVideoBtn" type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-white text-light-on-surface-variant font-label text-label-sm">Clear</button>
+              </div>
+            </div>
+            <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface">Policies &amp; Rules Video (MP4 / WebM / YouTube)</span>
+                <button id="previewCoursePolicyVideoBtn" type="button" class="px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap">Play Preview</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="editCoursePolicyVideoFile" type="file" accept="video/mp4,video/webm" class="text-[12px] flex-1 min-w-[160px]">
+                <button id="uploadCoursePolicyVideoBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-white font-label text-label-sm whitespace-nowrap">Upload Video</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="editCoursePolicyVideoUrl" type="text" placeholder="/uploads/course_policy.mp4 or https://..." class="flex-1 px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+                <button id="clearCoursePolicyVideoBtn" type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-white text-light-on-surface-variant font-label text-label-sm">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <input id="editCourseSeoTitle" type="text" placeholder="Course SEO Meta Title" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <input id="editCourseSeoDesc" type="text" placeholder="Course SEO Meta Description" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <input id="editCourseSeoKeywords" type="text" placeholder="SEO Keywords (comma separated)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+          </div>
+
+          <div class="flex flex-wrap gap-4 p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="flagOnlineDay" type="checkbox" class="rounded"> Online Day</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="flagOnlineNight" type="checkbox" class="rounded"> Online Night</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="flagPhysicalDay" type="checkbox" class="rounded"> Physical Day</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="flagPhysicalEvening" type="checkbox" class="rounded"> Physical Evening</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="flagCourseActive" type="checkbox" class="rounded"> Published on Site</label>
+          </div>
+
+          <div id="editPackagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+          <!-- Add Dynamic Tier -->
+          <div class="p-4 rounded-md border border-dashed border-light-outline bg-light-surface-container-low flex flex-col gap-3">
+            <div class="font-title text-title-md text-light-on-surface">Add New Pricing Tier to Selected Course</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+              <input id="addTierName" type="text" placeholder="Tier Name (e.g., VIP Coaching)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+              <input id="addTierFee" type="number" min="0" value="35000" placeholder="Fee (PKR)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+              <input id="addTierDuration" type="text" placeholder="Duration (e.g., 16 Weeks)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+              <input id="addTierDesc" type="text" placeholder="Short summary" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="addTierFeatures" type="text" placeholder="Single-line features (comma or | separated)" class="flex-1 min-w-[240px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+              <button id="addCourseTierBtn" type="button" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">+ Add Pricing Tier</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="saveCourseAndPackagesBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Course &amp; All Tiers</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 6: STUDENTS, CREDITS & SIDEBAR CONTROLS                      -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-students" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Students, Credits &amp; Account Status</h2>
+            <p class="text-body-md text-light-on-surface-variant">Atomically credit or debit student accounts with custom credit adjustments or toggle Active/Suspended access.</p>
+          </div>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Student &amp; Static ID</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Enrollment</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Credit Balance</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Status</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Manage Student Portal Sidebar Options</h3>
+              <p class="text-body-md text-light-on-surface-variant">Show, hide, or rename any sidebar navigation link in the Student Dashboard (English &amp; Urdu).</p>
+            </div>
+            <button id="savePortalNavBtn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Save Student Sidebar Options</button>
+          </div>
+          <div id="adminStudentSidebarList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 7: AGENTS & PAYOUTS                                          -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-agents" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Referral Agents, Custom Commissions &amp; Banking Overview</h2>
+          <p class="text-body-md text-light-on-surface-variant">Override individual agent commission %, monthly admission targets, and base salary, or issue credit bonuses and password resets.</p>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Agent &amp; Static ID</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Bank / Wallet</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Credits</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Referrals &amp; Custom Terms</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="agentsTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Monthly Target Offers & Commissions CRUD -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h3 class="font-title text-title-md text-light-on-surface">Agent Monthly Target Offers &amp; Commission Tiers</h3>
+          <form id="createTargetPkgForm" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2 items-end p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <input id="newTpName" type="text" required placeholder="Offer Name (e.g., Gold Tier)" class="md:col-span-2 px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <input id="newTpMinAdm" type="number" min="1" value="6" placeholder="Min Adm" title="Min Admissions Target" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <input id="newTpCostCr" type="number" min="0" value="700" placeholder="Cost (Cr)" title="Activation Cost (Cr)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <input id="newTpSalaryPkr" type="number" min="0" value="20000" placeholder="Salary PKR" title="Base Salary (PKR)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <div class="flex gap-2">
+              <input id="newTpCommPct" type="number" step="0.5" min="0" max="50" value="10" placeholder="Comm%" title="Commission %" class="w-20 px-2 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+              <button type="submit" class="flex-1 px-3 py-2 rounded bg-light-secondary text-white font-label text-label-sm">+ Add Offer</button>
+            </div>
+          </form>
+          <div id="adminTargetPackagesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Send Performance, Info-Required & Inquiry Notifications -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h3 class="font-title text-title-md text-light-on-surface">Send Performance / Info-Required / Inquiry Notification</h3>
+          <form id="adminSendNotifForm" class="flex flex-col gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+              <select id="notifTargetScope" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+                <option value="USER">Specific Student or Agent</option>
+                <option value="ALL_STUDENTS">All Active Students</option>
+                <option value="ALL_AGENTS">All Active Agents</option>
+              </select>
+              <select id="notifTargetUserSelect" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]"></select>
+              <select id="notifTypeSelect" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+                <option value="PERFORMANCE">PERFORMANCE</option>
+                <option value="INFO_REQUIRED">INFO_REQUIRED</option>
+                <option value="INQUIRY">INQUIRY</option>
+                <option value="ANNOUNCEMENT">ANNOUNCEMENT</option>
+              </select>
+            </div>
+            <input id="notifTitleInput" type="text" required placeholder="Notification Title (e.g., Additional CNIC Clarity Required / Monthly Performance Update)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <textarea id="notifBodyInput" rows="2" required placeholder="Message or requested details..." class="px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-[13px]"><input id="notifRequiresActionChk" type="checkbox" class="rounded"> Requires Member Reply via Support Ticket</label>
+              <button type="submit" class="px-4 py-2 rounded bg-light-primary text-white font-label text-label-sm">Send Notification</button>
+            </div>
+          </form>
+          <div id="adminSentNotifsList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">Manage Agent Portal Sidebar Options</h3>
+              <p class="text-body-md text-light-on-surface-variant">Control which sidebar tabs are visible and customize their English &amp; Urdu titles inside the Agent Dashboard.</p>
+            </div>
+            <button id="saveAgentPortalNavBtn" type="button" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Save Agent Sidebar Options</button>
+          </div>
+          <div id="adminAgentSidebarList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Pending Top-Up, Fee Receipt &amp; Withdrawal Approvals</h3>
+          <div id="pendingTxList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 8: PAYMENTS, QR CODES & TRANSACTION LEDGER                   -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-payments" class="admin-panel hidden flex-col gap-5">
+        <form id="addPaymentMethodForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Add New Payment Method &amp; QR Code</h2>
+            <p class="text-body-md text-light-on-surface-variant">Configure bank accounts, JazzCash/Easypaisa wallets, Raast IDs, payment instructions, and scannable QR codes displayed across Checkout &amp; Top-Up portals.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Method Title *</span>
+              <input id="newPmTitle" type="text" required placeholder="e.g., Raast QR / SadaPay" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Method Type</span>
+              <select id="newPmType" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+                <option value="BANK">Bank Transfer / IBAN</option>
+                <option value="MOBILE_WALLET">Mobile Wallet (JazzCash / Easypaisa / SadaPay)</option>
+                <option value="RAAST">Raast Instant ID / QR</option>
+                <option value="CARD">Card / Online Gateway</option>
+                <option value="OTHER">Other Payment Channel</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Provider / Bank &amp; Branch</span>
+              <input id="newPmProvider" type="text" placeholder="e.g., Meezan Bank (Mian Channu)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Account Holder Title *</span>
+              <input id="newPmAccountTitle" type="text" placeholder="e.g., The Grapes Institute" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Account Number / IBAN / Till ID *</span>
+              <input id="newPmAccountNumber" type="text" required placeholder="e.g., PK42MEZN... or 0330-9996272" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Show On</span>
+                <select id="newPmSupportedFor" class="px-2.5 py-2 rounded border border-light-outline-variant text-body-md">
+                  <option value="ALL">All (Fees + Top-Up)</option>
+                  <option value="FEES">Course Fees Only</option>
+                  <option value="TOPUP">Wallet Top-Up Only</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Display Order</span>
+                <input id="newPmSortOrder" type="number" min="1" value="4" class="px-2.5 py-2 rounded border border-light-outline-variant tabular-nums">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1 md:col-span-3">
+              <span class="font-label text-label-sm">Customer Payment Instructions</span>
+              <input id="newPmInstructions" type="text" placeholder="e.g., Scan QR or transfer exact fee and submit your 11-digit TID reference." class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+          </div>
+          <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center gap-3">
+            <img id="newPmQrPreview" src="" alt="QR code preview" class="hidden w-16 h-16 rounded object-contain border border-light-outline-variant bg-white shrink-0">
+            <div class="flex flex-col gap-1 min-w-[200px]">
+              <span class="font-label text-label-sm text-light-on-surface">Upload Payment QR Code (PNG / JPG / WebP)</span>
+              <input id="newPmQrFile" type="file" accept="image/png,image/jpeg,image/webp" class="text-[12px]">
+            </div>
+            <button id="uploadNewPmQrBtn" type="button" class="px-3.5 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Upload QR Code</button>
+            <input id="newPmQrUrl" type="text" placeholder="QR Code Image URL (/uploads/... or https://...)" class="flex-1 min-w-[200px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+            <label class="inline-flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <input id="newPmIsActive" type="checkbox" checked class="rounded text-light-primary">
+              <span>Active Now</span>
+            </label>
+          </div>
+          <div>
+            <button type="submit" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">+ Add Payment Method &amp; QR Code</button>
+          </div>
+        </form>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface">Manage Institute Payment Methods &amp; QR Codes</h3>
+              <p class="text-body-md text-light-on-surface-variant">Edit details, upload or replace QR codes, reorder, enable/disable, or permanently delete methods.</p>
+            </div>
+          </div>
+          <div id="paymentMethodsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Full Financial Transaction Ledger</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick-export="transactions" data-format="xls" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-[12px] font-label hover:bg-light-primary hover:text-white">Export XLS</button>
+              <button type="button" data-quick-export="transactions" data-format="csv" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-[12px] font-label hover:bg-light-primary hover:text-white">Export CSV</button>
+              <button type="button" data-quick-export="transactions" data-format="txt" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-[12px] font-label hover:bg-light-primary hover:text-white">Export TXT</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Tx Code</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Account</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Type / Ref</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Amount / Credits</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsLedgerTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 9: LECTURES & MEDIA                                          -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-lectures" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-on-surface">Media Library Upload &amp; Control (Video, Photo, PDF &amp; Docs)</h2>
+          <form id="uploadPublishMediaForm" class="flex flex-col gap-3 p-4 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <select id="newMediaCourseId" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md"></select>
+              <select id="newMediaType" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md">
+                <option value="VIDEO">VIDEO</option>
+                <option value="PHOTO">PHOTO</option>
+                <option value="PDF">PDF</option>
+                <option value="DOC">DOC</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+              <input id="newMediaTitle" type="text" required placeholder="Media Title" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md">
+              <input id="newMediaDesc" type="text" placeholder="Short description (optional)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input id="newMediaFile" type="file" accept="video/*,image/*,.pdf,.doc,.docx,.ppt,.pptx,.txt" class="px-3 py-1.5 rounded bg-white border border-light-outline-variant text-[13px]">
+              <input id="newMediaUrl" type="text" placeholder="Or paste external HTTPS URL (optional if file uploaded)" class="px-3 py-2 rounded bg-white border border-light-outline-variant text-body-md">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-4 text-[13px]">
+                <label class="inline-flex items-center gap-1.5"><input id="newMediaIsPublic" type="checkbox" class="rounded"> Public Catalogue Showcase</label>
+                <label class="inline-flex items-center gap-1.5"><input id="newMediaWatchEnabled" type="checkbox" checked class="rounded"> View / Watch Enabled</label>
+                <label class="inline-flex items-center gap-1.5"><input id="newMediaDownloadEnabled" type="checkbox" checked class="rounded"> Download Enabled</label>
+              </div>
+              <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Upload &amp; Publish Media</button>
+            </div>
+          </form>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-3 py-2 font-label text-label-sm uppercase">Media &amp; Course</th>
+                  <th class="px-3 py-2 font-label text-label-sm uppercase">Visibility</th>
+                  <th class="px-3 py-2 font-label text-label-sm uppercase">View / Download</th>
+                  <th class="px-3 py-2 font-label text-label-sm uppercase">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="adminMediaTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-on-surface">Recorded Lectures &amp; Student Permissions</h2>
+          <form id="publishLectureForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end p-4 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Course</span>
+              <select id="newLecCourseId" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Batch Label</span>
+              <input id="newLecBatch" type="text" value="Online Night" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Lecture Title</span>
+              <input id="newLecTitle" type="text" required placeholder="e.g., Lec #5: PPC Launch" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Publish Lecture</button>
+          </form>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Lecture &amp; Course</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Watch</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Download</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="lecturesTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 10: UPCOMING BATCHES, JOBS, NEWS & STUDENT REVIEWS           -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-upcoming" class="admin-panel hidden flex-col gap-5">
+        <form id="publishBatchForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Upcoming Batches</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <select id="newBatchCourseId" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
+            <select id="newBatchMode" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option>Online Day (10:00 AM PKT)</option>
+              <option>Online Night (8:00 PM PKT)</option>
+              <option>Physical Day (11:00 AM PKT)</option>
+              <option>Physical Evening (4:30 PM PKT)</option>
+            </select>
+            <input id="newBatchDate" type="date" value="2026-12-28" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">+ Publish Batch</button>
+          </div>
+          <div id="batchesList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </form>
+
+        <form id="createJobForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Course-Matched Job Opportunities</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <select id="newJobCourseId" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
+            <input id="newJobTitle" type="text" required placeholder="Job Title (e.g., Junior Amazon VA)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newJobCompany" type="text" required placeholder="Company / Agency Name" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newJobLocation" type="text" value="Remote / Mian Channu" placeholder="Location" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <select id="newJobType" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="Full-Time">Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Remote">Remote</option>
+              <option value="Internship">Internship</option>
+            </select>
+            <input id="newJobSalary" type="text" value="Rs. 45,000 - 70,000 / mo" placeholder="Salary Package" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="newJobDesc" type="text" placeholder="Role summary..." class="md:col-span-2 px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newJobApplyUrl" type="url" placeholder="External Apply URL (optional)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+          </div>
+          <div>
+            <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-white font-label text-label-sm">+ Publish Job Opportunity</button>
+          </div>
+          <div id="adminJobsList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </form>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Student Job Applications Moderation</h3>
+          <div class="overflow-x-auto border border-light-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Applicant</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Job Opening</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Note</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminJobAppsTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Published Offers, Announcements &amp; Policies (Editable Live)</h3>
+          <div id="announcementsList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Student Course Review Moderation</h3>
+          <div id="reviewsModList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 11: MASTER CREDIT CONTROL & PROMO CODES                      -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-referrals" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Master Credit Price &amp; Global Balance Control</h2>
+            <p class="text-body-md text-light-on-surface-variant">Control the single live PKR rate per credit across all Student, Agent, Checkout, and Referral conversions, or apply bulk credit adjustments anytime.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Master Credit Price (PKR)</span>
+              <input id="creditRateInput" type="number" min="1" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums font-mono">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Bulk Credit Target</span>
+              <select id="masterBulkRole" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+                <option value="ALL">All Students &amp; Agents</option>
+                <option value="STUDENT">All Students</option>
+                <option value="AGENT">All Agents</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Bulk Credit Delta (+/-)</span>
+              <input id="masterBulkDelta" type="number" value="0" placeholder="e.g., 50 or -25" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums font-mono">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Audit Note</span>
+              <input id="masterBulkNote" type="text" placeholder="Optional reason for master action" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="applyMasterCreditsBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply Master Credit Rate &amp; Action</button>
+            <button id="savePolicyBtn" type="button" class="px-4 py-2.5 rounded bg-light-secondary text-white font-label text-label-sm">Save Credit Rate Only</button>
+            <span id="policySavedMsg" class="hidden text-body-md text-success">Updated: 1 Credit = Rs. <span id="savedRateVal">10</span> PKR</span>
+          </div>
+        </div>
+
+        <form id="createRefCodeForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Free-Signup Referral Codes</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <input id="newRefCode" type="text" required placeholder="TGI-FREE-2026" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-mono-md">
+            <select id="newRefRole" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="BOTH">Students &amp; Agents</option>
+              <option value="STUDENT">Students Only</option>
+              <option value="AGENT">Agents Only</option>
+            </select>
+            <input id="newRefMaxUses" type="number" min="1" value="50" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums">
+            <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Issue Code</button>
+          </div>
+          <div id="referralCodesList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </form>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 11B: MANAGE ALL USERS (2FA, OTP, PASSWORDS & BALANCES)       -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-users" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Manage All Users, Security Resets &amp; Credits</h2>
+            <p class="text-body-md text-light-on-surface-variant">Full admin control over every user account: edit contact details, toggle 2FA, reset OTPs/passwords, deduct or add credits, and suspend access.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="adminUsersSearch" type="search" placeholder="Search name, email, Static ID..." class="px-3 py-2 rounded border border-light-outline-variant text-body-md min-w-[220px]">
+            <select id="adminUsersRoleFilter" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              <option value="ALL">All Roles</option>
+              <option value="STUDENT">Students</option>
+              <option value="AGENT">Agents</option>
+              <option value="FACULTY">Faculty</option>
+              <option value="ADMIN">Admins</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">User &amp; Static ID</th>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">Contact &amp; City</th>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">Role &amp; Status</th>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">2FA &amp; OTP</th>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">Credits</th>
+                <th class="px-3 py-2.5 font-label text-label-sm uppercase">Admin Controls</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 11C: STUDENT COMMISSION & CREDIT RULES                       -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-student_rules" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <div>
+          <h2 class="font-title text-title-lg text-light-on-surface">Student Commission, Withdrawal &amp; Usage Rules</h2>
+          <p class="text-body-md text-light-on-surface-variant">Configure student referral bonuses, percentage of student first-month paid fees converted into credits, withdrawal minimums, hourly lab credit costs, and pause/resume fees.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Student Min Withdrawal (Credits)</span><input id="setStuMinWithdrawal" type="number" min="1" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Student Per-Referral Bonus (Credits)</span><input id="setStuPerRefCredits" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Student First-Month Fee Commission (%)</span><input id="setStuFirstMonthPct" type="number" step="0.5" min="0" max="100" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Hourly Study Usage Rate (Cr/hr)</span><input id="setHourlyCreditRate" type="number" min="1" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Paused Course Resume Fee (Cr)</span><input id="setResumeCreditFee" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Default Student Signup Fee (PKR)</span><input id="setStudentFee" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="saveStudentRulesBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Student Commission Rules</button>
+          <span id="stuRulesSavedMsg" class="hidden text-body-md text-success">Student rules saved live.</span>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 11D: AGENT COMMISSION & PAYOUT RULES                         -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-agent_rules" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <div>
+          <h2 class="font-title text-title-lg text-light-on-surface">Agent Commission, Admission Credit &amp; Payout Rules</h2>
+          <p class="text-body-md text-light-on-surface-variant">Set agent minimum withdrawal limits, fixed per-admission credit rewards, and automatic first-month paid fee percentage converted into agent credits on approval.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Agent Min Withdrawal (Credits)</span><input id="setAgtMinWithdrawal" type="number" min="1" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Per-Admission Agent Credit Earning (Cr)</span><input id="setAgtPerAdmCredits" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">First-Month Student Fee → Agent Credits (%)</span><input id="setAgtFirstMonthPct" type="number" step="0.5" min="0" max="100" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Default Monthly Admission Target</span><input id="setMonthlyTarget" type="number" min="1" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Default Agent Commission (%)</span><input id="setCommissionPct" type="number" step="0.5" min="0" max="100" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Default Base Salary (PKR)</span><input id="setBaseSalary" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Agent Signup Fee (PKR)</span><input id="setAgentFee" type="number" min="0" class="px-3 py-2 rounded border border-light-outline-variant tabular-nums"></label>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="saveAgentRulesBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Agent Commission Rules</button>
+          <span id="agtRulesSavedMsg" class="hidden text-body-md text-success">Agent commission rules saved live.</span>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 11E: EXPORT INSTITUTE HISTORY & RECORDS                      -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-exports" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <div>
+          <h2 class="font-title text-title-lg text-light-on-surface">Export Records &amp; History (Excel, CSV &amp; Text)</h2>
+          <p class="text-body-md text-light-on-surface-variant">Download any live institute dataset in Excel-compatible `.xls`, `.csv`, or plain-text `.txt` format with formula-injection protection.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm">Select Dataset to Export</span>
+            <select id="exportDatasetSelect" class="px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md">
+              <option value="transactions">Financial Transactions &amp; Credit Ledger</option>
+              <option value="students">Student Directory &amp; Credits</option>
+              <option value="agents">Agent Directory &amp; Commissions</option>
+              <option value="users">All Portal Users &amp; 2FA/OTP Security</option>
+              <option value="verifications">CNIC / Bay-Form ID Verifications</option>
+              <option value="enrollments">Course Enrollments &amp; Fee Status</option>
+              <option value="tickets">Member Support Tickets</option>
+              <option value="inquiries">Website Contact Inquiries</option>
+              <option value="certificates">Issued Graduate Certificates</option>
+              <option value="audit_logs">Security &amp; Admin Audit Logs</option>
+            </select>
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportXlsBtn" type="button" class="px-4 py-2.5 rounded bg-success text-white font-label text-label-sm">Download Excel (.xls)</button>
+            <button id="exportCsvBtn" type="button" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Download CSV (.csv)</button>
+            <button id="exportTxtBtn" type="button" class="px-4 py-2.5 rounded bg-light-secondary text-white font-label text-label-sm">Download Text (.txt)</button>
+          </div>
+        </div>
+        <p id="exportStatusMsg" class="hidden text-body-md text-success"></p>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 12: FACULTY DIRECTORY & CERTIFICATE ISSUANCE                 -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-faculty" class="admin-panel hidden flex-col gap-5">
+        <form id="adminFacultyForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Faculty &amp; Subject Instructors Directory</h2>
+          <p class="text-body-md text-light-on-surface-variant">Published instructors appear on the public About &amp; Faculty page.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="newFacName" type="text" required placeholder="Instructor Full Name *" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newFacRole" type="text" required placeholder="Subject / Department *" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newFacPhone" type="text" placeholder="Contact Number" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newFacBio" type="text" placeholder="Short Expertise Bio" class="md:col-span-2 px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <div class="flex gap-2">
+              <input id="newFacRating" type="number" step="0.1" min="1" max="5" value="4.9" class="w-24 px-3 py-2 rounded border border-light-outline-variant tabular-nums">
+              <button type="submit" class="flex-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">+ Add Instructor</button>
+            </div>
+          </div>
+          <div id="adminFacultyList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded mt-2"></div>
+        </form>
+
+        <form id="issueCertificateForm" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-lg text-light-on-surface">Issue &amp; Manage Student Certificates</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Verified Student *</span>
+              <select id="certStudentSelect" required class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Program *</span>
+              <select id="certCourseSelect" required class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm">Certificate Title</span>
+              <input id="certTitleInput" type="text" value="Certificate of Completion" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            </label>
+            <button type="submit" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Issue Official Certificate</button>
+          </div>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md mt-2">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Code &amp; Date</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Graduate</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Course</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Status &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminCertificatesTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </form>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 13: CONTACT INQUIRIES & NEWSLETTER SUBSCRIBERS               -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-inquiries" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Contact Form Inquiries</h2>
+          <div class="overflow-x-auto border border-light-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Sender</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Subject &amp; Message</th>
+                  <th class="px-4 py-2 font-label text-label-sm uppercase">Received</th>
+                </tr>
+              </thead>
+              <tbody id="adminInquiriesTbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-light-on-surface">Newsletter Batch-Alert Subscribers</h3>
+          <div id="adminSubscribersList" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 14: WEBSITE LOGO, SEO, CUSTOM CSS, SOCIAL, YOUTUBE & ADS     -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-seoads" class="admin-panel hidden flex-col gap-5">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-light-on-surface">Website Logo, Global SEO &amp; Custom CSS / Head Meta</h2>
+          <div class="flex flex-wrap items-center gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <img id="cmsLogoPreview" src="" alt="Current site logo" class="hidden w-12 h-12 rounded object-cover border border-light-outline-variant bg-white">
+            <input id="cmsLogoFile" type="file" accept="image/png,image/jpeg,image/webp" class="text-[13px]">
+            <button id="uploadLogoBtn" type="button" class="px-3.5 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Upload Logo</button>
+            <input id="cmsLogoUrl" type="text" placeholder="/uploads/logo.png or https://..." class="flex-1 min-w-[200px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Global SEO Title</span><input id="cmsSeoTitle" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">SEO Robots Directive</span><input id="cmsSeoRobots" type="text" placeholder="index, follow" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+            <label class="flex flex-col gap-1 md:col-span-2"><span class="font-label text-label-sm">Global SEO Description</span><textarea id="cmsSeoDesc" rows="2" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></textarea></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">SEO Keywords</span><input id="cmsSeoKeywords" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">OpenGraph Image URL</span><input id="cmsSeoOgImage" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Canonical Origin Base</span><input id="cmsSeoCanonicalBase" type="text" placeholder="https://yourdomain.pk" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Additional Head Meta / Verification Tags</span><input id="cmsCustomHeadMeta" type="text" placeholder='<meta name="theme-color" content="#14213D">' class="px-3 py-2 rounded border border-light-outline-variant font-mono text-[12px]"></label>
+            <label class="flex flex-col gap-1 md:col-span-2"><span class="font-label text-label-sm">Additional Custom CSS (Sanitized Safe Rules)</span><textarea id="cmsCustomCss" rows="3" placeholder=".custom-accent { border-color: #5C244E; }" class="px-3 py-2 rounded border border-light-outline-variant font-mono text-[12px]"></textarea></label>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h3 class="font-title text-title-md text-light-on-surface">Social Media &amp; YouTube Channel Showcase</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="cmsSocialYoutube" type="url" placeholder="YouTube Channel URL (https://youtube.com/...)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialYoutubeVideo" type="url" placeholder="Featured YouTube Video URL (embed on Home)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialFacebook" type="url" placeholder="Facebook Page URL" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialInstagram" type="url" placeholder="Instagram URL" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialTiktok" type="url" placeholder="TikTok URL" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialLinkedin" type="url" placeholder="LinkedIn URL" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="cmsSocialX" type="url" placeholder="X (Twitter) URL" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <h3 class="font-title text-title-md text-light-on-surface">Ad Placement Areas (Editorial Public Pages Only)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2 font-label text-label-sm"><input id="adHeaderEnabled" type="checkbox" class="rounded"> Header Ad Slot</label>
+              <input id="adHeaderLabel" type="text" placeholder="Label (Sponsored)" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adHeaderSlotId" type="text" placeholder="AdSense Slot ID" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant font-mono text-[12px]">
+              <input id="adHeaderBanner" type="text" placeholder="Banner Text" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adHeaderLink" type="text" placeholder="Target Link URL" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2 font-label text-label-sm"><input id="adInfeedEnabled" type="checkbox" class="rounded"> Catalogue In-Feed Slot</label>
+              <input id="adInfeedLabel" type="text" placeholder="Label (Sponsored)" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adInfeedSlotId" type="text" placeholder="AdSense Slot ID" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant font-mono text-[12px]">
+              <input id="adInfeedBanner" type="text" placeholder="Banner Text" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adInfeedLink" type="text" placeholder="Target Link URL" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+            </div>
+            <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <label class="inline-flex items-center gap-2 font-label text-label-sm"><input id="adFooterEnabled" type="checkbox" class="rounded"> Footer Editorial Slot</label>
+              <input id="adFooterLabel" type="text" placeholder="Label (Sponsored)" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adFooterSlotId" type="text" placeholder="AdSense Slot ID" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant font-mono text-[12px]">
+              <input id="adFooterBanner" type="text" placeholder="Banner Text" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+              <input id="adFooterLink" type="text" placeholder="Target Link URL" class="px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]">
+            </div>
+          </div>
+          <div>
+            <button id="saveSeoAdsSocialBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-white font-label text-label-lg">Save SEO, Logo, CSS, Social &amp; Ads</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 15: MEMBER SUPPORT TICKETS QUEUE                             -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-tickets" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <h2 class="font-title text-title-lg text-light-on-surface">Member Support Tickets (Students, Agents &amp; Faculty)</h2>
+        <div id="adminTicketsList" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <!-- PANEL 16: ADMIN PROFILE, DP, BIO & PASSWORD                        -->
+      <!-- ══════════════════════════════════════════════════════════════════ -->
+      <section id="admin-panel-profile" class="admin-panel hidden flex-col gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <h2 class="font-title text-title-lg text-light-on-surface">Admin Profile, Display Picture &amp; Password</h2>
+        <div class="flex flex-wrap items-center gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <input id="admProfDpFile" type="file" accept="image/png,image/jpeg,image/webp" class="text-[13px]">
+          <button id="uploadAdminDpBtn" type="button" class="px-3.5 py-2 rounded bg-light-secondary text-white font-label text-label-sm">Upload DP</button>
+          <input id="admProfDpUrl" type="text" placeholder="DP Image URL" class="flex-1 min-w-[200px] px-3 py-2 rounded bg-white border border-light-outline-variant text-[13px]">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Admin Full Name</span><input id="admProfName" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Admin Email</span><input id="admProfEmail" type="email" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Contact Phone</span><input id="admProfPhone" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Sidebar Short Bio</span><input id="admProfBio" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Current Password (only to change password)</span><input id="admProfCurPass" type="password" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm">New Password (min 6 chars)</span><input id="admProfNewPass" type="password" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></label>
+        </div>
+        <div>
+          <button id="saveAdminProfileBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-white font-label text-label-lg">Save Admin Profile</button>
+        </div>
+      </section>
+
+      <!-- Panel: Teacher Performance & Account Health -->
+      <section id="admin-panel-teacher_health" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex-col gap-5">
+        <div id="adminTeacherHealthMount" class="flex flex-col gap-4"></div>
+      </section>
+
+      <!-- Panel: Suspension Appeals & Reinstatement -->
+      <section id="admin-panel-teacher_appeals" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex-col gap-5">
+        <div id="adminTeacherAppealsMount" class="flex flex-col gap-4"></div>
+      </section>
+
+      <!-- Panel: Operations Pack (Seminars, Scholarships, Leads, Partners, Grievances, Policies) -->
+      <section id="admin-panel-packcontrols" class="admin-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex-col gap-5">
+        <div id="packAdminControlsMount" class="flex flex-col gap-4"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function activateAdminTab(target) {
+      document.querySelectorAll(".admin-nav").forEach(b => {
+        const active = b.getAttribute("data-admin-tab") === target;
+        b.className = active
+          ? "admin-nav flex items-center justify-between px-3 py-2 rounded bg-light-secondary text-white font-label text-[13px] text-start"
+          : "admin-nav flex items-center justify-between px-3 py-2 rounded text-white/85 hover:bg-white/10 font-label text-[13px] text-start";
+      });
+      document.querySelectorAll(".admin-panel").forEach(p => {
+        p.classList.add("hidden");
+        p.classList.remove("flex");
+      });
+      const panel = document.getElementById("admin-panel-" + target);
+      if (panel) {
+        panel.classList.remove("hidden");
+        panel.classList.add("flex");
+      }
+      const titles = {
+        dashboard: "Dashboard",
+        hero_cms: "Hero Slider & Banners",
+        customize: "Appearance & Top Bar",
+        sitekit: "Google Site Kit & AdSense",
+        seoads: "SEO, Logo, CSS & Social/Ads",
+        verifications: "ID Verifications",
+        users: "Manage Users",
+        students: "Manage Students & Credits",
+        student_rules: "Student Commission Rules",
+        agents: "Manage Agents & Offers",
+        agent_rules: "Agent Commission Rules",
+        faculty: "Faculty & Certificates",
+        teacher_health: "Teacher Performance & Account Health",
+        teacher_appeals: "Suspension Appeals & Reinstatement",
+        packcontrols: "Seminars, Scholarships, CRM & Policies",
+        tickets: "Member Support Tickets",
+        live_chat: "Live Chat, WhatsApp & Bot",
+        inquiries: "Inquiries & Subscribers",
+        pricing: "Courses & Dynamic Tiers",
+        services: "Credit Services & Billing",
+        payments: "Payments & Ledger",
+        media_acl_hub: "Media, Lectures & ACL Permissions",
+        lectures: "Media & Lectures",
+        upcoming: "Batches, Jobs & News",
+        recruitment_hub: "Jobs, Employers & Interviews",
+        announcements_bar: "Website Announcement Bars",
+        promotions_coupons: "Promotions & Coupons",
+        popups_center: "Popup Messages",
+        history_audit_hub: "History & Audit Log",
+        exports: "Export Records (XLS/CSV/TXT)",
+        email_otp: "Email SMTP & OTP",
+        mobile_api: "Mobile API & Devices",
+        dash_config: "Role Dashboards",
+        referrals: "Master Credits & Promo Codes",
+        backups_center: "Backup & Restore",
+        updates_center: "Safe Updates & SQL Migrations",
+        rbac_security: "Admin RBAC & Security",
+        profile: "Admin Profile & Security"
+      };
+      const heading = document.querySelector('[data-i18n="adminHeading"]');
+      if (heading && titles[target]) heading.textContent = titles[target];
+    }
+
+    document.querySelectorAll(".admin-nav").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activateAdminTab(btn.getAttribute("data-admin-tab"));
+        if (window.innerWidth < 768) {
+          document.getElementById("wpAdminSidebar")?.classList.add("hidden");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+      btn.addEventListener("click", () => activateAdminTab(btn.getAttribute("data-jump-tab")));
+    });
+
+    document.getElementById("wpMobileMenuBtn")?.addEventListener("click", () => {
+      const sb = document.getElementById("wpAdminSidebar");
+      if (!sb) return;
+      sb.classList.toggle("hidden");
+      sb.classList.toggle("flex");
+      sb.classList.toggle("fixed");
+      sb.classList.toggle("inset-y-12");
+      sb.classList.toggle("start-0");
+    });
+  </script>
+</body></html>
