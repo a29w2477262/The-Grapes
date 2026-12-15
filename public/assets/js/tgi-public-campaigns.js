@@ -228,11 +228,18 @@
     card.style.backgroundColor = /^#[0-9A-Fa-f]{6}$/.test(pop.bg_color || '') ? pop.bg_color : '#FFFFFF';
     card.style.color = /^#[0-9A-Fa-f]{6}$/.test(pop.text_color || '') ? pop.text_color : '#18181B';
 
+    const openOfferLink = () => {
+      if (!ctaHref) return;
+      if (!isPreview) markPopupShown(pop, true);
+      window.location.href = ctaHref;
+    };
+
     if (imgUrl) {
       const img = document.createElement('img');
       img.src = imgUrl;
       img.alt = title || 'Announcement';
-      img.className = 'w-full max-h-48 object-cover';
+      img.className = ctaHref ? 'w-full max-h-48 object-cover cursor-pointer hover:opacity-95 transition-opacity' : 'w-full max-h-48 object-cover';
+      if (ctaHref) img.addEventListener('click', openOfferLink);
       card.appendChild(img);
     }
 
@@ -241,15 +248,18 @@
 
     const headRow = document.createElement('div');
     headRow.className = 'flex items-start justify-between gap-3';
-    const h = document.createElement('h3');
-    h.className = 'font-title text-title-lg font-semibold leading-snug';
-    h.textContent = title || '';
-    headRow.appendChild(h);
+    if (title) {
+      const h = document.createElement('h3');
+      h.className = ctaHref ? 'font-title text-title-lg font-semibold leading-snug cursor-pointer hover:underline' : 'font-title text-title-lg font-semibold leading-snug';
+      h.textContent = title;
+      if (ctaHref) h.addEventListener('click', openOfferLink);
+      headRow.appendChild(h);
+    }
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Close message');
-    closeBtn.className = 'px-2 py-1 rounded border border-current/20 text-xs font-bold hover:opacity-75 shrink-0';
+    closeBtn.className = 'px-2 py-1 rounded border border-current/20 text-xs font-bold hover:opacity-75 shrink-0 ms-auto';
     closeBtn.textContent = '✕';
     const closeHandler = () => {
       if (!isPreview) markPopupShown(pop, true);
@@ -262,10 +272,12 @@
     headRow.appendChild(closeBtn);
     inner.appendChild(headRow);
 
-    const p = document.createElement('p');
-    p.className = 'text-body-md leading-relaxed whitespace-pre-line opacity-90';
-    p.textContent = body || '';
-    inner.appendChild(p);
+    if (body) {
+      const p = document.createElement('p');
+      p.className = 'text-body-md leading-relaxed whitespace-pre-line opacity-90';
+      p.textContent = body;
+      inner.appendChild(p);
+    }
 
     const foot = document.createElement('div');
     foot.className = 'flex flex-wrap items-center justify-end gap-2 pt-2';

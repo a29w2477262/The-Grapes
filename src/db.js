@@ -824,12 +824,12 @@ function createInitialStore() {
       employer_id: 1,
       course_id: 1,
       title: 'Junior Amazon Seller Central VA',
-      company: 'GrapeCommerce Solutions (Remote / Mian Channu)',
-      location: 'Remote / Hybrid',
+      company: 'GrapeCommerce Solutions (Global Remote / Hybrid)',
+      location: 'Worldwide Remote / Hybrid',
       work_mode: 'HYBRID',
       job_type: 'Full-Time / Freelance',
       salary_pkr: 'Rs. 45,000 – 85,000 / mo',
-      description: 'Manage product hunting, Helium 10 reports, PPC bid checks & daily Seller Central health for US/UK brands.',
+      description: 'Manage product hunting, Helium 10 reports, PPC bid checks & daily Seller Central health for international brands.',
       apply_url: '',
       deadline_at: null,
       eligibility: {
@@ -839,7 +839,7 @@ function createInitialStore() {
         education_level: 'Intermediate / Matric',
         min_experience_years: 0,
         languages: ['English', 'Urdu'],
-        location_rule: 'Pakistan / Remote',
+        location_rule: 'Worldwide / Remote',
         work_mode: 'HYBRID',
         allowed_gender: 'ANY',
         custom_criteria: ['Weekly lab attendance >= 75%']
@@ -858,10 +858,10 @@ function createInitialStore() {
       employer_id: 1,
       course_id: 19,
       title: 'IT & Office Automation Coordinator',
-      company: 'Multan & Khanewal Agro Traders',
-      location: 'Mian Channu Campus Region',
-      work_mode: 'ONSITE',
-      job_type: 'Full-Time On-Site',
+      company: 'GrapeCommerce Solutions & Global Partners',
+      location: 'Campus / Hybrid Worldwide',
+      work_mode: 'HYBRID',
+      job_type: 'Full-Time / Hybrid',
       salary_pkr: 'Rs. 35,000 – 55,000 / mo',
       description: 'Handle daily Excel inventory ledgers, Word correspondence, invoice reporting & office network maintenance.',
       apply_url: '',
@@ -872,9 +872,9 @@ function createInitialStore() {
         certifications_required: [],
         education_level: 'Matric / Intermediate',
         min_experience_years: 0,
-        languages: ['Urdu', 'English'],
-        location_rule: 'Mian Channu / Khanewal',
-        work_mode: 'ONSITE',
+        languages: ['English', 'Urdu'],
+        location_rule: 'Worldwide / Hybrid',
+        work_mode: 'HYBRID',
         allowed_gender: 'ANY',
         custom_criteria: []
       },
@@ -889,8 +889,8 @@ function createInitialStore() {
       employer_id: 2,
       course_id: 16,
       title: 'Junior Full-Stack Web Developer',
-      company: 'TechValley Pakistan (Remote)',
-      location: 'Remote Pakistan',
+      company: 'TechValley Global (Remote)',
+      location: 'Worldwide Remote',
       work_mode: 'REMOTE',
       job_type: 'Full-Time',
       salary_pkr: 'Rs. 60,000 – 110,000 / mo',
@@ -904,7 +904,7 @@ function createInitialStore() {
         education_level: 'ICS / BSCS / Diploma',
         min_experience_years: 0,
         languages: ['English', 'Urdu'],
-        location_rule: 'Anywhere in Pakistan',
+        location_rule: 'Worldwide / Remote',
         work_mode: 'REMOTE',
         allowed_gender: 'ANY',
         custom_criteria: ['Live portfolio project submitted']
@@ -923,11 +923,11 @@ function createInitialStore() {
       course_id: 3,
       title: 'Shopify Theme & Product Optimization Specialist',
       company: 'D2C Brands Collective',
-      location: 'Remote',
+      location: 'Worldwide Remote',
       work_mode: 'REMOTE',
       job_type: 'Contract / Project-Based',
       salary_pkr: 'Rs. 50,000 – 95,000 / mo',
-      description: 'Customize Shopify Dawn themes, configure conversion apps, and optimize product pages for local & UK stores.',
+      description: 'Customize Shopify Dawn themes, configure conversion apps, and optimize product pages for international D2C stores.',
       apply_url: '',
       deadline_at: null,
       eligibility: {
@@ -937,7 +937,7 @@ function createInitialStore() {
         education_level: 'Any',
         min_experience_years: 0,
         languages: ['English', 'Urdu'],
-        location_rule: 'Remote',
+        location_rule: 'Worldwide / Remote',
         work_mode: 'REMOTE',
         allowed_gender: 'ANY',
         custom_criteria: []
@@ -1011,7 +1011,7 @@ function createInitialStore() {
     topbar_enabled: true,
     topbar_bg_color: '#14213D',
     topbar_text_color: '#FFFFFF',
-    topbar_address: 'Mian Channu Campus — Online & Physical Classes',
+    topbar_address: 'Worldwide Online & Campus Programs',
     topbar_phone_primary: '03309996272 – M Awais',
     topbar_phone_secondary: '03048094651 – Rana Shawal',
     topbar_email: 'admissions@thegrapesinstitute.pk',
@@ -1019,26 +1019,26 @@ function createInitialStore() {
     topbar_notice_text: '',
     topbar_notice_url: '../admissions-registration/AdmissionsRegistration.html',
     brand_title: 'The Grapes Institute',
-    brand_subtitle: 'IT & E-Commerce • Mian Channu',
+    brand_subtitle: 'Global IT & E-Commerce Academy',
     logo_url: '',
-    hero_badge: 'Mian Channu • Practical IT & E-Commerce Training',
+    hero_badge: 'Worldwide Online & Campus IT Training',
     hero_title: 'Build Real Digital, E-Commerce & Software Skills',
-    hero_subtitle: 'Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches. Verified Student & Agent Static IDs issued upon admission approval.',
+    hero_subtitle: 'Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches open worldwide. Verified Student & Agent Static IDs issued upon admission approval.',
     hero_primary_cta: 'Start Admission Application',
     hero_secondary_cta: 'Browse 20 Courses',
-    hero_caption: 'Admin-verified CNIC / Bay-Form admissions & static IDs',
+    hero_caption: 'Admin-verified international & local admissions with permanent static IDs',
     admissions_badge_text: 'Admissions Open',
     online_mode_title: 'Online Classes',
-    online_mode_desc: 'Day & Night live interactive batches',
+    online_mode_desc: 'Day & Night live interactive batches worldwide',
     physical_mode_title: 'Physical Campus',
-    physical_mode_desc: 'Day & Evening lab sessions in Mian Channu',
+    physical_mode_desc: 'Day & Evening in-person practical lab sessions',
     catalogue_title: 'Course & Program Catalogue',
     catalogue_subtitle: 'All institute programs with flexible Admin-configured pricing tiers—select any course to compare features & benefits.',
-    footer_about_text: 'The Grapes Institute of IT & E-Commerce, Mian Channu. Practical skills for local & global digital careers.',
-    footer_copyright_text: '© 2026 The Grapes Institute of IT & E-Commerce, Mian Channu',
-    seo_meta_title: 'The Grapes Institute of IT & E-Commerce — Mian Channu',
-    seo_meta_description: 'Train in Amazon, Shopify, Web Development, Python, SEO & IT Foundations in Mian Channu. Flexible Online Day/Night and Physical Day/Evening batches.',
-    seo_meta_keywords: 'The Grapes Institute, Mian Channu IT institute, Amazon FBA training Pakistan, Shopify course, Web Development Mian Channu, CIT course',
+    footer_about_text: 'The Grapes Institute of IT & E-Commerce. Practical digital & software skills for global careers.',
+    footer_copyright_text: '© 2026 The Grapes Institute of IT & E-Commerce',
+    seo_meta_title: 'The Grapes Institute of IT & E-Commerce — Global Online & Campus Training',
+    seo_meta_description: 'Train in Amazon, Shopify, Web Development, Python, SEO & IT Foundations worldwide. Flexible Online Day/Night and Physical Day/Evening batches.',
+    seo_meta_keywords: 'The Grapes Institute, Global IT institute, Amazon FBA training, Shopify course, Web Development, CIT course',
     seo_og_image: '',
     seo_robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     seo_canonical_base: '',
@@ -1051,10 +1051,19 @@ function createInitialStore() {
     social_tiktok: '',
     social_linkedin: '',
     social_x: '',
+    admission_help_desk: {
+      enabled: true,
+      title: 'Need Help with Admission?',
+      subtitle: 'Contact our global admissions support desk:',
+      items: [
+        { id: 'help-1', label: 'M Awais — Admissions Advisor', value: '+92 330 9996272', note: 'WhatsApp & Calls' },
+        { id: 'help-2', label: 'Rana Shawal — Academic Support', value: '+92 304 8094651', note: 'Student Help Desk' }
+      ]
+    },
     ad_placements: {
       header: { enabled: false, label: 'Sponsored Announcement', slot_id: '', link_url: '', banner_text: 'Admissions Open for Upcoming Online & Campus Batches' },
       infeed: { enabled: false, label: 'Featured Institute Offer', slot_id: '', link_url: '../admissions-registration/AdmissionsRegistration.html', banner_text: 'Ask about Merit Fee Concessions & Student Referral Credits' },
-      footer: { enabled: false, label: 'Partner Highlight', slot_id: '', link_url: '', banner_text: 'Career-Ready Training in Mian Channu & Worldwide Online' }
+      footer: { enabled: false, label: 'Partner Highlight', slot_id: '', link_url: '', banner_text: 'Career-Ready IT & E-Commerce Training Worldwide' }
     },
     portal_navigation: {
       student_tabs: [
@@ -1073,6 +1082,7 @@ function createInitialStore() {
       ],
       agent_tabs: [
         { key: 'overview', label: 'Target & Network', label_ur: 'ہدف اور ریفرل نیٹ ورک', enabled: true },
+        { key: 'commissions', label: 'Course Commissions', label_ur: 'کورس کمیشن ریٹس', enabled: true },
         { key: 'banking', label: 'Banking & Payouts', label_ur: 'بینکنگ اور ادائیگیاں', enabled: true },
         { key: 'profile', label: 'Professional Profile', label_ur: 'پروفیشنل پروفائل', enabled: true },
         { key: 'updates', label: 'Offers, News & Policies', label_ur: 'آفرز، خبریں اور پالیسیاں', enabled: true },
@@ -2302,7 +2312,18 @@ export function applySnapshotToDb(raw) {
     }
     if (raw.site_config && typeof raw.site_config === 'object') {
       const defaultNav = db.site_config.portal_navigation;
+      const defaultHelpDesk = db.site_config.admission_help_desk;
       Object.assign(db.site_config, raw.site_config);
+      if (raw.site_config.admission_help_desk && typeof raw.site_config.admission_help_desk === 'object') {
+        db.site_config.admission_help_desk = {
+          enabled: raw.site_config.admission_help_desk.enabled !== undefined ? Boolean(raw.site_config.admission_help_desk.enabled) : Boolean(defaultHelpDesk.enabled),
+          title: typeof raw.site_config.admission_help_desk.title === 'string' ? raw.site_config.admission_help_desk.title : defaultHelpDesk.title,
+          subtitle: typeof raw.site_config.admission_help_desk.subtitle === 'string' ? raw.site_config.admission_help_desk.subtitle : defaultHelpDesk.subtitle,
+          items: Array.isArray(raw.site_config.admission_help_desk.items) ? raw.site_config.admission_help_desk.items : defaultHelpDesk.items
+        };
+      } else {
+        db.site_config.admission_help_desk = defaultHelpDesk;
+      }
       if (raw.site_config.ad_placements && typeof raw.site_config.ad_placements === 'object') {
         db.site_config.ad_placements = {
           header: { ...db.site_config.ad_placements.header, ...(raw.site_config.ad_placements.header || {}) },

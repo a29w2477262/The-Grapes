@@ -150,22 +150,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 <!-- TGI-SEO-START -->
-  <meta name="description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+  <meta name="description" content="Explore 20 practical IT, E-Commerce, and Programming courses worldwide with Online Day/Night &amp; Physical Campus Day/Evening batches." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="__APP_ORIGIN__/home/Home.html" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" hreflang="en-PK" href="__APP_ORIGIN__/home/Home.html" />
-  <link rel="alternate" hreflang="ur-PK" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="en" href="__APP_ORIGIN__/home/Home.html" />
+  <link rel="alternate" hreflang="ur" href="__APP_ORIGIN__/home/Home.html" />
   <link rel="alternate" hreflang="x-default" href="__APP_ORIGIN__/home/Home.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The Grapes Institute – 20 IT &amp; E-Commerce Courses" />
-  <meta property="og:description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+  <meta property="og:description" content="Explore 20 practical IT, E-Commerce, and Programming courses worldwide with Online Day/Night &amp; Physical Campus Day/Evening batches." />
   <meta property="og:site_name" content="The Grapes Institute of IT &amp; E-Commerce" />
   <meta property="og:url" content="__APP_ORIGIN__/home/Home.html" />
-  <meta property="og:locale" content="en_PK" />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Grapes Institute – 20 IT &amp; E-Commerce Courses" />
-  <meta name="twitter:description" content="Explore 20 practical IT, E-Commerce, and Programming courses in Mian Channu with Online Day/Night &amp; Physical Day/Evening batches." />
+  <meta name="twitter:description" content="Explore 20 practical IT, E-Commerce, and Programming courses worldwide with Online Day/Night &amp; Physical Campus Day/Evening batches." />
 <!-- TGI-SEO-END -->
   <script src="/assets/js/course-video.js"></script>
   <script src="/assets/js/seo-adsense.js" defer></script>
@@ -181,7 +181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex flex-wrap items-center justify-between gap-1.5">
       <span class="inline-flex items-center gap-1 truncate">
         <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
-        <span id="topbarAddressText">Mian Channu Campus — Online &amp; Physical Classes</span>
+        <span id="topbarAddressText">Worldwide Online &amp; Physical Campus</span>
       </span>
       <span class="inline-flex items-center gap-2 tabular-nums">
         <span id="topbarPhonePrimary">03309996272 – M Awais</span>
@@ -201,7 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div>
         <div id="mobBrandTitle" data-i18n="brandTitle" class="font-title text-title-md text-light-on-surface leading-tight">The Grapes Institute</div>
-        <div id="mobBrandSub" data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant">Mian Channu</div>
+        <div id="mobBrandSub" data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant">Global Admissions • IT &amp; E-Commerce</div>
       </div>
     </div>
     <div class="flex items-center gap-gutter-xs">
@@ -238,6 +238,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" data-cat="programming" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Coding</button>
         <button type="button" data-cat="it" class="mob-cat-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">IT</button>
       </div>
+      <!-- Agent-Only Commission Option Bar (Hidden when logged out or non-Agent) -->
+      <div id="mobAgentCommissionOptionBar" class="hidden p-gutter-sm rounded-md bg-success-container/70 border border-success/40 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="mobAgentCommBarTitle" class="font-title text-[13px] font-semibold text-on-success-container">Agent Commission Mode</span>
+          <a href="../agent-dashboard-mobile/AgentDashboardMobile.html?tab=commissions" class="px-2 py-1 rounded bg-light-primary text-white font-label text-[11px] whitespace-nowrap">Full Table →</a>
+        </div>
+        <div id="mobAgentCommBarMeta" class="font-mono text-[11px] text-on-success-container"></div>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer text-[12px] font-label text-on-success-container">
+          <input id="mobToggleAgentCommissionsChk" type="checkbox" checked class="rounded border-success text-success">
+          <span>Show My Commission on All Packages</span>
+        </label>
+      </div>
       <div id="adSlotInfeed" class="hidden"></div>
       <div id="mobCoursesList" class="flex flex-col gap-gutter-sm">
         <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface-variant">Loading live programs...</div>
@@ -260,15 +272,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Contact Card -->
     <section class="bg-light-inverse-surface text-light-inverse-on-surface rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-      <div class="font-title text-title-md">Mian Channu Contacts</div>
+      <div class="font-title text-title-md">Global Admissions Contacts</div>
       <div id="footerPhone1" class="font-mono text-mono-md tabular-nums">03309996272 – M Awais</div>
       <div id="footerPhone2" class="font-mono text-mono-md tabular-nums">03048094651 – Rana Shawal</div>
       <div id="footerEmailText" class="text-body-md opacity-90">admissions@thegrapesinstitute.pk</div>
-      <div id="footerAddressText" class="text-body-md opacity-80">Mian Channu Campus — Online &amp; Physical Classes</div>
+      <div id="footerAddressText" class="text-body-md opacity-80">Worldwide Online &amp; Physical Campus</div>
     </section>
   </main>
 
-  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-6 mt-8 border-t border-light-outline-variant"><div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs"><span id="footerCopyrightText">© 2026 The Grapes Institute, Mian Channu</span><nav class="flex flex-wrap gap-4"><a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a><a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a><a href="../legal/Terms.html" class="hover:underline">Terms</a><a href="../legal/CookiePolicy.html" class="hover:underline">Cookies</a></nav></div></footer>
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-6 mt-8 border-t border-light-outline-variant"><div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs"><span id="footerCopyrightText">© 2026 The Grapes Institute</span><nav class="flex flex-wrap gap-4"><a href="../legal/PoliciesCentre.html" class="hover:underline">Policies Centre</a><a href="../legal/PrivacyPolicy.html" class="hover:underline">Privacy Policy</a><a href="../legal/Terms.html" class="hover:underline">Terms</a><a href="../legal/CookiePolicy.html" class="hover:underline">Cookies</a></nav></div></footer>
 
   <!-- Mobile Course Detail & Dynamic Tiers Modal / Full Page View -->
   <div id="mobCourseModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-2" role="dialog" aria-modal="true">
@@ -289,18 +301,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="mobModalCreditBadge" class="inline-flex self-start px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-[11px] tabular-nums">1 Cr = Rs. 10 PKR</div>
       <p id="mobModalDesc" class="text-body-md text-light-on-surface-variant"></p>
       <div id="mobModalCourseVideoWrap"></div>
-      <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+      <div id="mobModalAudienceBox" class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
         <div data-i18n="modalTargetAudience" class="font-title text-title-md text-light-on-surface">Who This Course Is For</div>
         <p id="mobModalAudience" class="text-body-md text-light-on-surface-variant mt-0.5"></p>
       </div>
-      <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+      <div id="mobModalBenefitsBox" class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
         <div data-i18n="modalCourseBenefits" class="font-title text-title-md text-light-on-surface">Course Benefits</div>
         <ul id="mobModalBenefits" class="list-disc pl-5 text-body-md text-light-on-surface-variant mt-1 flex flex-col gap-0.5"></ul>
       </div>
-      <div data-i18n="modalPricingTiers" class="font-title text-title-md text-light-on-surface">Pricing Tiers &amp; Offers</div>
+      <div id="mobModalPackagesHeading" data-i18n="modalPricingTiers" class="font-title text-title-md text-light-on-surface">Pricing Tiers &amp; Offers</div>
       <div id="mobModalPackages" class="flex flex-col gap-gutter-xs"></div>
-      <div data-i18n="modalCompareTitle" class="font-title text-title-md text-light-on-surface pt-1">Feature Comparison</div>
-      <div id="mobModalComparison" class="overflow-x-auto border border-light-outline-variant rounded"></div>
+      <div id="mobModalCompareSection" class="flex flex-col gap-1">
+        <div data-i18n="modalCompareTitle" class="font-title text-title-md text-light-on-surface pt-1">Feature Comparison</div>
+        <div id="mobModalComparison" class="overflow-x-auto border border-light-outline-variant rounded"></div>
+      </div>
     </div>
   </div>
 
@@ -311,10 +325,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let mobActiveCourse = null;
       let mobIsFullPage = false;
       let mobCreditRatePkr = 10;
+      let mobViewerRole = "PUBLIC";
+      let mobAgentCommSummary = null;
+      let mobShowAgentCommissions = true;
       const listEl = document.getElementById("mobCoursesList");
       const searchEl = document.getElementById("mobCourseSearchInput");
       const modalEl = document.getElementById("mobCourseModal");
       const modalDialogEl = document.getElementById("mobCourseModalDialog");
+      const mobCommBar = document.getElementById("mobAgentCommissionOptionBar");
+      const mobCommChk = document.getElementById("mobToggleAgentCommissionsChk");
+
+      function updateMobCommBar() {
+        if (!mobCommBar) return;
+        if (mobViewerRole === "AGENT" && mobAgentCommSummary) {
+          mobCommBar.classList.remove("hidden");
+          const t = document.getElementById("mobAgentCommBarTitle");
+          const m = document.getElementById("mobAgentCommBarMeta");
+          if (t) t.textContent = `Agent Commission Mode (${mobAgentCommSummary.static_id || "AGENT"})`;
+          if (m) m.textContent = `${mobAgentCommSummary.commission_pct}% 1st-Mo + ${mobAgentCommSummary.per_admission_credits} Cr Bonus`;
+        } else {
+          mobCommBar.classList.add("hidden");
+        }
+      }
+
+      mobCommChk?.addEventListener("change", () => {
+        mobShowAgentCommissions = Boolean(mobCommChk.checked);
+        renderMobCourses();
+        if (mobActiveCourse && !modalEl.classList.contains("hidden")) {
+          openMobModal(mobActiveCourse);
+        }
+      });
 
       function applyMobPackagesMode(full) {
         mobIsFullPage = Boolean(full);
@@ -341,6 +381,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return window.TGI_I18N ? window.TGI_I18N.translateCourseField(c, field) : (c[field] || "");
       }
 
+      function mobHasVideo(c) {
+        if (window.TGICourseVideo?.hasAnyVideo) return window.TGICourseVideo.hasAnyVideo(c);
+        return Boolean((c.feature_video_url || "").trim() || (c.policy_video_url || "").trim());
+      }
+
       function renderMobCourses() {
         if (!listEl) return;
         const q = (searchEl?.value || "").trim().toLowerCase();
@@ -360,67 +405,143 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         filtered.forEach((c) => {
           const card = document.createElement("article");
           card.className = "bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex items-stretch gap-gutter-sm";
-          const img = document.createElement("img");
-          img.src = /^(https?:\/\/|\/)/.test(c.thumbnail_url || "") ? c.thumbnail_url : "";
-          img.alt = c.title;
-          img.className = "w-24 object-cover shrink-0";
+          const cleanThumb = String(c.thumbnail_url || "").trim();
+          if (/^(https?:\/\/|\/)/.test(cleanThumb)) {
+            const thumbBtn = document.createElement("button");
+            thumbBtn.type = "button";
+            thumbBtn.className = "w-24 shrink-0 overflow-hidden cursor-pointer";
+            thumbBtn.setAttribute("aria-label", `View ${c.title} details`);
+            const img = document.createElement("img");
+            img.src = cleanThumb;
+            img.alt = c.title;
+            img.className = "w-24 h-full object-cover";
+            thumbBtn.appendChild(img);
+            thumbBtn.addEventListener("click", () => openMobModal(c));
+            card.appendChild(thumbBtn);
+          }
+
           const body = document.createElement("div");
           body.className = "p-gutter-sm flex-1 flex flex-col justify-between gap-1";
           const top = document.createElement("div");
           const title = document.createElement("div");
-          title.className = "font-title text-title-md text-light-on-surface";
+          title.className = "font-title text-title-md text-light-on-surface cursor-pointer hover:text-light-primary hover:underline";
+          title.setAttribute("role", "button");
+          title.setAttribute("tabindex", "0");
           title.textContent = trC(c, "title") || c.title;
-          const desc = document.createElement("div");
-          desc.className = "text-[12px] text-light-on-surface-variant line-clamp-2";
-          desc.textContent = trC(c, "description") || c.description;
-          top.append(title, desc);
+          title.addEventListener("click", () => openMobModal(c));
+          title.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              openMobModal(c);
+            }
+          });
+          top.appendChild(title);
+
+          const descVal = String(trC(c, "description") || c.description || "").trim();
+          if (descVal) {
+            const desc = document.createElement("div");
+            desc.className = "text-[12px] text-light-on-surface-variant line-clamp-2";
+            desc.textContent = descVal;
+            top.appendChild(desc);
+          }
+
+          if (mobViewerRole === "AGENT" && mobShowAgentCommissions && Array.isArray(c.packages)) {
+            const comms = c.packages.map((p) => p.agent_commission).filter(Boolean);
+            if (comms.length) {
+              const minE = Math.min(...comms.map((x) => Number(x.total_earning_pkr || 0)));
+              const maxE = Math.max(...comms.map((x) => Number(x.total_earning_pkr || 0)));
+              const commBadge = document.createElement("div");
+              commBadge.className = "mt-1 inline-block px-2 py-0.5 rounded bg-success-container text-on-success-container font-mono text-[10px] font-semibold";
+              commBadge.textContent = minE === maxE ? `Agent Earn: Rs. ${minE.toLocaleString()}` : `Agent Earn: Rs. ${minE.toLocaleString()}–${maxE.toLocaleString()}`;
+              top.appendChild(commBadge);
+            }
+          }
+
           const foot = document.createElement("div");
           foot.className = "flex flex-wrap items-center justify-between gap-1.5 pt-1";
           const meta = document.createElement("span");
           meta.className = "font-label text-[11px] text-warning font-semibold tabular-nums";
-          meta.textContent = c.show_stars !== 0 ? `★ ${Number(c.rating || 4.8).toFixed(1)} (${c.review_count || 0})` : `${(c.packages || []).length} Tiers`;
+          meta.textContent = c.show_stars !== 0 ? `★ ${Number(c.rating || 4.8).toFixed(1)} (${c.review_count || 0})` : ((c.packages || []).length ? `${(c.packages || []).length} Tiers` : "");
           const actions = document.createElement("div");
           actions.className = "flex items-center gap-1 shrink-0";
-          const playBtn = document.createElement("button");
-          playBtn.type = "button";
-          playBtn.className = "inline-flex items-center gap-0.5 px-2 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap";
-          playBtn.textContent = window.TGI_I18N?.t("btnPlayVideo", "Play Video") || "Play Video";
-          playBtn.addEventListener("click", () => {
-            if (window.TGICourseVideo) window.TGICourseVideo.openCourseVideoModal(c, c.feature_video_url ? "feature" : "policy");
-          });
+          if (mobHasVideo(c)) {
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.className = "inline-flex items-center gap-0.5 px-2 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap";
+            playBtn.textContent = window.TGI_I18N?.t("btnPlayVideo", "Play Video") || "Play Video";
+            playBtn.addEventListener("click", () => {
+              if (window.TGICourseVideo) window.TGICourseVideo.openCourseVideoModal(c, c.feature_video_url ? "feature" : "policy");
+            });
+            actions.appendChild(playBtn);
+          }
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] whitespace-nowrap";
           btn.textContent = window.TGI_I18N?.t("viewPackages", "View Packages") || "View Packages";
           btn.addEventListener("click", () => openMobModal(c));
-          actions.append(playBtn, btn);
-          foot.append(meta, actions);
+          actions.appendChild(btn);
+          if (meta.textContent) foot.appendChild(meta);
+          foot.appendChild(actions);
           body.append(top, foot);
-          card.append(img, body);
+          card.appendChild(body);
           listEl.appendChild(card);
         });
       }
 
       function openMobModal(c, forceFull) {
         mobActiveCourse = c;
-        document.getElementById("mobModalCategory").textContent = `${trC(c, "category_label") || c.category_label} • ★ ${Number(c.rating || 4.8).toFixed(1)}`;
+        document.getElementById("mobModalCategory").textContent = c.show_stars !== 0
+          ? `${trC(c, "category_label") || c.category_label} • ★ ${Number(c.rating || 4.8).toFixed(1)}`
+          : (trC(c, "category_label") || c.category_label || "");
         document.getElementById("mobModalTitle").textContent = trC(c, "title") || c.title;
-        document.getElementById("mobModalDesc").textContent = trC(c, "description") || c.description;
-        document.getElementById("mobModalAudience").textContent = trC(c, "target_audience") || "Students, freelancers & professionals.";
+        const mDescEl = document.getElementById("mobModalDesc");
+        const mDescText = String(trC(c, "description") || c.description || "").trim();
+        if (mDescEl) {
+          mDescEl.textContent = mDescText;
+          mDescEl.classList.toggle("hidden", !mDescText);
+        }
+
+        const audBox = document.getElementById("mobModalAudienceBox");
+        const audEl = document.getElementById("mobModalAudience");
+        const audText = String(trC(c, "target_audience") || c.target_audience || "").trim();
+        if (audBox && audEl) {
+          if (audText) {
+            audEl.textContent = audText;
+            audBox.classList.remove("hidden");
+          } else {
+            audEl.textContent = "";
+            audBox.classList.add("hidden");
+          }
+        }
+
         const thumbEl = document.getElementById("mobModalCourseThumb");
         if (thumbEl) {
           if (/^(https?:\/\/|\/)/.test(c.thumbnail_url || "")) {
             thumbEl.src = c.thumbnail_url;
             thumbEl.classList.remove("hidden");
+            if (mobHasVideo(c)) {
+              thumbEl.classList.add("cursor-pointer");
+              thumbEl.onclick = () => window.TGICourseVideo?.openCourseVideoModal(c, c.feature_video_url ? "feature" : "policy");
+            } else {
+              thumbEl.classList.remove("cursor-pointer");
+              thumbEl.onclick = null;
+            }
           } else {
             thumbEl.classList.add("hidden");
+            thumbEl.onclick = null;
           }
         }
         const crBadge = document.getElementById("mobModalCreditBadge");
         if (crBadge) {
-          const minFee = (c.packages || []).reduce((m, p) => Math.min(m, Number(p.fee_pkr) || m), Number(c.packages?.[0]?.fee_pkr || 12000));
-          const eqCredits = Math.ceil(minFee / Math.max(1, mobCreditRatePkr));
-          crBadge.textContent = `1 Cr = Rs. ${mobCreditRatePkr} PKR • From ${eqCredits} Cr`;
+          const feeList = (c.packages || []).map((p) => Number(p.fee_pkr)).filter((x) => Number.isFinite(x) && x > 0);
+          if (feeList.length) {
+            const minFee = Math.min(...feeList);
+            const eqCredits = Math.ceil(minFee / Math.max(1, mobCreditRatePkr));
+            crBadge.textContent = `1 Cr = Rs. ${mobCreditRatePkr} PKR • From ${eqCredits} Cr`;
+            crBadge.classList.remove("hidden");
+          } else {
+            crBadge.classList.add("hidden");
+          }
         }
         if (typeof forceFull === "boolean") applyMobPackagesMode(forceFull);
         else applyMobPackagesMode(mobIsFullPage);
@@ -428,38 +549,88 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const vw = document.getElementById("mobModalCourseVideoWrap");
         if (vw) {
           vw.textContent = "";
-          if (window.TGICourseVideo) vw.appendChild(window.TGICourseVideo.createInlineBriefingWidget(c, { compact: true }));
+          const w = window.TGICourseVideo ? window.TGICourseVideo.createInlineBriefingWidget(c, { compact: true }) : null;
+          if (w) {
+            vw.appendChild(w);
+            vw.classList.remove("hidden");
+          } else {
+            vw.classList.add("hidden");
+          }
         }
 
+        const benBox = document.getElementById("mobModalBenefitsBox");
         const benEl = document.getElementById("mobModalBenefits");
-        benEl.textContent = "";
-        const bens = trC(c, "benefits");
-        (Array.isArray(bens) ? bens : []).forEach((b) => {
-          const li = document.createElement("li");
-          li.textContent = b;
-          benEl.appendChild(li);
-        });
+        const rawBens = trC(c, "benefits");
+        const bens = Array.isArray(rawBens) ? rawBens.map((b) => String(b || "").trim()).filter(Boolean) : [];
+        if (benBox && benEl) {
+          benEl.textContent = "";
+          if (bens.length) {
+            bens.forEach((b) => {
+              const li = document.createElement("li");
+              li.textContent = b;
+              benEl.appendChild(li);
+            });
+            benBox.classList.remove("hidden");
+          } else {
+            benBox.classList.add("hidden");
+          }
+        }
 
         const pkgWrap = document.getElementById("mobModalPackages");
+        const pkgHead = document.getElementById("mobModalPackagesHeading");
         pkgWrap.textContent = "";
-        const pkgs = c.packages || [];
+        const pkgs = Array.isArray(c.packages) ? c.packages : [];
+        if (pkgHead) pkgHead.classList.toggle("hidden", !pkgs.length);
         pkgs.forEach((p) => {
           const box = document.createElement("div");
           box.className = "p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1";
           const h = document.createElement("div");
           h.className = "font-title text-title-md text-light-on-surface";
           h.textContent = `${window.TGI_I18N?.translatePkgField(p, "tier_name") || p.tier_name} — Rs. ${Number(p.fee_pkr).toLocaleString()}`;
-          const d = document.createElement("div");
-          d.className = "text-[12px] text-light-on-surface-variant";
-          d.textContent = window.TGI_I18N?.translatePkgField(p, "duration_summary") || p.duration_summary || "";
+          box.appendChild(h);
+          const durStr = String(window.TGI_I18N?.translatePkgField(p, "duration_summary") || p.duration_summary || "").trim();
+          if (durStr) {
+            const d = document.createElement("div");
+            d.className = "text-[12px] text-light-on-surface-variant";
+            d.textContent = durStr;
+            box.appendChild(d);
+          }
+          if (mobViewerRole === "AGENT" && mobShowAgentCommissions && p.agent_commission) {
+            const cm = p.agent_commission;
+            const cDiv = document.createElement("div");
+            cDiv.className = "p-1.5 rounded bg-success-container/70 text-on-success-container text-[11px] font-mono";
+            cDiv.textContent = `Commission: Rs. ${Number(cm.total_earning_pkr || 0).toLocaleString()} (${cm.commission_pct}% = Rs. ${Number(cm.first_month_commission_pkr).toLocaleString()} + ${cm.admission_bonus_credits} Cr)`;
+            box.appendChild(cDiv);
+          }
+          const refSuffix = (mobViewerRole === "AGENT" && mobAgentCommSummary?.static_id)
+            ? `&ref=${encodeURIComponent(mobAgentCommSummary.static_id)}`
+            : "";
           const a = document.createElement("a");
-          a.href = `../admissions-registration-mobile/AdmissionsRegistrationMobile.html?course=${encodeURIComponent(c.id)}&pkg=${encodeURIComponent(p.id || "")}`;
+          a.href = `../admissions-registration-mobile/AdmissionsRegistrationMobile.html?course=${encodeURIComponent(c.id)}&pkg=${encodeURIComponent(p.id || "")}${refSuffix}`;
           a.className = "mt-1 inline-flex justify-center px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
           a.textContent = window.TGI_I18N?.t("modalSelectApply", "Select & Apply") || "Select & Apply";
-          box.append(h, d, a);
+          box.appendChild(a);
+          if (mobViewerRole === "AGENT" && mobAgentCommSummary?.static_id) {
+            const rb = document.createElement("button");
+            rb.type = "button";
+            rb.className = "px-3 py-1 rounded bg-success-container text-on-success-container font-label text-[11px]";
+            rb.textContent = "Copy Referral Link";
+            rb.addEventListener("click", async () => {
+              const refUrl = `${window.location.origin}/admissions-registration-mobile/AdmissionsRegistrationMobile.html?course=${encodeURIComponent(c.id)}&pkg=${encodeURIComponent(p.id || "")}&ref=${encodeURIComponent(mobAgentCommSummary.static_id)}`;
+              try {
+                await navigator.clipboard.writeText(refUrl);
+                rb.textContent = "Copied!";
+                setTimeout(() => { rb.textContent = "Copy Referral Link"; }, 2000);
+              } catch {
+                rb.textContent = refUrl;
+              }
+            });
+            box.appendChild(rb);
+          }
           pkgWrap.appendChild(box);
         });
 
+        const cmpSec = document.getElementById("mobModalCompareSection");
         const cmpEl = document.getElementById("mobModalComparison");
         cmpEl.textContent = "";
         const allF = [];
@@ -468,7 +639,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const k = String(f).trim();
           if (k && !seen.has(k.toLowerCase())) { seen.add(k.toLowerCase()); allF.push(k); }
         }));
-        if (allF.length) {
+        if (!allF.length || !pkgs.length) {
+          cmpSec?.classList.add("hidden");
+        } else {
+          cmpSec?.classList.remove("hidden");
           const tbl = document.createElement("table");
           tbl.className = "w-full text-[12px] border-collapse";
           const thead = document.createElement("thead");
@@ -529,13 +703,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       searchEl?.addEventListener("input", renderMobCourses);
 
-      fetch("/api/v1/public/site-config").then((r) => r.json()).then((res) => {
+      fetch("/api/v1/public/site-config", { cache: "no-store" }).then((r) => r.json()).then((res) => {
         const rate = Number(res?.data?.credit_rate_pkr);
         if (rate > 0) mobCreditRatePkr = rate;
       }).catch(() => {});
 
-      fetch("/api/v1/courses").then((r) => r.json()).then((res) => {
+      fetch("/api/v1/courses", { credentials: "include", cache: "no-store" }).then((r) => r.json()).then((res) => {
         if (res?.success && Array.isArray(res.data?.courses)) {
+          mobViewerRole = res.data.viewer_role === "AGENT" ? "AGENT" : "PUBLIC";
+          mobAgentCommSummary = mobViewerRole === "AGENT" ? (res.data.agent_commission_summary || null) : null;
+          updateMobCommBar();
           mobCourses = res.data.courses;
           renderMobCourses();
           const qs = new URLSearchParams(window.location.search);

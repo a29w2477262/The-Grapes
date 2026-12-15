@@ -155,6 +155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="manifest" href="/manifest.webmanifest" />
 <!-- TGI-SEO-END -->
   <script src="/assets/js/course-video.js"></script>
+  <script src="/assets/js/tgi-world-geo.js" defer></script>
   <script src="/assets/js/tgi-i18n.js" defer></script>
   <script src="/assets/js/api-client.js" defer></script>
 </head>
@@ -215,8 +216,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <select id="regScheduleSelect" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
             <option value="ONLINE|DAY">Online — Day Batch</option>
             <option value="ONLINE|NIGHT">Online — Night Batch</option>
-            <option value="PHYSICAL|DAY">Physical (Mian Channu) — Day Batch</option>
-            <option value="PHYSICAL|EVENING">Physical (Mian Channu) — Evening Batch</option>
+            <option value="PHYSICAL|DAY">Physical Campus — Day Batch</option>
+            <option value="PHYSICAL|EVENING">Physical Campus — Evening Batch</option>
           </select>
         </label>
         <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant">
@@ -238,7 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Preferred Payout Wallet / Bank</span>
-          <input id="regAgentWallet" type="text" placeholder="e.g., JazzCash 03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          <input id="regAgentWallet" type="text" placeholder="e.g., Bank IBAN, Payoneer, or Mobile Wallet" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Monthly Target Package (Credits)</span>
@@ -280,11 +281,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Phone Number (SMS OTP) *</span>
-          <input id="regPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+          <input id="regPhone" type="tel" required placeholder="+Country Code Phone Number" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">WhatsApp Number (WhatsApp OTP) *</span>
-          <input id="regWhatsapp" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+          <input id="regWhatsapp" type="tel" required placeholder="+Country Code WhatsApp Number" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
         </label>
 
         <!-- Single-Channel OTP Verification -->
@@ -315,22 +316,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Street Address *</span>
-          <input id="regAddress" type="text" required placeholder="House / Street / Mohalla" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          <input id="regAddress" type="text" required placeholder="House / Apartment / Street / Area" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
         </label>
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">City *</span>
-            <input id="regCity" type="text" value="Mian Channu" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
-          </label>
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Province *</span>
-            <input id="regProvince" type="text" value="Punjab" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
-          </label>
-        </div>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Country *</span>
-          <input id="regCountry" type="text" value="Pakistan" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          <select id="regCountry" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+            <option value="">Select Country *</option>
+          </select>
         </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">State / Province *</span>
+            <select id="regProvince" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option value="">Select State / Province *</option>
+            </select>
+            <input id="regProvinceCustom" type="text" placeholder="Enter State / Province" class="hidden w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md mt-1">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">City *</span>
+            <select id="regCity" required class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+              <option value="">Select City *</option>
+            </select>
+            <input id="regCityCustom" type="text" placeholder="Enter City" class="hidden w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md mt-1">
+          </label>
+        </div>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface">Portal Password (Min 6 chars) *</span>
           <input id="regPassword" type="password" required minlength="6" maxlength="128" placeholder="Create portal password" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
@@ -377,20 +386,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button id="applyRefCodeBtn" type="button" class="px-3 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">Apply</button>
           </div>
           <p id="refCodeStatus" class="hidden text-body-md text-success">Free-Signup Code applied (Rs. 0 fee).</p>
-          <label class="flex items-center gap-gutter-xs cursor-pointer pt-1">
-            <input id="regUseCreditsChk" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
-            <span class="text-body-md text-light-on-surface">Apply available promo/signup credits toward fee</span>
-          </label>
-          <div id="regCreditSummaryBox" class="p-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-2 gap-gutter-xs text-label-sm">
-            <div><div class="text-light-on-surface-variant">Service Fee</div><div id="regSumFee" class="font-mono tabular-nums">Rs. 0</div></div>
-            <div><div class="text-light-on-surface-variant">Credit Rate</div><div id="regSumRate" class="font-mono tabular-nums">Rs. 10 / Cr</div></div>
-            <div><div class="text-light-on-surface-variant">Deducted</div><div id="regSumDeduct" class="font-mono text-warning tabular-nums">0 Cr</div></div>
-            <div><div class="text-light-on-surface-variant">Remaining</div><div id="regSumRemain" class="font-mono text-success tabular-nums">0 Cr</div></div>
-            <div class="col-span-2 pt-1 border-t border-light-outline-variant flex items-center justify-between">
-              <span class="text-light-on-surface-variant">Net Payable</span>
-              <span id="regSumNet" class="font-mono font-bold text-light-primary tabular-nums">Rs. 0</span>
-            </div>
-          </div>
         </div>
 
         <label class="flex items-start gap-gutter-xs cursor-pointer">
@@ -416,10 +411,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Contact Desk -->
-    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-      <h2 class="font-title text-title-md text-light-on-surface">Mian Channu Admissions Desk</h2>
-      <p class="font-mono text-mono-md text-light-primary tabular-nums">03309996272 – M Awais</p>
-      <p class="font-mono text-mono-md text-light-primary tabular-nums">03048094651 – Rana Shawal</p>
+    <section id="regHelpDeskCard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <h2 id="regHelpDeskTitle" class="font-title text-title-md text-light-on-surface">Need Help with Admission?</h2>
+      <p id="regHelpDeskSubtitle" class="text-body-md text-light-on-surface-variant">Contact our global admissions support desk:</p>
+      <div id="regHelpDeskItems" class="flex flex-col gap-1">
+        <p class="font-mono text-mono-md text-light-primary tabular-nums">03309996272 – M Awais</p>
+        <p class="font-mono text-mono-md text-light-primary tabular-nums">03048094651 – Rana Shawal</p>
+      </div>
     </section>
   </main>
 

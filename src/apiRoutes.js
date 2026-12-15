@@ -2,6 +2,7 @@ import express from 'express';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Country, State, City } from 'country-state-city';
 import {
   db,
   findUserById,
@@ -283,6 +284,51 @@ function activateEnrollmentOnFeeVerified({ userId, courseId = null, packageId = 
   return targetEnr;
 }
 
+function computeAgentCommissionTerms(agentUser) {
+  if (!agentUser || agentUser.role !== 'AGENT') return null;
+  const creditRate = getCreditRatePkr();
+  const sub = db.agent_target_subscriptions.find((s) => s.agent_id === agentUser.id && s.status === 'ACTIVE') || null;
+  const agentProf = db.agent_profiles.find((p) => p.user_id === agentUser.id) || null;
+  const subPkg = sub ? db.target_packages.find((tp) => tp.id === sub.package_id) : null;
+  const globalFirstMonthPct = Number.parseFloat(
+    db.system_settings.get('agent_first_month_fee_pct') || db.system_settings.get('default_commission_pct') || '10'
+  );
+  const resolvedPct = agentProf?.custom_commission_pct != null
+    ? Number(agentProf.custom_commission_pct)
+    : (subPkg ? Number(subPkg.commission_pct) : (Number.isFinite(globalFirstMonthPct) ? globalFirstMonthPct : 10));
+  const perAdmCredits = safePositiveInt(db.system_settings.get('agent_per_admission_credits') || '50', 0, 50000);
+  return {
+    credit_rate_pkr: creditRate,
+    commission_pct: Number.isFinite(resolvedPct) ? resolvedPct : 10,
+    per_admission_credits: perAdmCredits,
+    per_admission_pkr: perAdmCredits * creditRate,
+    target_plan_name: subPkg?.name || 'Standard Agent Plan',
+    is_custom: Boolean(agentProf?.custom_commission_pct != null),
+    agent_static_id: agentUser.static_id || ''
+  };
+}
+
+function buildPackageAgentCommission(feePkr, terms) {
+  if (!terms) return null;
+  const fee = Math.max(0, Number(feePkr || 0));
+  const rate = Math.max(1, Number(terms.credit_rate_pkr || 10));
+  const pct = Math.max(0, Number(terms.commission_pct || 0));
+  const rawCommPkr = fee * (pct / 100);
+  const feeCommissionCredits = Math.round(rawCommPkr / rate);
+  const feeCommissionPkr = Math.round(rawCommPkr);
+  const admissionBonusCredits = Math.max(0, Number(terms.per_admission_credits || 0));
+  const admissionBonusPkr = admissionBonusCredits * rate;
+  return {
+    commission_pct: pct,
+    fee_commission_credits: feeCommissionCredits,
+    fee_commission_pkr: feeCommissionPkr,
+    admission_bonus_credits: admissionBonusCredits,
+    admission_bonus_pkr: admissionBonusPkr,
+    total_est_credits: admissionBonusCredits + feeCommissionCredits,
+    total_est_pkr: admissionBonusPkr + feeCommissionPkr
+  };
+}
+
 function awardReferralCommissionsOnApproval(studentUser, { feePkrOverride = null, actorId = 1 } = {}) {
   if (!studentUser || studentUser.role !== 'STUDENT' || studentUser.status !== 'ACTIVE') return null;
   if (!studentUser.referred_by_user_id) return null;
@@ -399,15 +445,8 @@ function awardReferralCommissionsOnApproval(studentUser, { feePkrOverride = null
       : (stuPkg?.fee_pkr ? Number(stuPkg.fee_pkr) : 12000);
     let pct = 0;
     if (referrer.role === 'AGENT') {
-      const sub = db.agent_target_subscriptions.find((s) => s.agent_id === referrer.id && s.status === 'ACTIVE');
-      const agentProf = db.agent_profiles.find((p) => p.user_id === referrer.id);
-      const subPkg = sub ? db.target_packages.find((tp) => tp.id === sub.package_id) : null;
-      const globalFirstMonthPct = Number.parseFloat(
-        db.system_settings.get('agent_first_month_fee_pct') || db.system_settings.get('default_commission_pct') || '10'
-      );
-      pct = agentProf?.custom_commission_pct != null
-        ? Number(agentProf.custom_commission_pct)
-        : (subPkg ? Number(subPkg.commission_pct) : (Number.isFinite(globalFirstMonthPct) ? globalFirstMonthPct : 10));
+      const agtTerms = computeAgentCommissionTerms(referrer);
+      pct = agtTerms ? agtTerms.commission_pct : 10;
     } else if (referrer.role === 'STUDENT') {
       const stuPct = Number.parseFloat(db.system_settings.get('student_first_month_fee_pct') || '5');
       pct = Number.isFinite(stuPct) ? stuPct : 5;
@@ -526,7 +565,7 @@ router.post('/auth/login', rateLimit({ windowMs: 60_000, max: 20, keyPrefix: 'lo
     return sendErr(res, 'Your application is still pending Admin verification. Your Static ID will be issued upon approval.', 403);
   }
   if (user.status === 'SUSPENDED' || user.status === 'REJECTED') {
-    return sendErr(res, 'This account is suspended or inactive. Contact Mian Channu administration.', 403);
+    return sendErr(res, 'This account is suspended or inactive. Contact institute administration.', 403);
   }
 
   const envAdminPass = (process.env.ADMIN_PASSCODE || '').trim();
@@ -856,7 +895,13 @@ router.post('/auth/reset-password', rateLimit({ windowMs: 60_000, max: 10, keyPr
 
 // ─── PUBLIC CATALOGUE, REFERRAL VALIDATION & ADMISSIONS ──────────────────────
 
-router.get('/courses', (_req, res) => {
+router.get('/courses', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.setHeader('Vary', 'Cookie, Authorization');
+
+  const authUser = getAuthenticatedUser(req);
+  const agentTerms = authUser && authUser.role === 'AGENT' ? computeAgentCommissionTerms(authUser) : null;
+
   const courses = db.courses
     .filter((c) => c.is_active)
     .sort((a, b) => a.sort_order - b.sort_order)
@@ -875,12 +920,18 @@ router.get('/courses', (_req, res) => {
       policy_video_url: course.policy_video_url || '',
       packages: db.course_packages
         .filter((p) => p.course_id === course.id && p.is_active)
-        .map((p) => ({
-          ...p,
-          features: Array.isArray(p.features) ? p.features : [],
-          features_ur: Array.isArray(p.features_ur) ? p.features_ur : [],
-          tier_name_ur: p.tier_name_ur || ''
-        })),
+        .map((p) => {
+          const pkgObj = {
+            ...p,
+            features: Array.isArray(p.features) ? p.features : [],
+            features_ur: Array.isArray(p.features_ur) ? p.features_ur : [],
+            tier_name_ur: p.tier_name_ur || ''
+          };
+          if (agentTerms) {
+            pkgObj.agent_commission = buildPackageAgentCommission(p.fee_pkr, agentTerms);
+          }
+          return pkgObj;
+        }),
       reviews: db.course_reviews
         .filter((r) => r.course_id === course.id && r.is_published)
         .map((r) => {
@@ -902,12 +953,18 @@ router.get('/courses', (_req, res) => {
       course_title: findCourseById(b.course_id)?.title || 'Program'
     }));
 
-  return sendOk(res, 'Course catalogue loaded.', {
+  const payload = {
+    viewer_role: authUser ? authUser.role : 'PUBLIC',
     courses,
     upcoming_batches,
     faculty: db.faculty_directory.filter((f) => f.is_active),
     announcements: db.announcements_policies.filter((a) => a.is_active && a.audience === 'ALL')
-  });
+  };
+  if (agentTerms) {
+    payload.agent_commission_summary = agentTerms;
+  }
+
+  return sendOk(res, 'Course catalogue loaded.', payload);
 });
 
 router.post('/referrals/validate', rateLimit({ windowMs: 60_000, max: 30, keyPrefix: 'refval' }), (req, res) => {
@@ -945,7 +1002,86 @@ router.post('/referrals/validate', rateLimit({ windowMs: 60_000, max: 30, keyPre
     });
   }
 
-  return sendErr(res, 'Code not found or inactive. Please check with Mian Channu administration.', 404);
+  return sendErr(res, 'Code not found or inactive. Please check with institute administration.', 404);
+});
+
+// ─── WORLDWIDE COUNTRY / STATE / CITY LOOKUP (ALL COUNTRIES) ────────────────
+function resolveCountryRecord(raw) {
+  const q = String(raw || '').trim();
+  if (!q) return null;
+  const all = Country.getAllCountries();
+  const qLower = q.toLowerCase();
+  return (
+    all.find((c) => c.isoCode.toLowerCase() === qLower) ||
+    all.find((c) => c.name.toLowerCase() === qLower) ||
+    null
+  );
+}
+
+router.get('/geo/countries', (_req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  const countries = Country.getAllCountries().map((c) => ({
+    isoCode: c.isoCode,
+    name: c.name,
+    phonecode: c.phonecode,
+    flag: c.flag
+  }));
+  return sendOk(res, 'Worldwide countries loaded.', { countries });
+});
+
+router.get('/geo/states', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  const country = resolveCountryRecord(req.query?.country);
+  if (!country) {
+    return sendOk(res, 'No country selected.', { country: null, states: [] });
+  }
+  const states = State.getStatesOfCountry(country.isoCode).map((s) => ({
+    isoCode: s.isoCode,
+    name: s.name,
+    countryCode: s.countryCode
+  }));
+  return sendOk(res, 'States loaded.', {
+    country: { isoCode: country.isoCode, name: country.name },
+    states
+  });
+});
+
+router.get('/geo/cities', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  const country = resolveCountryRecord(req.query?.country);
+  if (!country) {
+    return sendOk(res, 'No country selected.', { cities: [] });
+  }
+  const stateParam = String(req.query?.state || '').trim();
+  let list = [];
+  if (stateParam) {
+    const states = State.getStatesOfCountry(country.isoCode);
+    const sLower = stateParam.toLowerCase();
+    const matchedState = states.find(
+      (s) => s.isoCode.toLowerCase() === sLower || s.name.toLowerCase() === sLower
+    );
+    if (matchedState) {
+      list = City.getCitiesOfState(country.isoCode, matchedState.isoCode);
+    }
+  }
+  if (!list.length && !stateParam) {
+    list = City.getCitiesOfCountry(country.isoCode);
+  }
+  const seen = new Set();
+  const cities = [];
+  for (const city of list) {
+    const nm = String(city.name || '').trim();
+    if (!nm) continue;
+    const key = nm.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cities.push({
+      name: nm,
+      stateCode: city.stateCode || '',
+      countryCode: city.countryCode || country.isoCode
+    });
+  }
+  return sendOk(res, 'Cities loaded.', { cities });
 });
 
 router.post('/admissions/register', rateLimit({ windowMs: 60_000, max: 12, keyPrefix: 'register' }), (req, res) => {
@@ -1426,7 +1562,7 @@ router.post('/public/contact', rateLimit({ windowMs: 60_000, max: 10, keyPrefix:
     created_at: new Date().toISOString()
   });
   persistCmsState();
-  return sendOk(res, 'Inquiry received. Mian Channu admissions desk will respond shortly.', null, 201);
+  return sendOk(res, 'Inquiry received. Our admissions desk will respond shortly.', null, 201);
 });
 
 router.get('/public/site-config', (req, res) => {
@@ -2167,15 +2303,39 @@ router.get('/agent/dashboard', requireAuth, requireRole('AGENT', 'ADMIN'), (req,
   const activeSub = subscriptions[0] || null;
   const activePkg = activeSub?.package || null;
   const globalTarget = safePositiveInt(db.system_settings.get('default_monthly_target') || '4', 4, 500);
-  const globalComm = Number.parseFloat(db.system_settings.get('default_commission_pct') || '5') || 5;
   const globalSalary = safePositiveInt(db.system_settings.get('default_base_salary_pkr') || '10000', 10000, 1000000);
+  const agentTerms = computeAgentCommissionTerms(req.user.role === 'AGENT' ? req.user : { ...req.user, role: 'AGENT' });
 
   const effectiveTerms = {
-    commission_pct: profileExt?.custom_commission_pct != null ? Number(profileExt.custom_commission_pct) : (activePkg ? Number(activePkg.commission_pct) : globalComm),
+    commission_pct: agentTerms.commission_pct,
     monthly_target: profileExt?.custom_monthly_target != null ? Number(profileExt.custom_monthly_target) : (activePkg ? Number(activePkg.min_admissions) : globalTarget),
     base_salary_pkr: profileExt?.custom_base_salary_pkr != null ? Number(profileExt.custom_base_salary_pkr) : (activePkg ? Number(activePkg.base_salary_pkr) : globalSalary),
     is_custom: Boolean(profileExt && (profileExt.custom_commission_pct != null || profileExt.custom_monthly_target != null || profileExt.custom_base_salary_pkr != null))
   };
+
+  const course_package_commissions = db.courses
+    .filter((c) => c.is_active)
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((course) => ({
+      course_id: course.id,
+      slug: course.slug || '',
+      title: course.title,
+      title_ur: course.title_ur || '',
+      category: course.category,
+      category_label: course.category_label,
+      thumbnail_url: course.thumbnail_url || '',
+      packages: db.course_packages
+        .filter((p) => p.course_id === course.id && p.is_active)
+        .map((p) => ({
+          id: p.id,
+          tier_name: p.tier_name,
+          tier_name_ur: p.tier_name_ur || '',
+          fee_pkr: Number(p.fee_pkr || 0),
+          duration_summary: p.duration_summary || '',
+          is_featured: Boolean(p.is_featured),
+          agent_commission: buildPackageAgentCommission(p.fee_pkr, agentTerms)
+        }))
+    }));
 
   const referrals = db.users
     .filter((u) => u.referred_by_user_id === agentId)
@@ -2199,8 +2359,9 @@ router.get('/agent/dashboard', requireAuth, requireRole('AGENT', 'ADMIN'), (req,
     pkr_equivalent: req.user.credit_balance * creditRate,
     credit_rate_pkr: creditRate,
     min_withdrawal_credits: Number.parseInt(db.system_settings.get('agent_min_withdrawal_credits') || db.system_settings.get('min_withdrawal_credits') || '500', 10),
-    per_admission_credits: safePositiveInt(db.system_settings.get('agent_per_admission_credits') || '50', 0, 50000),
-    first_month_fee_pct: Number.parseFloat(db.system_settings.get('agent_first_month_fee_pct') || db.system_settings.get('default_commission_pct') || '10') || 10,
+    per_admission_credits: agentTerms.per_admission_credits,
+    first_month_fee_pct: agentTerms.commission_pct,
+    course_package_commissions,
     target_packages: db.target_packages.filter((tp) => tp.is_active),
     payment_methods: db.payment_methods.filter((pm) => pm.is_active),
     subscriptions,
@@ -4083,6 +4244,28 @@ const handleAdminSiteConfigUpdate = (req, res) => {
     db.site_config.portal_navigation = {
       student_tabs: sanitizeTabList(curNav.student_tabs || [], b.portal_navigation.student_tabs),
       agent_tabs: sanitizeTabList(curNav.agent_tabs || [], b.portal_navigation.agent_tabs)
+    };
+  }
+
+  if (b.admission_help_desk && typeof b.admission_help_desk === 'object') {
+    const inc = b.admission_help_desk;
+    const curHd = db.site_config.admission_help_desk || { enabled: true, title: '', subtitle: '', items: [] };
+    const nextItems = Array.isArray(inc.items)
+      ? inc.items
+          .slice(0, 20)
+          .map((item, idx) => ({
+            id: sanitizeText(item?.id || `help-${idx + 1}`, 40) || `help-${idx + 1}`,
+            label: sanitizeText(item?.label || '', 120),
+            value: sanitizeText(item?.value || '', 160),
+            note: sanitizeText(item?.note || '', 120)
+          }))
+          .filter((item) => item.label || item.value)
+      : (Array.isArray(curHd.items) ? curHd.items : []);
+    db.site_config.admission_help_desk = {
+      enabled: inc.enabled !== undefined ? Boolean(inc.enabled) : Boolean(curHd.enabled),
+      title: typeof inc.title === 'string' ? sanitizeText(inc.title, 120) : (curHd.title || ''),
+      subtitle: typeof inc.subtitle === 'string' ? sanitizeText(inc.subtitle, 240) : (curHd.subtitle || ''),
+      items: nextItems
     };
   }
 

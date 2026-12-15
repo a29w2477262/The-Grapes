@@ -1107,8 +1107,6 @@
     let selectedRole = paramRole === 'AGENT' ? 'AGENT' : 'STUDENT';
     let selectedDocType = 'CNIC';
     let catalogCourses = [];
-    let liveCreditRate = 10;
-    let promoBonusCredits = 0;
     let otpProofToken = '';
     let otpPolicy = { student_registration: false, agent_registration: false, otp_length: 6 };
     let otpRequired = false;
@@ -1116,10 +1114,19 @@
 
     const courseSel = document.getElementById('regCourseSelect');
     const pkgSel = document.getElementById('regPackageSelect');
-    const useCreditsChk = document.getElementById('regUseCreditsChk');
     const submitBtn = document.getElementById('regSubmitBtn') || regForm.querySelector('button[type="submit"]');
     const errorsSummary = document.getElementById('regFormErrorsSummary');
     const termsChk = document.getElementById('regTermsChk') || regForm.querySelector('input[type="checkbox"][required]');
+
+    if (window.TGIWorldGeo && typeof window.TGIWorldGeo.initSignupGeoPicker === 'function') {
+      window.TGIWorldGeo.initSignupGeoPicker({
+        countrySelId: 'regCountry',
+        provinceSelId: 'regProvince',
+        provinceCustomId: 'regProvinceCustom',
+        citySelId: 'regCity',
+        cityCustomId: 'regCityCustom'
+      });
+    }
 
     const FIELD_INPUT_MAP = {
       full_name: 'regFullName',
@@ -1139,8 +1146,24 @@
       otp: 'signupOtpCodeInput'
     };
 
+    function resolveFieldErrorInput(key) {
+      const baseId = FIELD_INPUT_MAP[key];
+      if (!baseId) return null;
+      if (key === 'province') {
+        const sel = document.getElementById('regProvince');
+        const cust = document.getElementById('regProvinceCustom');
+        if (sel && sel.value === '__OTHER__' && cust && !cust.classList.contains('hidden')) return cust;
+      }
+      if (key === 'city') {
+        const sel = document.getElementById('regCity');
+        const cust = document.getElementById('regCityCustom');
+        if (sel && sel.value === '__OTHER__' && cust && !cust.classList.contains('hidden')) return cust;
+      }
+      return document.getElementById(baseId);
+    }
+
     function clearFieldErrors() {
-      for (const elId of Object.values(FIELD_INPUT_MAP)) {
+      for (const elId of [...Object.values(FIELD_INPUT_MAP), 'regProvinceCustom', 'regCityCustom']) {
         const inp = document.getElementById(elId);
         if (inp) inp.classList.remove('border-light-error', 'ring-2', 'ring-light-error/30');
         const oldNote = inp?.parentElement?.querySelector('.tgi-field-err');
@@ -1164,7 +1187,7 @@
         const ul = el('ul', 'list-disc ps-5 text-body-md');
         for (const [key, msg] of entries) {
           ul.appendChild(el('li', '', trPhrase(msg)));
-          const inp = document.getElementById(FIELD_INPUT_MAP[key]);
+          const inp = resolveFieldErrorInput(key);
           if (inp) {
             inp.classList.add('border-light-error', 'ring-2', 'ring-light-error/30');
             if (!firstTarget) firstTarget = inp;
@@ -1200,44 +1223,20 @@
       }
     }
 
-    function updateRegCreditSummary() {
-      let serviceFee = 0;
-      if (selectedRole === 'STUDENT') {
-        const c = catalogCourses.find((x) => String(x.id) === String(courseSel?.value || '')) || catalogCourses[0];
-        const pkgs = c?.packages || [];
-        const p = pkgs.find((x) => String(x.id) === String(pkgSel?.value || '')) || pkgs[0];
-        serviceFee = p ? Number(p.fee_pkr || 0) : Number(c?.base_fee_pkr || 12000);
-      }
-      const applyCredits = Boolean(useCreditsChk?.checked);
-      const maxUsable = Math.floor(serviceFee / Math.max(1, liveCreditRate));
-      const deducted = applyCredits ? Math.min(promoBonusCredits, maxUsable) : 0;
-      const remaining = Math.max(0, promoBonusCredits - deducted);
-      const netPayable = Math.max(0, serviceFee - deducted * liveCreditRate);
-
-      setText('regSumFee', `Rs. ${serviceFee.toLocaleString()}`);
-      setText('regSumRate', `Rs. ${liveCreditRate} / Cr`);
-      setText('regSumDeduct', `${deducted} Cr`);
-      setText('regSumRemain', `${remaining} Cr`);
-      setText('regSumNet', `Rs. ${netPayable.toLocaleString()}`);
-    }
-
     const roleStudentBtn = document.getElementById('roleStudentBtn');
     const roleAgentBtn = document.getElementById('roleAgentBtn');
     roleStudentBtn?.addEventListener('click', () => {
       selectedRole = 'STUDENT';
       refreshOtpRequirementBanner();
-      updateRegCreditSummary();
     });
     roleAgentBtn?.addEventListener('click', () => {
       selectedRole = 'AGENT';
       refreshOtpRequirementBanner();
-      updateRegCreditSummary();
     });
     if (selectedRole === 'AGENT') roleAgentBtn?.click();
 
     document.getElementById('docCnicBtn')?.addEventListener('click', () => { selectedDocType = 'CNIC'; });
     document.getElementById('docBayFormBtn')?.addEventListener('click', () => { selectedDocType = 'BAY_FORM'; });
-    useCreditsChk?.addEventListener('change', updateRegCreditSummary);
 
     function populateCoursePackages(courseId) {
       const course = catalogCourses.find((c) => String(c.id) === String(courseId)) || catalogCourses[0];
@@ -1282,9 +1281,14 @@
       if (vidMount && window.TGICourseVideo && String(vidMount.dataset.courseId || '') !== String(course.id)) {
         vidMount.dataset.courseId = String(course.id);
         vidMount.textContent = '';
-        vidMount.appendChild(window.TGICourseVideo.createInlineBriefingWidget(course, { compact: true }));
+        const widget = window.TGICourseVideo.createInlineBriefingWidget(course, { compact: true });
+        if (widget) {
+          vidMount.appendChild(widget);
+          vidMount.classList.remove('hidden');
+        } else {
+          vidMount.classList.add('hidden');
+        }
       }
-      updateRegCreditSummary();
     }
 
     pkgSel?.addEventListener('change', () => populateCoursePackages(courseSel?.value));
@@ -1313,10 +1317,6 @@
 
     const targetSel = document.getElementById('regAgentTargetSelect');
     window.TGIApi.getPublicSiteConfig().then((res) => {
-      const rateVal = Number(res.data?.credit_rate_pkr);
-      if (rateVal > 0) liveCreditRate = rateVal;
-      updateRegCreditSummary();
-
       const sec = res.data?.security;
       const pol = res.data?.otp_policy;
       if (pol) {
@@ -1353,24 +1353,18 @@
     async function applyReferralOrPromo(codeStr) {
       const clean = (codeStr || '').trim().toUpperCase();
       if (!clean) {
-        promoBonusCredits = 0;
         refValidationState = { code: '', valid: true };
         refStatusEl?.classList.add('hidden');
-        updateRegCreditSummary();
         return true;
       }
       try {
         const out = await window.TGIApi.validateReferral(clean, selectedRole);
-        promoBonusCredits = out.data?.kind === 'PROMO_CODE' ? Number(out.data.bonus_credits || 0) : 0;
         refValidationState = { code: clean, valid: true };
         showBanner(refStatusEl, out.message, false);
-        updateRegCreditSummary();
         return true;
       } catch (err) {
-        promoBonusCredits = 0;
         refValidationState = { code: clean, valid: false, message: err.message };
         showBanner(refStatusEl, err.message, true);
-        updateRegCreditSummary();
         return false;
       }
     }
@@ -1497,7 +1491,12 @@
       const phone = (phoneInput?.value || '').trim();
       const whatsapp = (whatsappInput?.value || '').trim();
       const address = (regForm.querySelector('#regAddress')?.value || '').trim();
-      const city = (regForm.querySelector('#regCity')?.value || '').trim();
+      const geo = window.TGIWorldGeo?.getSelection?.() || {};
+      const country = (geo.country || regForm.querySelector('#regCountry')?.value || '').trim();
+      const rawProv = (regForm.querySelector('#regProvince')?.value || '').trim();
+      const province = (geo.province || (rawProv === '__OTHER__' ? regForm.querySelector('#regProvinceCustom')?.value : rawProv) || '').trim();
+      const rawCity = (regForm.querySelector('#regCity')?.value || '').trim();
+      const city = (geo.city || (rawCity === '__OTHER__' ? regForm.querySelector('#regCityCustom')?.value : rawCity) || '').trim();
       const password = regForm.querySelector('#regPassword')?.value || '';
       const confirmPassEl = document.getElementById('regConfirmPassword');
       const confirmPassword = confirmPassEl ? confirmPassEl.value : password;
@@ -1512,7 +1511,9 @@
       if (phone.replace(/\D/g, '').length < 7) clientErrors.phone = 'Please enter a valid phone number.';
       if (whatsapp.replace(/\D/g, '').length < 7) clientErrors.whatsapp = 'Please enter a valid WhatsApp number.';
       if (address.length < 4) clientErrors.address = 'Street / Home address is required.';
-      if (city.length < 2) clientErrors.city = 'City name is required.';
+      if (country.length < 2) clientErrors.country = 'Please select your country.';
+      if (province.length < 1) clientErrors.province = 'Please select or enter your state / province.';
+      if (city.length < 2) clientErrors.city = 'Please select or enter your city.';
       if (password.length < 6 || password.length > 128) clientErrors.password = 'Password must be 6–128 characters.';
       if (confirmPassEl && confirmPassword !== password) clientErrors.confirm_password = 'Password and Confirm Password do not match.';
       if (docNumber.replace(/[^0-9A-Za-z]/g, '').length < 7) clientErrors.doc_number = 'Valid CNIC or Bay-Form number is required.';
@@ -1560,12 +1561,12 @@
         phone,
         whatsapp,
         otp_proof_token: otpProofToken,
-        use_signup_credits: Boolean(useCreditsChk?.checked),
+        use_signup_credits: false,
         enable_two_factor: Boolean(document.getElementById('regEnable2faChk')?.checked),
         address,
         city,
-        province: regForm.querySelector('#regProvince')?.value || 'Punjab',
-        country: regForm.querySelector('#regCountry')?.value || 'Pakistan',
+        province,
+        country,
         password,
         confirm_password: confirmPassword,
         terms_accepted: Boolean(termsChk?.checked),
@@ -1598,14 +1599,6 @@
           banner.textContent = '';
           const msgWrap = el('div', 'flex flex-col gap-0.5');
           msgWrap.appendChild(el('span', 'text-body-md font-semibold', out.message));
-          const cs = out.data?.credit_summary;
-          if (cs) {
-            msgWrap.appendChild(el(
-              'span',
-              'font-mono text-[12px]',
-              `Fee: Rs. ${Number(cs.service_fee_pkr || 0).toLocaleString()} • Credits Deducted: ${cs.credits_deducted || 0} Cr • Remaining Balance: ${cs.remaining_credit_balance || 0} Cr • Net Payable: Rs. ${Number(cs.net_payable_pkr || 0).toLocaleString()}`
-            ));
-          }
           banner.appendChild(msgWrap);
           if (selectedRole === 'STUDENT') {
             const checkoutBase = mobile ? '../fee-checkout-mobile/FeeCheckoutMobile.html' : '../fee-checkout/FeeCheckout.html';
@@ -2034,7 +2027,13 @@
       if (chkVidMount && window.TGICourseVideo && String(chkVidMount.dataset.courseId || '') !== String(selectedCourse.id)) {
         chkVidMount.dataset.courseId = String(selectedCourse.id);
         chkVidMount.textContent = '';
-        chkVidMount.appendChild(window.TGICourseVideo.createInlineBriefingWidget(selectedCourse, { compact: true }));
+        const chkWidget = window.TGICourseVideo.createInlineBriefingWidget(selectedCourse, { compact: true });
+        if (chkWidget) {
+          chkVidMount.appendChild(chkWidget);
+          chkVidMount.classList.remove('hidden');
+        } else {
+          chkVidMount.classList.add('hidden');
+        }
       }
       updateSummary();
     }
@@ -2334,7 +2333,7 @@
     modal.textContent = '';
 
     const dialog = el('div', 'bg-white border-4 border-double border-light-primary rounded-lg max-w-2xl w-full p-8 text-center flex flex-col items-center gap-3 shadow-2xl');
-    dialog.appendChild(el('div', 'font-label text-label-sm uppercase tracking-widest text-light-secondary', 'Mian Channu Campus • Verified Official Transcript'));
+    dialog.appendChild(el('div', 'font-label text-label-sm uppercase tracking-widest text-light-secondary', 'The Grapes Institute • Verified Official Transcript'));
     dialog.appendChild(el('h2', 'font-headline text-headline-md text-light-primary', 'THE GRAPES INSTITUTE OF IT & E-COMMERCE'));
     dialog.appendChild(el('p', 'text-body-md text-light-on-surface-variant mt-2', 'This certifies that'));
     dialog.appendChild(el('div', 'font-headline text-headline-md text-light-secondary', `${studentName} (${studentStaticId || 'STUDENT'})`));
@@ -2456,8 +2455,23 @@
         } else {
           for (const e of enrollments) {
             const card = el('div', 'p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3');
+            const fullCourse = studentCatalogCourses.find((c) => Number(c.id) === Number(e.course_id)) || e.course;
             const left = el('div');
-            left.appendChild(el('div', 'font-title text-title-md text-light-on-surface', trPhrase(e.course?.title || 'Program')));
+            const titleNode = el('div', 'font-title text-title-md text-light-on-surface', trPhrase(e.course?.title || 'Program'));
+            if (fullCourse && window.TGICourseVideo) {
+              titleNode.classList.add('cursor-pointer', 'hover:text-light-primary', 'hover:underline');
+              titleNode.setAttribute('role', 'button');
+              titleNode.setAttribute('tabindex', '0');
+              const openEnrCourse = () => window.TGICourseVideo.openCoursePackageViewer(fullCourse, 'STUDENT', { creditRatePkr: rate });
+              titleNode.addEventListener('click', openEnrCourse);
+              titleNode.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                  ev.preventDefault();
+                  openEnrCourse();
+                }
+              });
+            }
+            left.appendChild(titleNode);
             left.appendChild(el('div', 'text-body-md text-light-on-surface-variant', `${trPhrase(e.package?.tier_name || 'Standard')} • ${e.study_mode} (${e.shift_slot})`));
             const right = el('div', 'flex flex-wrap items-center gap-2');
             const stBadgeClass = e.status === 'ACTIVE'
@@ -2490,15 +2504,17 @@
               });
               right.appendChild(rBtn);
             }
-            const fullCourse = studentCatalogCourses.find((c) => Number(c.id) === Number(e.course_id)) || e.course;
             if (fullCourse && window.TGICourseVideo) {
-              const pvBtn = el('button', 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap hover:opacity-95', window.TGI_I18N?.t('btnPlayVideo', 'Play Video') || 'Play Video');
-              pvBtn.type = 'button';
-              pvBtn.addEventListener('click', () => window.TGICourseVideo.openCourseVideoModal(fullCourse, fullCourse.feature_video_url ? 'feature' : 'policy'));
+              if (window.TGICourseVideo.hasAnyVideo(fullCourse)) {
+                const pvBtn = el('button', 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap hover:opacity-95', window.TGI_I18N?.t('btnPlayVideo', 'Play Video') || 'Play Video');
+                pvBtn.type = 'button';
+                pvBtn.addEventListener('click', () => window.TGICourseVideo.openCourseVideoModal(fullCourse, fullCourse.feature_video_url ? 'feature' : 'policy'));
+                right.appendChild(pvBtn);
+              }
               const vpBtn = el('button', 'px-2.5 py-1 rounded border border-light-outline-variant bg-white text-light-primary font-label text-label-sm whitespace-nowrap hover:bg-light-surface-container', window.TGI_I18N?.t('viewPackages', 'View Packages') || 'View Packages');
               vpBtn.type = 'button';
               vpBtn.addEventListener('click', () => window.TGICourseVideo.openCoursePackageViewer(fullCourse, 'STUDENT', { creditRatePkr: rate }));
-              right.append(pvBtn, vpBtn);
+              right.appendChild(vpBtn);
             }
             card.append(left, right);
             enrList.appendChild(card);
@@ -3222,7 +3238,7 @@
       const terms = d.effective_terms || {};
       const targetMin = terms.monthly_target || targetPkg?.min_admissions || 4;
       const commPct = terms.commission_pct ?? targetPkg?.commission_pct ?? 5;
-      const firstMonthPct = Number(d.first_month_fee_pct ?? commPct);
+      const firstMonthPct = Number(terms.commission_pct ?? d.first_month_fee_pct ?? commPct ?? 5);
       const perAdmCr = Number(d.per_admission_credits ?? 50);
       const salaryPkr = terms.base_salary_pkr ?? targetPkg?.base_salary_pkr ?? 10000;
       const validCount = activeSub?.valid_admissions_count || 0;
@@ -3413,6 +3429,230 @@
           agentStaticId
         });
       }
+
+      renderAgentCourseCommissions(
+        document.getElementById('agtCourseCommissionsMount'),
+        d,
+        agentCatalogCourses,
+        agentStaticId
+      );
+    }
+
+    function renderAgentCourseCommissions(mountEl, d, catalogCourses, staticId) {
+      if (!mountEl) return;
+      mountEl.textContent = '';
+
+      const rate = Number(d.credit_rate_pkr || 10);
+      const terms = d.effective_terms || {};
+      const firstMonthPct = Number(terms.commission_pct ?? d.first_month_fee_pct ?? 5);
+      const perAdmCr = Number(d.per_admission_credits ?? 50);
+      const list = Array.isArray(d.course_package_commissions) && d.course_package_commissions.length
+        ? d.course_package_commissions
+        : (catalogCourses || []).map((c) => ({
+            course_id: c.id,
+            slug: c.slug || '',
+            title: c.title,
+            title_ur: c.title_ur || '',
+            category: c.category,
+            category_label: c.category_label,
+            thumbnail_url: c.thumbnail_url || '',
+            packages: (c.packages || []).map((p) => {
+              const fee = Number(p.fee_pkr || 0);
+              const feePkr = Math.round(fee * (firstMonthPct / 100));
+              const feeCr = Math.round(feePkr / Math.max(1, rate));
+              const bonusPkr = perAdmCr * rate;
+              return {
+                id: p.id,
+                tier_name: p.tier_name,
+                tier_name_ur: p.tier_name_ur || '',
+                fee_pkr: fee,
+                duration_summary: p.duration_summary || '',
+                is_featured: Boolean(p.is_featured),
+                agent_commission: {
+                  commission_pct: firstMonthPct,
+                  fee_commission_credits: feeCr,
+                  fee_commission_pkr: feePkr,
+                  admission_bonus_credits: perAdmCr,
+                  admission_bonus_pkr: bonusPkr,
+                  total_est_credits: feeCr + perAdmCr,
+                  total_est_pkr: feePkr + bonusPkr
+                }
+              };
+            })
+          }));
+
+      const summaryCard = el('div', 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm');
+      const sumTop = el('div', 'flex flex-wrap items-center justify-between gap-2');
+      const sumText = el('div');
+      sumText.appendChild(el('h2', 'font-headline text-headline-sm text-light-on-surface', 'Course Package Commissions Schedule'));
+      sumText.appendChild(el('p', 'text-body-md text-light-on-surface-variant', 'See exact commission and admission bonus you earn per student enrollment across every active course package.'));
+      sumTop.appendChild(sumText);
+
+      const termsBadge = el(
+        'span',
+        'px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums',
+        `${firstMonthPct}% 1st-Month Fee + ${perAdmCr} Cr Bonus (1 Cr = Rs. ${rate})`
+      );
+      sumTop.appendChild(termsBadge);
+      summaryCard.appendChild(sumTop);
+
+      const filterBar = el('div', 'flex flex-wrap items-center gap-2 pt-2 border-t border-light-outline-variant');
+      const searchInp = document.createElement('input');
+      searchInp.type = 'search';
+      searchInp.placeholder = 'Search course or package...';
+      searchInp.className = 'px-3 py-1.5 rounded border border-light-outline-variant bg-white text-body-md flex-1 min-w-[200px]';
+      const catSel = document.createElement('select');
+      catSel.className = 'px-3 py-1.5 rounded border border-light-outline-variant bg-white text-body-md';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'All Categories';
+      catSel.appendChild(allOpt);
+      const seenCats = new Map();
+      for (const c of list) {
+        if (c.category && !seenCats.has(c.category)) seenCats.set(c.category, c.category_label || c.category);
+      }
+      for (const [k, label] of seenCats.entries()) {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = label;
+        catSel.appendChild(opt);
+      }
+      filterBar.append(searchInp, catSel);
+      summaryCard.appendChild(filterBar);
+      mountEl.appendChild(summaryCard);
+
+      const listMount = el('div', 'flex flex-col gap-gutter-md');
+      mountEl.appendChild(listMount);
+
+      const drawList = () => {
+        listMount.textContent = '';
+        const q = (searchInp.value || '').trim().toLowerCase();
+        const cat = catSel.value || 'all';
+        const filtered = list.filter((c) => {
+          if (cat !== 'all' && c.category !== cat) return false;
+          if (!q) return true;
+          const pkgMatch = (c.packages || []).some((p) => (p.tier_name || '').toLowerCase().includes(q));
+          return (c.title || '').toLowerCase().includes(q) || (c.category_label || '').toLowerCase().includes(q) || pkgMatch;
+        });
+
+        if (!filtered.length) {
+          listMount.appendChild(el('div', 'p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface-variant', 'No matching courses found for the active filter.'));
+          return;
+        }
+
+        const refBase = isMobilePath() ? '../admissions-registration-mobile/AdmissionsRegistrationMobile.html' : '../admissions-registration/AdmissionsRegistration.html';
+        for (const c of filtered) {
+          const fullCourse = (catalogCourses || []).find((x) => Number(x.id) === Number(c.course_id)) || null;
+          const card = el('article', 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm');
+
+          const head = el('div', 'flex flex-wrap items-center justify-between gap-3 pb-gutter-xs border-b border-light-outline-variant');
+          const headLeft = el('div', 'flex items-center gap-3 min-w-0');
+          if (c.thumbnail_url) {
+            const thumb = document.createElement('img');
+            thumb.src = c.thumbnail_url;
+            thumb.alt = c.title;
+            thumb.className = 'w-14 h-10 rounded object-cover border border-light-outline-variant shrink-0';
+            if (fullCourse && window.TGICourseVideo) {
+              thumb.classList.add('cursor-pointer');
+              thumb.addEventListener('click', () => window.TGICourseVideo.openCoursePackageViewer(fullCourse, 'AGENT', {
+                creditRatePkr: rate,
+                firstMonthPct,
+                perAdmissionCredits: perAdmCr,
+                agentStaticId: staticId
+              }));
+            }
+            headLeft.appendChild(thumb);
+          }
+          const titleBox = el('div', 'min-w-0');
+          if (c.category_label) {
+            titleBox.appendChild(el('span', 'text-[11px] font-label uppercase tracking-wider text-light-secondary block', c.category_label));
+          }
+          const h3 = el('h3', 'font-title text-title-md text-light-on-surface', c.title);
+          if (fullCourse && window.TGICourseVideo) {
+            h3.classList.add('cursor-pointer', 'hover:text-light-primary', 'hover:underline');
+            h3.setAttribute('role', 'button');
+            h3.setAttribute('tabindex', '0');
+            const openViewer = () => window.TGICourseVideo.openCoursePackageViewer(fullCourse, 'AGENT', {
+              creditRatePkr: rate,
+              firstMonthPct,
+              perAdmissionCredits: perAdmCr,
+              agentStaticId: staticId
+            });
+            h3.addEventListener('click', openViewer);
+            h3.addEventListener('keydown', (ev) => {
+              if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openViewer(); }
+            });
+          }
+          titleBox.appendChild(h3);
+          headLeft.appendChild(titleBox);
+          head.appendChild(headLeft);
+
+          if (fullCourse && window.TGICourseVideo) {
+            const viewCourseBtn = el('button', 'px-3 py-1 rounded border border-light-outline-variant bg-white text-light-primary font-label text-label-sm hover:bg-light-surface-container', 'View Course Details');
+            viewCourseBtn.type = 'button';
+            viewCourseBtn.addEventListener('click', () => window.TGICourseVideo.openCoursePackageViewer(fullCourse, 'AGENT', {
+              creditRatePkr: rate,
+              firstMonthPct,
+              perAdmissionCredits: perAdmCr,
+              agentStaticId: staticId
+            }));
+            head.appendChild(viewCourseBtn);
+          }
+          card.appendChild(head);
+
+          const pkgs = Array.isArray(c.packages) ? c.packages : [];
+          if (!pkgs.length) {
+            card.appendChild(el('div', 'text-body-md text-light-on-surface-variant', 'No packages configured for this course yet.'));
+          } else {
+            const tableWrap = el('div', 'overflow-x-auto border border-light-outline-variant rounded-md');
+            const tbl = el('table', 'w-full text-left border-collapse');
+            const thead = el('thead', 'bg-light-surface-container-low border-b border-light-outline-variant');
+            const thr = document.createElement('tr');
+            for (const col of ['Package Tier', 'Fee (PKR)', '1st-Month Comm', 'Admission Bonus', 'Total Est. Earning', 'Referral']) {
+              thr.appendChild(el('th', 'px-3 py-2 font-label text-label-sm uppercase text-light-on-surface-variant whitespace-nowrap', col));
+            }
+            thead.appendChild(thr);
+            const tbody = el('tbody', 'divide-y divide-light-outline-variant');
+            for (const p of pkgs) {
+              const ac = p.agent_commission || {};
+              const tr = document.createElement('tr');
+              const tierTd = el('td', 'px-3 py-2.5');
+              tierTd.appendChild(el('div', 'font-title text-[14px] text-light-on-surface', p.tier_name));
+              if (p.duration_summary) {
+                tierTd.appendChild(el('div', 'text-[11px] text-light-on-surface-variant', p.duration_summary));
+              }
+              const feeTd = el('td', 'px-3 py-2.5 font-mono text-[13px] tabular-nums whitespace-nowrap', `Rs. ${Number(p.fee_pkr || 0).toLocaleString()}`);
+              const commTd = el('td', 'px-3 py-2.5 font-mono text-[13px] text-light-primary tabular-nums whitespace-nowrap', `${ac.commission_pct ?? firstMonthPct}% • Rs. ${Number(ac.fee_commission_pkr || 0).toLocaleString()} (${ac.fee_commission_credits || 0} Cr)`);
+              const bonusTd = el('td', 'px-3 py-2.5 font-mono text-[13px] text-light-secondary tabular-nums whitespace-nowrap', `+${ac.admission_bonus_credits ?? perAdmCr} Cr (Rs. ${Number(ac.admission_bonus_pkr || 0).toLocaleString()})`);
+              const totalTd = el('td', 'px-3 py-2.5 font-mono text-[13px] font-bold text-success tabular-nums whitespace-nowrap', `Rs. ${Number(ac.total_est_pkr || 0).toLocaleString()} (${ac.total_est_credits || 0} Cr)`);
+              const refTd = el('td', 'px-3 py-2.5 whitespace-nowrap');
+              const copyPkgBtn = el('button', 'px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] hover:opacity-95', 'Copy Referral Link');
+              copyPkgBtn.type = 'button';
+              copyPkgBtn.addEventListener('click', async () => {
+                const url = new URL(`${refBase}?ref=${encodeURIComponent(staticId)}&course=${encodeURIComponent(c.course_id)}&pkg=${encodeURIComponent(p.id)}`, window.location.href).href;
+                try {
+                  await navigator.clipboard.writeText(url);
+                  portalToast(`Copied referral link for ${c.title} (${p.tier_name})`);
+                } catch {
+                  portalToast(`Referral Link: ${url}`);
+                }
+              });
+              refTd.appendChild(copyPkgBtn);
+              tr.append(tierTd, feeTd, commTd, bonusTd, totalTd, refTd);
+              tbody.appendChild(tr);
+            }
+            tbl.append(thead, tbody);
+            tableWrap.appendChild(tbl);
+            card.appendChild(tableWrap);
+          }
+
+          listMount.appendChild(card);
+        }
+      };
+
+      searchInp.addEventListener('input', drawList);
+      catSel.addEventListener('change', drawList);
+      drawList();
     }
 
     document.getElementById('copyCodeBtn')?.addEventListener('click', async () => {
@@ -3750,6 +3990,67 @@
         }
       }
 
+      // Customizable Admission Help Desk ("Need Help with Admission?") on Signup Pages
+      const helpCard = document.getElementById('regHelpDeskCard');
+      if (helpCard && cfg.admission_help_desk) {
+        const desk = cfg.admission_help_desk;
+        const hdTitle = typeof desk.title === 'string' ? desk.title.trim() : '';
+        const hdSub = typeof desk.subtitle === 'string' ? desk.subtitle.trim() : '';
+        const hdItems = Array.isArray(desk.items)
+          ? desk.items.filter((it) => it && (String(it.label || '').trim() || String(it.value || '').trim()))
+          : [];
+
+        if (desk.enabled === false || (!hdTitle && !hdSub && !hdItems.length)) {
+          helpCard.classList.add('hidden');
+        } else {
+          helpCard.classList.remove('hidden');
+          const titleEl = document.getElementById('regHelpDeskTitle');
+          const subEl = document.getElementById('regHelpDeskSubtitle');
+          const itemsEl = document.getElementById('regHelpDeskItems');
+
+          if (titleEl) {
+            titleEl.textContent = hdTitle;
+            titleEl.classList.toggle('hidden', !hdTitle);
+          }
+          if (subEl) {
+            subEl.textContent = hdSub;
+            subEl.classList.toggle('hidden', !hdSub);
+          }
+          if (itemsEl) {
+            itemsEl.textContent = '';
+            itemsEl.classList.toggle('hidden', !hdItems.length);
+            for (const it of hdItems) {
+              const row = el('div', 'flex flex-col gap-0.5 py-1 border-b border-light-outline-variant/50 last:border-0');
+              const lbl = String(it.label || '').trim();
+              const val = String(it.value || '').trim();
+              const note = String(it.note || '').trim();
+              if (lbl) row.appendChild(el('span', 'font-label text-label-sm text-light-on-surface', lbl));
+              if (val) {
+                if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+                  const a = el('a', 'font-mono text-mono-md text-light-primary hover:underline break-all', val);
+                  a.href = `mailto:${val}`;
+                  row.appendChild(a);
+                } else if (/^https?:\/\//i.test(val)) {
+                  const a = el('a', 'font-mono text-mono-md text-light-primary hover:underline break-all', val);
+                  a.href = val;
+                  a.target = '_blank';
+                  a.rel = 'noopener noreferrer';
+                  row.appendChild(a);
+                } else if (/^\+?[0-9][0-9\s-]{6,}$/.test(val)) {
+                  const a = el('a', 'font-mono text-mono-md text-light-primary tabular-nums hover:underline', val);
+                  a.href = `tel:${val.replace(/[^+\d]/g, '')}`;
+                  row.appendChild(a);
+                } else {
+                  row.appendChild(el('span', 'font-mono text-mono-md text-light-primary tabular-nums', val));
+                }
+              }
+              if (note) row.appendChild(el('span', 'text-[12px] text-light-on-surface-variant', note));
+              itemsEl.appendChild(row);
+            }
+          }
+        }
+      }
+
       // Public Media Library Showcase (Home / Resources)
       const pubMediaGrid = document.getElementById('publicMediaShowcaseGrid');
       const pubMedia = res.data?.public_media || [];
@@ -3761,16 +4062,34 @@
           for (const m of pubMedia) {
             const card = el('div', 'p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between gap-2');
             const top = el('div', 'flex flex-col gap-1');
-            top.appendChild(el('span', 'self-start px-2 py-0.5 rounded-full bg-light-secondary text-white font-label text-[10px]', m.media_type));
-            top.appendChild(el('h3', 'font-title text-title-md text-light-on-surface', m.title));
+            if (m.media_type) {
+              top.appendChild(el('span', 'self-start px-2 py-0.5 rounded-full bg-light-secondary text-white font-label text-[10px]', m.media_type));
+            }
+            const canOpenMedia = Boolean(m.watch_enabled && m.file_url);
+            const openMedia = () => {
+              if (canOpenMedia) window.open(m.file_url, '_blank', 'noopener,noreferrer');
+            };
+            const h3 = el('h3', 'font-title text-title-md text-light-on-surface', m.title);
+            if (canOpenMedia) {
+              h3.classList.add('cursor-pointer', 'hover:text-light-primary', 'hover:underline');
+              h3.setAttribute('role', 'button');
+              h3.setAttribute('tabindex', '0');
+              h3.addEventListener('click', openMedia);
+              h3.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openMedia(); }
+              });
+            }
+            top.appendChild(h3);
             if (m.description) top.appendChild(el('p', 'text-body-md text-light-on-surface-variant', m.description));
             if (m.media_type === 'PHOTO' && m.file_url) {
               const img = document.createElement('img');
               img.src = m.file_url;
               img.alt = m.title;
-              img.className = 'w-full h-36 object-cover rounded border border-light-outline-variant mt-1';
+              img.className = 'w-full h-36 object-cover rounded border border-light-outline-variant mt-1' + (canOpenMedia ? ' cursor-pointer' : '');
+              if (canOpenMedia) img.addEventListener('click', openMedia);
               top.appendChild(img);
             }
+            card.appendChild(top);
             const foot = el('div', 'flex gap-2 pt-1');
             if (m.watch_enabled && m.file_url) {
               const viewA = el('a', 'px-3 py-1 rounded bg-light-primary text-white font-label text-label-sm', m.media_type === 'VIDEO' ? 'Watch' : 'View');
@@ -3785,7 +4104,7 @@
               dlA.setAttribute('download', m.file_name || 'file');
               foot.appendChild(dlA);
             }
-            card.append(top, foot);
+            if (foot.childNodes.length) card.appendChild(foot);
             pubMediaGrid.appendChild(card);
           }
         }
@@ -4058,6 +4377,8 @@
       setVal('cmsCatalogueSubtitle', cfg.catalogue_subtitle);
       setVal('cmsFooterAbout', cfg.footer_about_text);
       setVal('cmsFooterCopyright', cfg.footer_copyright_text);
+
+      renderAdminHelpDeskEditor(cfg.admission_help_desk);
 
       // SEO, Custom CSS, Head Meta, Social & Ads
       setVal('cmsSeoTitle', cfg.seo_meta_title || '');
@@ -5466,6 +5787,79 @@
       } catch (err) { adminToast(err.message, true); }
     });
 
+    function appendAdminHelpDeskRow(item = {}) {
+      const listEl = document.getElementById('cmsHelpDeskItemsList');
+      if (!listEl) return;
+      const row = el('div', 'help-desk-item-row p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 sm:grid-cols-12 gap-2 items-center');
+      row.dataset.helpId = item.id || `help-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
+      const lblInp = document.createElement('input');
+      lblInp.type = 'text';
+      lblInp.placeholder = 'Label (e.g., Admissions Advisor)';
+      lblInp.value = item.label || '';
+      lblInp.className = 'hd-label sm:col-span-4 px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[13px]';
+
+      const valInp = document.createElement('input');
+      valInp.type = 'text';
+      valInp.placeholder = 'Phone / Email / URL';
+      valInp.value = item.value || '';
+      valInp.className = 'hd-value sm:col-span-4 px-2.5 py-1.5 rounded bg-white border border-light-outline-variant font-mono text-[13px]';
+
+      const noteInp = document.createElement('input');
+      noteInp.type = 'text';
+      noteInp.placeholder = 'Note (optional)';
+      noteInp.value = item.note || '';
+      noteInp.className = 'hd-note sm:col-span-3 px-2.5 py-1.5 rounded bg-white border border-light-outline-variant text-[12px]';
+
+      const delBtn = el('button', 'sm:col-span-1 px-2.5 py-1.5 rounded bg-light-error-container text-light-on-error-container font-label text-[11px]', 'Remove');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', () => {
+        lastAdminEditAt = Date.now();
+        row.remove();
+      });
+
+      [lblInp, valInp, noteInp].forEach((inp) => inp.addEventListener('input', () => {
+        lastAdminEditAt = Date.now();
+      }));
+
+      row.append(lblInp, valInp, noteInp, delBtn);
+      listEl.appendChild(row);
+    }
+
+    function renderAdminHelpDeskEditor(helpDeskCfg) {
+      const desk = helpDeskCfg || { enabled: true, title: '', subtitle: '', items: [] };
+      setChk('cmsHelpDeskEnabled', desk.enabled !== false);
+      setVal('cmsHelpDeskTitle', desk.title ?? '');
+      setVal('cmsHelpDeskSubtitle', desk.subtitle ?? '');
+      const listEl = document.getElementById('cmsHelpDeskItemsList');
+      if (!listEl) return;
+      listEl.textContent = '';
+      for (const item of (Array.isArray(desk.items) ? desk.items : [])) {
+        appendAdminHelpDeskRow(item);
+      }
+    }
+
+    function collectAdminHelpDeskPayload() {
+      const rows = Array.from(document.querySelectorAll('#cmsHelpDeskItemsList .help-desk-item-row'));
+      const items = rows.map((row, idx) => ({
+        id: row.dataset.helpId || `help-${idx + 1}`,
+        label: (row.querySelector('.hd-label')?.value || '').trim(),
+        value: (row.querySelector('.hd-value')?.value || '').trim(),
+        note: (row.querySelector('.hd-note')?.value || '').trim()
+      })).filter((it) => it.label || it.value);
+      return {
+        enabled: getChk('cmsHelpDeskEnabled'),
+        title: getVal('cmsHelpDeskTitle').trim(),
+        subtitle: getVal('cmsHelpDeskSubtitle').trim(),
+        items
+      };
+    }
+
+    document.getElementById('cmsAddHelpItemBtn')?.addEventListener('click', () => {
+      lastAdminEditAt = Date.now();
+      appendAdminHelpDeskRow({ label: '', value: '', note: '' });
+    });
+
     document.getElementById('saveSiteConfigBtn')?.addEventListener('click', async () => {
       try {
         const out = await window.TGIApi.adminUpdateSiteConfig({
@@ -5495,7 +5889,8 @@
           catalogue_title: getVal('cmsCatalogueTitle') || state?.site_config?.catalogue_title,
           catalogue_subtitle: getVal('cmsCatalogueSubtitle') || state?.site_config?.catalogue_subtitle,
           footer_about_text: getVal('cmsFooterAbout') || state?.site_config?.footer_about_text,
-          footer_copyright_text: getVal('cmsFooterCopyright') || state?.site_config?.footer_copyright_text
+          footer_copyright_text: getVal('cmsFooterCopyright') || state?.site_config?.footer_copyright_text,
+          admission_help_desk: collectAdminHelpDeskPayload()
         });
         adminToast(out.message);
         await loadOverview();

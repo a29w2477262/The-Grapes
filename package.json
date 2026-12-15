@@ -17,6 +17,7 @@
   "dependencies": {
     "@google/genai": "^2.4.0",
     "adm-zip": "^0.6.1",
+    "country-state-city": "^3.2.1",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "mysql2": "^3.26.6",

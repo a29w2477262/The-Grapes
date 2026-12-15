@@ -122,28 +122,74 @@
     const capEl = section.querySelector('[data-i18n="heroCaption"]');
     const imgEl = section.querySelector('img');
 
-    if (badgeEl) badgeEl.textContent = (lang === 'ur' && slide.badge_text_ur) ? slide.badge_text_ur : (slide.badge_text || badgeEl.textContent);
-    if (titleEl) titleEl.textContent = (lang === 'ur' && slide.title_ur) ? slide.title_ur : (slide.title || titleEl.textContent);
-    if (subEl) subEl.textContent = (lang === 'ur' && slide.subtitle_ur) ? slide.subtitle_ur : (slide.subtitle || subEl.textContent);
-    if (capEl && slide.caption_text) capEl.textContent = slide.caption_text;
+    const badgeVal = (lang === 'ur' && slide.badge_text_ur) ? slide.badge_text_ur : (slide.badge_text || '');
+    if (badgeEl) {
+      const badgeWrap = badgeEl.parentElement;
+      if (String(badgeVal).trim()) {
+        badgeEl.textContent = badgeVal;
+        badgeWrap?.classList.remove('hidden');
+      } else {
+        badgeEl.textContent = '';
+        badgeWrap?.classList.add('hidden');
+      }
+    }
+    const titleVal = (lang === 'ur' && slide.title_ur) ? slide.title_ur : (slide.title || '');
+    if (titleEl) {
+      titleEl.textContent = titleVal;
+      titleEl.classList.toggle('hidden', !String(titleVal).trim());
+    }
+    const subVal = (lang === 'ur' && slide.subtitle_ur) ? slide.subtitle_ur : (slide.subtitle || '');
+    if (subEl) {
+      subEl.textContent = subVal;
+      subEl.classList.toggle('hidden', !String(subVal).trim());
+    }
+    if (capEl) {
+      const capVal = String(slide.caption_text || '').trim();
+      if (capVal) {
+        capEl.textContent = capVal;
+        capEl.classList.remove('hidden');
+      } else if (slide.caption_text === '') {
+        capEl.textContent = '';
+        capEl.classList.add('hidden');
+      }
+    }
 
     if (cta1) {
-      cta1.textContent = (lang === 'ur' && slide.primary_cta_label_ur) ? slide.primary_cta_label_ur : (slide.primary_cta_label || cta1.textContent);
+      const l1 = (lang === 'ur' && slide.primary_cta_label_ur) ? slide.primary_cta_label_ur : (slide.primary_cta_label || '');
       const a1 = cta1.closest('a');
       const u1 = safeUrl(slide.primary_cta_url);
-      if (a1 && u1) a1.setAttribute('href', u1);
+      if (String(l1).trim()) {
+        cta1.textContent = l1;
+        a1?.classList.remove('hidden');
+        if (a1 && u1) a1.setAttribute('href', u1);
+      } else {
+        a1?.classList.add('hidden');
+      }
     }
     if (cta2) {
-      cta2.textContent = (lang === 'ur' && slide.secondary_cta_label_ur) ? slide.secondary_cta_label_ur : (slide.secondary_cta_label || cta2.textContent);
+      const l2 = (lang === 'ur' && slide.secondary_cta_label_ur) ? slide.secondary_cta_label_ur : (slide.secondary_cta_label || '');
       const a2 = cta2.closest('a');
       const u2 = safeUrl(slide.secondary_cta_url);
-      if (a2 && u2) a2.setAttribute('href', u2);
+      if (String(l2).trim()) {
+        cta2.textContent = l2;
+        a2?.classList.remove('hidden');
+        if (a2 && u2) a2.setAttribute('href', u2);
+      } else {
+        a2?.classList.add('hidden');
+      }
     }
 
-    const mediaUrl = safeUrl(isMobilePage ? (slide.mobile_media_url || slide.desktop_media_url) : (slide.desktop_media_url || slide.mobile_media_url));
-    if (imgEl && mediaUrl) {
-      imgEl.src = mediaUrl;
-      imgEl.alt = slide.title || 'The Grapes Institute';
+    const rawMedia = isMobilePage ? (slide.mobile_media_url || slide.desktop_media_url) : (slide.desktop_media_url || slide.mobile_media_url);
+    const mediaUrl = safeUrl(rawMedia);
+    if (imgEl) {
+      if (mediaUrl) {
+        imgEl.src = mediaUrl;
+        imgEl.alt = slide.title || 'The Grapes Institute';
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+      }
     }
 
     // Slide controls bar (render once if multiple slides)
@@ -325,8 +371,19 @@
       const top = el('div', 'flex flex-col gap-1.5');
       const head = el('div', 'flex flex-wrap items-start justify-between gap-2');
       const titleBox = el('div');
-      titleBox.appendChild(el('h3', 'font-title text-title-md text-light-on-surface', j.title));
-      titleBox.appendChild(el('div', 'text-[12px] text-light-secondary font-semibold', `${j.company} • ${j.location} (${j.work_mode || 'HYBRID'})`));
+      const jobTitleEl = el('h3', 'font-title text-title-md text-light-on-surface cursor-pointer hover:text-light-primary hover:underline', j.title);
+      jobTitleEl.setAttribute('role', 'button');
+      jobTitleEl.setAttribute('tabindex', '0');
+      jobTitleEl.addEventListener('click', () => openJobApplyModal(j, onApplied));
+      jobTitleEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openJobApplyModal(j, onApplied);
+        }
+      });
+      titleBox.appendChild(jobTitleEl);
+      const jobMeta = [j.company, j.location].filter(Boolean).join(' • ') + (j.work_mode ? ` (${j.work_mode})` : '');
+      if (jobMeta.trim()) titleBox.appendChild(el('div', 'text-[12px] text-light-secondary font-semibold', jobMeta));
       head.appendChild(titleBox);
 
       const ev = j.eligibility_evaluation || {};
@@ -338,7 +395,9 @@
       head.appendChild(el('span', `px-2 py-0.5 rounded-full text-[11px] font-label ${badgeCls}`, ev.status || 'OPEN'));
       top.appendChild(head);
 
-      top.appendChild(el('p', 'text-body-md text-light-on-surface-variant', j.description || ''));
+      if (String(j.description || '').trim()) {
+        top.appendChild(el('p', 'text-body-md text-light-on-surface-variant', j.description));
+      }
       const elig = j.eligibility || {};
       const metaBits = [];
       if (j.salary_pkr) metaBits.push(`Compensation: ${j.salary_pkr}`);

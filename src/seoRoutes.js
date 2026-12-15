@@ -206,7 +206,7 @@ function buildBusinessProfile(req) {
       addressRegion: 'Punjab',
       addressCountry: 'PK'
     },
-    areaServed: ['Mian Channu', 'Khanewal', 'Punjab', 'Pakistan', 'Global Online'],
+    areaServed: ['Worldwide', 'Global Online', 'Pakistan', 'Punjab', 'Mian Channu'],
     availableLanguage: ['English', 'Urdu'],
     contactPoint: [
       { '@type': 'ContactPoint', telephone: cfg.topbar_phone_primary, contactType: 'admissions' },
@@ -249,7 +249,7 @@ router.get('/manifest.webmanifest', (_req, res) => {
   res.type('application/manifest+json; charset=utf-8').json({
     name: 'The Grapes Institute of IT & E-Commerce',
     short_name: 'The Grapes Institute',
-    description: 'Practical IT, E-Commerce & Software Training in Mian Channu (Online & Physical Batches).',
+    description: 'Practical IT, E-Commerce & Software Training Worldwide (Online & Campus Batches).',
     start_url: '/home/Home.html',
     display: 'standalone',
     background_color: '#FAF9F6',

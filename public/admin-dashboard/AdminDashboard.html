@@ -487,6 +487,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <input id="cmsFooterCopyright" type="text" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
             </label>
           </div>
+          <!-- Admission Help Desk ("Need Help with Admission?") Customizer -->
+          <div class="mt-2 pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Signup Page Help Desk (&ldquo;Need Help with Admission?&rdquo;)</h3>
+                <p class="text-[12px] text-light-on-surface-variant">Fully edit, add, reorder, or remove support contacts shown on desktop &amp; mobile admission pages.</p>
+              </div>
+              <label class="inline-flex items-center gap-2 font-label text-label-sm cursor-pointer">
+                <input id="cmsHelpDeskEnabled" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+                <span>Show Help Desk on Signup Pages</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Desk Heading</span>
+                <input id="cmsHelpDeskTitle" type="text" placeholder="Need Help with Admission?" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm">Desk Subtitle / Instructions</span>
+                <input id="cmsHelpDeskSubtitle" type="text" placeholder="Contact our global admissions support desk:" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface">Help Desk Contact Lines</span>
+              <button id="cmsAddHelpItemBtn" type="button" class="px-3 py-1.5 rounded bg-light-secondary text-white font-label text-label-sm">+ Add Contact Line</button>
+            </div>
+            <div id="cmsHelpDeskItemsList" class="flex flex-col gap-2"></div>
+          </div>
+
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <button id="saveSiteConfigBtn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Publish Site &amp; Top Bar Changes</button>
             <a href="../home/Home.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Preview Public Home ↗</a>
@@ -1152,7 +1181,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <select id="newJobCourseId" class="px-3 py-2 rounded border border-light-outline-variant text-body-md"></select>
             <input id="newJobTitle" type="text" required placeholder="Job Title (e.g., Junior Amazon VA)" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
             <input id="newJobCompany" type="text" required placeholder="Company / Agency Name" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
-            <input id="newJobLocation" type="text" value="Remote / Mian Channu" placeholder="Location" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
+            <input id="newJobLocation" type="text" placeholder="e.g., Worldwide Remote / Hybrid" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
             <select id="newJobType" class="px-3 py-2 rounded border border-light-outline-variant text-body-md">
               <option value="Full-Time">Full-Time</option>
               <option value="Part-Time">Part-Time</option>

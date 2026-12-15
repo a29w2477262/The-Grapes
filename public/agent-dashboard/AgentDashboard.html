@@ -180,6 +180,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
           <span>Target &amp; Network</span>
         </button>
+        <button type="button" data-agent-tab="commissions" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span>Course Commissions</span>
+        </button>
         <button type="button" data-agent-tab="banking" class="agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
           <span>Banking &amp; Payouts</span>
@@ -240,10 +244,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
-            <div class="font-label text-label-sm text-light-on-surface-variant">First-Month Fee Commission</div>
-            <div id="agtCommissionPct" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">—</div>
-            <div id="agtPerAdmBonusText" class="text-[12px] text-success font-medium mt-0.5">Per approved referred student</div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-1">
+            <div>
+              <div class="font-label text-label-sm text-light-on-surface-variant">First-Month Fee Commission</div>
+              <div id="agtCommissionPct" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">—</div>
+              <div id="agtPerAdmBonusText" class="text-[12px] text-success font-medium mt-0.5">Per approved referred student</div>
+            </div>
+            <button id="agtOpenCommissionsTabBtn" type="button" class="self-start mt-1 text-label-sm font-label text-light-primary underline hover:opacity-80">View Course Package Commissions →</button>
           </div>
           <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
             <div class="font-label text-label-sm text-light-on-surface-variant">Monthly Salary Eligibility</div>
@@ -375,6 +382,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="agtCourseCatalogueMount" class="flex flex-col gap-gutter-md"></div>
       <div id="packAgentFinanceMount" class="flex flex-col gap-gutter-md"></div>
       </div>
+
+      <!-- Tab: Course Package Commissions (Agent-Exclusive Earning Schedule) -->
+      <section id="agent-panel-commissions" class="agent-panel hidden flex-col gap-gutter-lg">
+        <div id="agtCourseCommissionsMount" class="flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg text-body-md text-light-on-surface-variant">Loading course package commission schedule...</div>
+        </div>
+      </section>
 
       <!-- Tab 2: Banking & Payout Information -->
       <section id="agent-panel-banking" class="agent-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex-col gap-gutter-md">
@@ -522,16 +536,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    document.querySelectorAll(".agent-nav").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-agent-tab");
-        document.querySelectorAll(".agent-nav").forEach(b => {
-          b.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start";
-        });
-        btn.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start";
-        document.querySelectorAll(".agent-panel").forEach(p => p.classList.add("hidden"));
-        document.getElementById("agent-panel-" + target).classList.remove("hidden");
+    function activateAgentTab(target) {
+      const btn = document.querySelector('.agent-nav[data-agent-tab="' + target + '"]');
+      const panel = document.getElementById("agent-panel-" + target);
+      if (!btn || !panel) return;
+      document.querySelectorAll(".agent-nav").forEach(b => {
+        b.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-start";
       });
+      btn.className = "agent-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-start";
+      document.querySelectorAll(".agent-panel").forEach(p => p.classList.add("hidden"));
+      panel.classList.remove("hidden");
+    }
+    document.querySelectorAll(".agent-nav").forEach(btn => {
+      btn.addEventListener("click", () => activateAgentTab(btn.getAttribute("data-agent-tab")));
     });
+    document.getElementById("agtOpenCommissionsTabBtn")?.addEventListener("click", () => activateAgentTab("commissions"));
+    const initTab = new URLSearchParams(window.location.search).get("tab");
+    if (initTab) activateAgentTab(initTab);
   </script>
 </body></html>

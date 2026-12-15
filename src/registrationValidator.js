@@ -76,8 +76,8 @@ export function validateRegistrationRequest(req, body = {}) {
   const whatsapp = sanitizeText(body?.whatsapp, 32) || phone;
   const address = sanitizeText(body?.address, 255);
   const city = sanitizeText(body?.city, 80);
-  const province = sanitizeText(body?.province, 80) || 'Punjab';
-  const country = sanitizeText(body?.country, 80) || 'Pakistan';
+  const province = sanitizeText(body?.province, 80);
+  const country = sanitizeText(body?.country, 80);
   const password = typeof body?.password === 'string' ? body.password : '';
   const confirmPassword = body?.confirm_password !== undefined ? String(body.confirm_password) : null;
   const docType = body?.doc_type === 'BAY_FORM' ? 'BAY_FORM' : 'CNIC';
@@ -112,8 +112,14 @@ export function validateRegistrationRequest(req, body = {}) {
   if (!address || address.length < 4) {
     fieldErrors.address = 'Street / Home address is required.';
   }
+  if (!country || country.length < 2) {
+    fieldErrors.country = 'Please select or enter your country.';
+  }
+  if (!province || province.length < 1) {
+    fieldErrors.province = 'Please select or enter your state / province.';
+  }
   if (!city || city.length < 2) {
-    fieldErrors.city = 'City name is required.';
+    fieldErrors.city = 'Please select or enter your city.';
   }
   if (!password || password.length < 6 || password.length > 128) {
     fieldErrors.password = 'Password must be between 6 and 128 characters.';

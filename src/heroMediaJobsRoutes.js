@@ -1282,7 +1282,7 @@ router.post('/admin/jobs', verifySameOriginMutation, requireAdminPermission('job
     course_id: b.course_id ? Number(b.course_id) : null,
     title,
     company: sanitizeText(b.company || emp?.name || '', 160),
-    location: sanitizeText(b.location || 'Remote / Mian Channu', 120),
+    location: sanitizeText(b.location || '', 120),
     work_mode: ['REMOTE', 'ONSITE', 'HYBRID'].includes(String(b.work_mode || 'HYBRID').toUpperCase()) ? String(b.work_mode || 'HYBRID').toUpperCase() : 'HYBRID',
     job_type: sanitizeText(b.job_type || 'Full-Time', 80),
     salary_pkr: sanitizeText(b.salary_pkr || '', 80),

@@ -1202,7 +1202,7 @@ router.post('/admin/leads/:id/restore', requireAdminPermission('crm', 'restore')
 
 router.post('/admin/partners', requireAdminPermission('agents', 'create'), (req, res) => {
   const name = sanitizeText(req.body?.name, 160);
-  const city = sanitizeText(req.body?.city, 80) || 'Mian Channu';
+  const city = sanitizeText(req.body?.city, 80);
   const contactName = sanitizeText(req.body?.contact_name, 120);
   const phone = sanitizeText(req.body?.phone, 32);
   const promoCode = sanitizeText(req.body?.promo_code, 40).toUpperCase().replace(/[^A-Z0-9_-]/g, '');

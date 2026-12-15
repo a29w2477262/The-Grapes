@@ -18,27 +18,48 @@
 
   function normalizeCourse(raw) {
     if (!raw || typeof raw !== 'object') return null;
+    const cleanStr = (v) => (typeof v === 'string' ? v.trim() : '');
+    const cleanArr = (arr) => (Array.isArray(arr) ? arr.map((x) => String(x || '').trim()).filter(Boolean) : []);
     return {
       id: raw.id,
-      slug: raw.slug || '',
-      title: raw.title || raw.name || 'Course',
-      title_ur: raw.title_ur || '',
-      category: raw.category || raw.cat || 'it',
-      category_label: raw.category_label || raw.label || 'Program',
-      thumbnail_url: raw.thumbnail_url || raw.thumb || '',
-      description: raw.description || raw.desc || '',
-      description_ur: raw.description_ur || '',
-      target_audience: raw.target_audience || '',
-      target_audience_ur: raw.target_audience_ur || '',
-      benefits: Array.isArray(raw.benefits) ? raw.benefits : [],
-      benefits_ur: Array.isArray(raw.benefits_ur) ? raw.benefits_ur : [],
+      slug: cleanStr(raw.slug),
+      title: cleanStr(raw.title || raw.name) || 'Course',
+      title_ur: cleanStr(raw.title_ur),
+      category: cleanStr(raw.category || raw.cat) || 'it',
+      category_label: cleanStr(raw.category_label || raw.label),
+      thumbnail_url: cleanStr(raw.thumbnail_url || raw.thumb),
+      description: cleanStr(raw.description || raw.desc),
+      description_ur: cleanStr(raw.description_ur),
+      target_audience: cleanStr(raw.target_audience),
+      target_audience_ur: cleanStr(raw.target_audience_ur),
+      benefits: cleanArr(raw.benefits),
+      benefits_ur: cleanArr(raw.benefits_ur),
       rating: Number(raw.rating || 4.8),
       review_count: Number(raw.review_count ?? raw.reviews ?? 0),
       show_stars: raw.show_stars,
-      feature_video_url: typeof raw.feature_video_url === 'string' ? raw.feature_video_url.trim() : '',
-      policy_video_url: typeof raw.policy_video_url === 'string' ? raw.policy_video_url.trim() : '',
+      feature_video_url: cleanStr(raw.feature_video_url),
+      policy_video_url: cleanStr(raw.policy_video_url),
       packages: Array.isArray(raw.packages) ? raw.packages : []
     };
+  }
+
+  function makeClickable(node, onActivate, label) {
+    if (!node || typeof onActivate !== 'function') return node;
+    node.classList.add('cursor-pointer');
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    if (label) node.setAttribute('aria-label', label);
+    node.addEventListener('click', (e) => {
+      e.preventDefault();
+      onActivate();
+    });
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onActivate();
+      }
+    });
+    return node;
   }
 
   function trCourse(c, field) {
@@ -151,9 +172,14 @@
     const fvParsed = parseVideoSource(course?.feature_video_url || '');
     const pvParsed = parseVideoSource(course?.policy_video_url || '');
 
+    // Hide video section cleanly for this course if neither video has been uploaded
+    if (!fvParsed && !pvParsed) {
+      return null;
+    }
+
     let activeKind = opts.initialKind === 'policy'
-      ? (pvParsed || !fvParsed ? 'policy' : 'feature')
-      : (fvParsed || !pvParsed ? 'feature' : 'policy');
+      ? (pvParsed ? 'policy' : 'feature')
+      : (fvParsed ? 'feature' : 'policy');
     let playerMounted = Boolean(opts.autoplay);
 
     const card = el(
@@ -173,7 +199,7 @@
     const headingTxt = el(
       'span',
       '',
-      ur ? 'کورس فیچرز اور پالیسیز ویڈیو' : 'Course Features & Policies Video'
+      ur ? 'کورس ویڈیو بریفنگ' : (fvParsed && pvParsed ? 'Course Features & Policies Video' : (fvParsed ? 'Course Features Video' : 'Course Policies Video'))
     );
     heading.append(playLeadIcon, headingTxt);
     const sub = el(
@@ -186,8 +212,10 @@
     const tabRow = el('div', 'flex flex-wrap items-center gap-1.5');
     const featBtn = el('button', '');
     featBtn.type = 'button';
+    if (!fvParsed) featBtn.classList.add('hidden');
     const polBtn = el('button', '');
     polBtn.type = 'button';
+    if (!pvParsed) polBtn.classList.add('hidden');
     tabRow.append(featBtn, polBtn);
 
     header.append(titleWrap, tabRow);
@@ -200,63 +228,26 @@
     );
 
     const renderStage = (shouldAutoplay) => {
-      featBtn.className = activeKind === 'feature'
-        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] whitespace-nowrap'
-        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-on-surface font-label text-[11px] whitespace-nowrap hover:bg-light-surface-container';
-      featBtn.textContent = (ur ? 'فیچرز ویڈیو' : 'Features Video') + (fvParsed ? ' ✓' : '');
+      if (fvParsed) {
+        featBtn.className = activeKind === 'feature'
+          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] whitespace-nowrap'
+          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-on-surface font-label text-[11px] whitespace-nowrap hover:bg-light-surface-container';
+        featBtn.textContent = (ur ? 'فیچرز ویڈیو' : 'Features Video') + ' ✓';
+      } else {
+        featBtn.className = 'hidden';
+      }
 
-      polBtn.className = activeKind === 'policy'
-        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap'
-        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-on-surface font-label text-[11px] whitespace-nowrap hover:bg-light-surface-container';
-      polBtn.textContent = (ur ? 'پالیسیز ویڈیو' : 'Policies Video') + (pvParsed ? ' ✓' : '');
+      if (pvParsed) {
+        polBtn.className = activeKind === 'policy'
+          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap'
+          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-on-surface font-label text-[11px] whitespace-nowrap hover:bg-light-surface-container';
+        polBtn.textContent = (ur ? 'پالیسیز ویڈیو' : 'Policies Video') + ' ✓';
+      } else {
+        polBtn.className = 'hidden';
+      }
 
       const selectedSource = activeKind === 'policy' ? pvParsed : fvParsed;
-      if (!selectedSource) {
-        stage.textContent = '';
-        const emptyWrap = el('div', 'p-4 text-center flex flex-col items-center justify-center gap-2 max-w-md');
-        const emptyIcon = el('span', 'material-symbols-outlined text-[32px] text-light-on-surface-variant', 'videocam_off');
-        emptyIcon.setAttribute('aria-hidden', 'true');
-        const emptyTitle = el(
-          'div',
-          'font-title text-[14px] text-light-on-surface',
-          activeKind === 'policy'
-            ? (ur ? 'اس کورس کی پالیسی ویڈیو ابھی اپلوڈ نہیں ہوئی' : 'No Policy Video Uploaded Yet')
-            : (ur ? 'اس کورس کی فیچر ویڈیو ابھی اپلوڈ نہیں ہوئی' : 'No Feature Video Uploaded Yet')
-        );
-        const emptyDesc = el(
-          'p',
-          'text-[12px] text-light-on-surface-variant',
-          ur
-            ? 'ایڈمن کی جانب سے ویڈیو اپلوڈ ہوتے ہی یہاں پلے بٹن دستیاب ہوگا۔ انسٹی ٹیوٹ پالیسیاں پالیسی سینٹر میں پڑھیں۔'
-            : 'Once Admin uploads this course video, it plays right here. You can also review full institute policies anytime.'
-        );
-        const actions = el('div', 'flex flex-wrap items-center justify-center gap-2 pt-1');
-        if (activeKind === 'feature' && pvParsed) {
-          const swBtn = el('button', 'px-3 py-1 rounded bg-light-secondary text-white font-label text-[11px]', ur ? 'پالیسیز ویڈیو چلائیں' : 'Play Policies Video');
-          swBtn.type = 'button';
-          swBtn.addEventListener('click', () => {
-            activeKind = 'policy';
-            playerMounted = true;
-            renderStage(true);
-          });
-          actions.appendChild(swBtn);
-        } else if (activeKind === 'policy' && fvParsed) {
-          const swBtn = el('button', 'px-3 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px]', ur ? 'فیچرز ویڈیو چلائیں' : 'Play Features Video');
-          swBtn.type = 'button';
-          swBtn.addEventListener('click', () => {
-            activeKind = 'feature';
-            playerMounted = true;
-            renderStage(true);
-          });
-          actions.appendChild(swBtn);
-        }
-        const polLink = el('a', 'px-3 py-1 rounded border border-light-outline-variant bg-white text-light-primary font-label text-[11px] hover:underline', ur ? 'پالیسی سینٹر دیکھیں' : 'Open Policies Centre');
-        polLink.href = '../legal/PoliciesCentre.html';
-        actions.appendChild(polLink);
-        emptyWrap.append(emptyIcon, emptyTitle, emptyDesc, actions);
-        stage.appendChild(emptyWrap);
-        return;
-      }
+      if (!selectedSource) return;
 
       if (playerMounted || shouldAutoplay) {
         mountMediaIntoStage(stage, selectedSource, course.thumbnail_url, Boolean(shouldAutoplay));
@@ -314,18 +305,15 @@
 
     card.append(header, stage);
 
-    // Compact footer linking key info + Policies Centre
+    // Compact footer linking target audience (only if filled) + Policies Centre
+    const audTxt = String(trCourse(course, 'target_audience') || course.target_audience || '').trim();
     const footRow = el('div', 'flex flex-wrap items-center justify-between gap-2 text-[11px] text-light-on-surface-variant');
-    const infoLeft = el(
-      'span',
-      '',
-      course.target_audience
-        ? `${trCourse(course, 'target_audience') || course.target_audience}`
-        : (ur ? 'کورس کے فوائد اور داخلے کی پالیسیاں' : 'Course overview, features & admission rules')
-    );
-    const polFootLink = el('a', 'text-light-primary font-label hover:underline whitespace-nowrap', ur ? 'پالیسیز سینٹر (POL-01..10)' : 'Institute Policies (POL-01..10)');
+    if (audTxt) {
+      footRow.appendChild(el('span', '', audTxt));
+    }
+    const polFootLink = el('a', 'text-light-primary font-label hover:underline whitespace-nowrap ms-auto', ur ? 'پالیسیز سینٹر (POL-01..10)' : 'Institute Policies (POL-01..10)');
     polFootLink.href = '../legal/PoliciesCentre.html';
-    footRow.append(infoLeft, polFootLink);
+    footRow.appendChild(polFootLink);
     card.appendChild(footRow);
 
     renderStage(Boolean(opts.autoplay));
@@ -383,13 +371,16 @@
         initialKind: preferredKind || (course.feature_video_url ? 'feature' : 'policy'),
         autoplay: hasAnyVideo(course)
       });
-      dialog.appendChild(playerCard);
+      if (playerCard) dialog.appendChild(playerCard);
 
-      const desc = el('p', 'text-body-md text-light-on-surface-variant', trCourse(course, 'description') || course.description);
-      dialog.appendChild(desc);
+      const descTxt = String(trCourse(course, 'description') || course.description || '').trim();
+      if (descTxt) {
+        dialog.appendChild(el('p', 'text-body-md text-light-on-surface-variant', descTxt));
+      }
 
-      const benefits = trCourse(course, 'benefits');
-      if (Array.isArray(benefits) && benefits.length) {
+      const rawBenefits = trCourse(course, 'benefits');
+      const benefits = Array.isArray(rawBenefits) ? rawBenefits.map((x) => String(x || '').trim()).filter(Boolean) : [];
+      if (benefits.length) {
         const benBox = el('div', 'p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5');
         benBox.appendChild(el('div', 'font-title text-title-md text-light-on-surface', ur ? 'کورس کے اہم فوائد' : 'Key Course Benefits'));
         const ul = el('ul', 'list-disc pl-5 text-body-md text-light-on-surface-variant flex flex-col gap-0.5');
@@ -463,7 +454,10 @@
         left.appendChild(img);
       }
       const txtWrap = el('div', 'min-w-0');
-      txtWrap.appendChild(el('div', 'font-label text-label-sm text-light-secondary uppercase', `${course.category_label} • ★ ${course.rating.toFixed(1)} (${course.review_count})`));
+      const catBits = [course.category_label, course.show_stars !== 0 ? `★ ${course.rating.toFixed(1)} (${course.review_count})` : ''].filter(Boolean);
+      if (catBits.length) {
+        txtWrap.appendChild(el('div', 'font-label text-label-sm text-light-secondary uppercase', catBits.join(' • ')));
+      }
       txtWrap.appendChild(el('h3', 'font-headline text-headline-md text-light-on-surface', trCourse(course, 'title') || course.title));
       left.appendChild(txtWrap);
 
@@ -481,35 +475,47 @@
       header.append(left, controls);
       dialog.appendChild(header);
 
-      dialog.appendChild(el('p', 'text-body-md text-light-on-surface-variant', trCourse(course, 'description') || course.description));
+      const descText = String(trCourse(course, 'description') || course.description || '').trim();
+      if (descText) {
+        dialog.appendChild(el('p', 'text-body-md text-light-on-surface-variant', descText));
+      }
 
-      // Embedded Video Player (Features + Policies)
-      dialog.appendChild(createInlineBriefingWidget(course, {
+      // Embedded Video Player (only shown when at least one video is uploaded for this course)
+      const videoWidget = createInlineBriefingWidget(course, {
         initialKind: course.feature_video_url ? 'feature' : 'policy'
-      }));
-
-      // Audience & Benefits
-      const infoGrid = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-3');
-      const audCard = el('div', 'p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant');
-      audCard.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'یہ کورس کن لوگوں کے لیے ہے؟' : 'Who This Course Is For'));
-      audCard.appendChild(el('p', 'text-body-md text-light-on-surface-variant mt-1', trCourse(course, 'target_audience') || 'Students, freelancers & professionals building career skills.'));
-
-      const benCard = el('div', 'p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant');
-      benCard.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'کورس کے فوائد' : 'Course Benefits'));
-      const benUl = el('ul', 'list-disc pl-5 text-body-md text-light-on-surface-variant mt-1 flex flex-col gap-0.5');
-      const bens = trCourse(course, 'benefits');
-      (Array.isArray(bens) && bens.length ? bens : ['Practical assignments & portfolio prep', 'Verified QR Certificate']).forEach((b) => {
-        benUl.appendChild(el('li', '', b));
       });
-      benCard.appendChild(benUl);
-      infoGrid.append(audCard, benCard);
-      dialog.appendChild(infoGrid);
+      if (videoWidget) {
+        dialog.appendChild(videoWidget);
+      }
+
+      // Audience & Benefits (hidden individually when empty for this course)
+      const audVal = String(trCourse(course, 'target_audience') || course.target_audience || '').trim();
+      const rawBens = trCourse(course, 'benefits');
+      const bensList = Array.isArray(rawBens) ? rawBens.map((x) => String(x || '').trim()).filter(Boolean) : [];
+      if (audVal || bensList.length) {
+        const infoGrid = el('div', `grid grid-cols-1 ${audVal && bensList.length ? 'md:grid-cols-2' : ''} gap-3`);
+        if (audVal) {
+          const audCard = el('div', 'p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant');
+          audCard.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'یہ کورس کن لوگوں کے لیے ہے؟' : 'Who This Course Is For'));
+          audCard.appendChild(el('p', 'text-body-md text-light-on-surface-variant mt-1', audVal));
+          infoGrid.appendChild(audCard);
+        }
+        if (bensList.length) {
+          const benCard = el('div', 'p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant');
+          benCard.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'کورس کے فوائد' : 'Course Benefits'));
+          const benUl = el('ul', 'list-disc pl-5 text-body-md text-light-on-surface-variant mt-1 flex flex-col gap-0.5');
+          bensList.forEach((b) => benUl.appendChild(el('li', '', b)));
+          benCard.appendChild(benUl);
+          infoGrid.appendChild(benCard);
+        }
+        dialog.appendChild(infoGrid);
+      }
 
       // Pricing Tiers
-      const pkgs = course.packages.length ? course.packages : [
-        { id: 1, tier_name: 'Standard Program', fee_pkr: 12000, duration_summary: '10 Weeks', description: 'Complete curriculum and assessments.', features: ['Core Lectures', 'Assignments', 'Certificate'], is_featured: 1 }
-      ];
-      dialog.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'دستیاب فیس پیکیجز' : 'Available Packages & Pricing Tiers'));
+      const pkgs = Array.isArray(course.packages) ? course.packages : [];
+      if (pkgs.length) {
+        dialog.appendChild(el('h4', 'font-title text-title-md text-light-on-surface', ur ? 'دستیاب فیس پیکیجز' : 'Available Packages & Pricing Tiers'));
+      }
       const copyToast = el('p', 'hidden text-[12px] text-success font-semibold');
       dialog.appendChild(copyToast);
 
@@ -524,22 +530,31 @@
             : 'p-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between gap-2.5'
         );
         const top = el('div', 'flex flex-col gap-1');
-        const tName = window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'tier_name') : p.tier_name;
-        const tDur = window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'duration_summary') : (p.duration_summary || '');
-        const tDesc = window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'description') : (p.description || '');
-        top.appendChild(el('h5', 'font-title text-title-md text-light-on-surface', tName));
+        const tName = (window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'tier_name') : p.tier_name) || p.tier_name || '';
+        const tDur = String((window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'duration_summary') : p.duration_summary) || '').trim();
+        const tDesc = String((window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'description') : p.description) || '').trim();
+        if (tName) top.appendChild(el('h5', 'font-title text-title-md text-light-on-surface', tName));
         top.appendChild(el('div', 'font-mono text-mono-md text-light-primary tabular-nums', `Rs. ${tierFee.toLocaleString()} PKR · ${crEq} Cr`));
         if (tDur) top.appendChild(el('div', 'text-[12px] text-light-on-surface-variant', tDur));
         if (tDesc) top.appendChild(el('p', 'text-[12px] text-light-on-surface-variant', tDesc));
 
         if (roleContext === 'AGENT') {
-          const commPkr = Math.round((tierFee * commPct) / 100);
-          const commCr = Math.round(commPkr / creditRate);
-          top.appendChild(el('div', 'text-[11px] font-mono text-success pt-0.5 tabular-nums', `Agent Est.: +${perAdmCredits} Cr + ${commCr} Cr (${commPct}% 1st-mo)`));
+          const ac = p.agent_commission;
+          const pct = ac ? Number(ac.commission_pct) : commPct;
+          const commPkr = ac ? Number(ac.fee_commission_pkr) : Math.round((tierFee * pct) / 100);
+          const commCr = ac ? Number(ac.fee_commission_credits) : Math.round(commPkr / creditRate);
+          const bonusCr = ac ? Number(ac.admission_bonus_credits) : perAdmCredits;
+          const totalCr = ac ? Number(ac.total_est_credits) : (bonusCr + commCr);
+          const totalPkr = ac ? Number(ac.total_est_pkr) : (totalCr * creditRate);
+          const commBox = el('div', 'mt-1 p-2 rounded bg-success-container text-on-success-container text-[11px] font-mono tabular-nums flex flex-col gap-0.5');
+          commBox.appendChild(el('div', 'font-bold', `Your Agent Earning: Rs. ${totalPkr.toLocaleString()} (${totalCr} Cr)`));
+          commBox.appendChild(el('div', '', `+${bonusCr} Cr Bonus + ${commCr} Cr (${pct}% 1st-mo fee)`));
+          top.appendChild(commBox);
         }
 
-        const feats = window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'features') : p.features;
-        if (Array.isArray(feats) && feats.length) {
+        const rawFeats = window.TGI_I18N ? window.TGI_I18N.translatePkgField(p, 'features') : p.features;
+        const feats = Array.isArray(rawFeats) ? rawFeats.map((x) => String(x || '').trim()).filter(Boolean) : [];
+        if (feats.length) {
           const ul = el('ul', 'mt-1 flex flex-col gap-0.5 text-[12px] text-light-on-surface');
           feats.forEach((f) => ul.appendChild(el('li', '', `✓ ${f}`)));
           top.appendChild(ul);
@@ -663,41 +678,72 @@
       }
       list.forEach((c) => {
         const card = el('article', 'rounded-md border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col justify-between gap-2.5');
+        const openCourseDetails = () => openCoursePackageViewer(c, roleContext, extraOpts);
         const top = el('div', 'flex items-start gap-2.5');
         if (c.thumbnail_url && /^(\/uploads\/|\/assets\/|https?:\/\/)/i.test(c.thumbnail_url)) {
           const img = document.createElement('img');
           img.src = c.thumbnail_url;
           img.alt = c.title;
-          img.className = 'w-16 h-12 rounded object-cover border border-light-outline-variant shrink-0 bg-white';
+          img.className = 'w-16 h-12 rounded object-cover border border-light-outline-variant shrink-0 bg-white hover:opacity-90 transition-opacity';
+          makeClickable(img, openCourseDetails, `View ${c.title} packages`);
           top.appendChild(img);
         }
         const meta = el('div', 'min-w-0 flex-1');
-        const minFee = c.packages.length ? Math.min(...c.packages.map((p) => Number(p.fee_pkr) || 0)) : 12000;
-        const crEq = Math.ceil(minFee / Math.max(1, Number(extraOpts?.creditRatePkr || 10)));
-        meta.appendChild(el('div', 'text-[11px] font-label text-light-secondary truncate', `${c.category_label} · From Rs. ${minFee.toLocaleString()} (${crEq} Cr)`));
-        meta.appendChild(el('div', 'font-title text-[14px] text-light-on-surface leading-snug', trCourse(c, 'title') || c.title));
+        const hasPkgs = Array.isArray(c.packages) && c.packages.length > 0;
+        const minFee = hasPkgs ? Math.min(...c.packages.map((p) => Number(p.fee_pkr) || 0)) : 0;
+        const crEq = minFee > 0 ? Math.ceil(minFee / Math.max(1, Number(extraOpts?.creditRatePkr || 10))) : 0;
+        const catParts = [c.category_label, hasPkgs ? `From Rs. ${minFee.toLocaleString()} (${crEq} Cr)` : ''].filter(Boolean);
+        if (catParts.length) {
+          meta.appendChild(el('div', 'text-[11px] font-label text-light-secondary truncate', catParts.join(' · ')));
+        }
+        const titleNode = el('div', 'font-title text-[14px] text-light-on-surface leading-snug hover:text-light-primary hover:underline', trCourse(c, 'title') || c.title);
+        makeClickable(titleNode, openCourseDetails, `View ${c.title} packages`);
+        meta.appendChild(titleNode);
+
+        if (roleContext === 'AGENT' && hasPkgs) {
+          const earnings = c.packages.map((p) => {
+            if (p.agent_commission) return Number(p.agent_commission.total_est_pkr || 0);
+            const fee = Number(p.fee_pkr || 0);
+            const pct = Number(extraOpts?.firstMonthPct || 10);
+            const bonusCr = Number(extraOpts?.perAdmissionCredits || 50);
+            const rate = Math.max(1, Number(extraOpts?.creditRatePkr || 10));
+            return Math.round((fee * pct) / 100) + (bonusCr * rate);
+          });
+          const minEarn = Math.min(...earnings);
+          const maxEarn = Math.max(...earnings);
+          meta.appendChild(el(
+            'div',
+            'text-[11px] font-mono text-success font-semibold mt-0.5 tabular-nums',
+            minEarn === maxEarn
+              ? `Earn Rs. ${minEarn.toLocaleString()} / admission`
+              : `Earn Rs. ${minEarn.toLocaleString()}–${maxEarn.toLocaleString()} / admission`
+          ));
+        }
 
         const fv = Boolean(parseVideoSource(c.feature_video_url));
         const pv = Boolean(parseVideoSource(c.policy_video_url));
-        const vidLine = fv || pv
-          ? [fv ? 'Features Video' : '', pv ? 'Policies Video' : ''].filter(Boolean).join(' · ')
-          : (ur ? 'ویڈیو ابھی اپلوڈ نہیں ہوئی' : 'No video uploaded yet');
-        meta.appendChild(el('div', `text-[11px] mt-0.5 ${(fv || pv) ? 'text-success font-medium' : 'text-light-on-surface-variant'}`, vidLine));
+        if (fv || pv) {
+          const vidLine = [fv ? 'Features Video' : '', pv ? 'Policies Video' : ''].filter(Boolean).join(' · ');
+          meta.appendChild(el('div', 'text-[11px] mt-0.5 text-success font-medium', vidLine));
+        }
         top.appendChild(meta);
 
         const actions = el('div', 'flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-light-outline-variant');
-        const playBtn = el('button', 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap hover:opacity-95');
-        playBtn.type = 'button';
-        const pIcon = el('span', 'material-symbols-outlined text-[15px]', 'play_circle');
-        pIcon.setAttribute('aria-hidden', 'true');
-        playBtn.append(pIcon, el('span', '', ur ? 'ویڈیو چلائیں' : 'Play Video'));
-        playBtn.addEventListener('click', () => openCourseVideoModal(c, fv ? 'feature' : 'policy'));
+        if (fv || pv) {
+          const playBtn = el('button', 'inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px] whitespace-nowrap hover:opacity-95');
+          playBtn.type = 'button';
+          const pIcon = el('span', 'material-symbols-outlined text-[15px]', 'play_circle');
+          pIcon.setAttribute('aria-hidden', 'true');
+          playBtn.append(pIcon, el('span', '', ur ? 'ویڈیو چلائیں' : 'Play Video'));
+          playBtn.addEventListener('click', () => openCourseVideoModal(c, fv ? 'feature' : 'policy'));
+          actions.appendChild(playBtn);
+        }
 
-        const pkgBtn = el('button', 'px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-primary font-label text-[11px] whitespace-nowrap hover:bg-light-primary hover:text-white', ur ? 'پیکیجز دیکھیں' : 'View Packages');
+        const pkgBtn = el('button', 'px-2.5 py-1 rounded bg-white border border-light-outline-variant text-light-primary font-label text-[11px] whitespace-nowrap hover:bg-light-primary hover:text-white ms-auto', ur ? 'پیکیجز دیکھیں' : 'View Packages');
         pkgBtn.type = 'button';
-        pkgBtn.addEventListener('click', () => openCoursePackageViewer(c, roleContext, extraOpts));
+        pkgBtn.addEventListener('click', openCourseDetails);
 
-        actions.append(playBtn, pkgBtn);
+        actions.appendChild(pkgBtn);
         card.append(top, actions);
         grid.appendChild(card);
       });

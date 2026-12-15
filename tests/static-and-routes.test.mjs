@@ -271,4 +271,160 @@ describe('Static Asset Versioning, Security Headers, Health & TGIApi Contracts',
       body: JSON.stringify({ topbar_notice_text: prevNotice })
     });
   });
+
+  test('Global geo endpoints return world countries, states, and cities without local area locks', async () => {
+    const cRes = await fetch(`${baseUrl}/api/v1/geo/countries`);
+    assert.equal(cRes.status, 200);
+    const cJson = await cRes.json();
+    assert.ok(Array.isArray(cJson.data?.countries) && cJson.data.countries.length >= 200, 'Expected full world countries list');
+
+    const sRes = await fetch(`${baseUrl}/api/v1/geo/states?country=US`);
+    assert.equal(sRes.status, 200);
+    const sJson = await sRes.json();
+    assert.ok(Array.isArray(sJson.data?.states) && sJson.data.states.some((s) => s.isoCode === 'CA' || s.name === 'California'));
+
+    const cityRes = await fetch(`${baseUrl}/api/v1/geo/cities?country=US&state=CA`);
+    assert.equal(cityRes.status, 200);
+    const cityJson = await cityRes.json();
+    assert.ok(Array.isArray(cityJson.data?.cities) && cityJson.data.cities.length > 10);
+  });
+
+  test('Admissions signup pages omit default location values and promo credit usage, and registration rejects missing location', async () => {
+    for (const pg of [
+      '/admissions-registration/AdmissionsRegistration.html',
+      '/admissions-registration-mobile/AdmissionsRegistrationMobile.html'
+    ]) {
+      const res = await fetch(`${baseUrl}${pg}`);
+      assert.equal(res.status, 200);
+      const html = await res.text();
+      assert.match(html, /tgi-world-geo\.js/, `Expected tgi-world-geo.js on ${pg}`);
+      assert.doesNotMatch(html, /regUseCreditsChk|regCreditSummaryBox|Apply available promo\/signup credits/i, `Signup credit usage must be hidden on ${pg}`);
+      assert.doesNotMatch(html, /value=["'](Mian Channu|Punjab|Pakistan)["']/i, `Default local address values must not exist on ${pg}`);
+    }
+
+    const badRegRes = await fetch(`${baseUrl}/api/v1/admissions/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'TGI-Portal' },
+      body: JSON.stringify({
+        role: 'STUDENT',
+        doc_type: 'CNIC',
+        full_name: 'Global Test Student',
+        father_name: 'Test Guardian',
+        dob: '2001-05-10',
+        email: `global.missing.${Date.now()}@example.com`,
+        phone: '+447911123456',
+        whatsapp: '+447911123456',
+        address: '221B Baker Street',
+        city: '',
+        province: '',
+        country: '',
+        password: 'Password123!',
+        confirm_password: 'Password123!',
+        terms_accepted: true,
+        doc_number: `99999-${String(Date.now()).slice(-7)}-1`,
+        course_id: 1
+      })
+    });
+    assert.equal(badRegRes.status, 400);
+    const badJson = await badRegRes.json();
+    assert.ok(badJson.field_errors?.country, 'Expected validation error for missing country');
+    assert.ok(badJson.field_errors?.province, 'Expected validation error for missing province/state');
+    assert.ok(badJson.field_errors?.city, 'Expected validation error for missing city');
+  });
+
+  test('Admin can customize, add, remove, and toggle Admission Help Desk and public site-config reflects it', async () => {
+    const adminToken = signSessionToken({ uid: 1, role: 'ADMIN' });
+    const prevDesk = structuredClone(db.site_config.admission_help_desk);
+
+    const patchRes = await fetch(`${baseUrl}/api/v1/admin/site-config`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json', 'X-Requested-With': 'TGI-Portal' },
+      body: JSON.stringify({
+        admission_help_desk: {
+          enabled: true,
+          title: 'Global Admissions Desk',
+          subtitle: '24/7 Support Worldwide',
+          items: [
+            { id: 'hd-1', label: 'UK Desk', value: '+44 20 7946 0958', note: 'WhatsApp' },
+            { id: 'hd-2', label: 'Email Support', value: 'admissions@thegrapesofficial.com', note: 'Fast Reply' }
+          ]
+        }
+      })
+    });
+    assert.equal(patchRes.status, 200);
+
+    const pubRes1 = await fetch(`${baseUrl}/api/v1/public/site-config`);
+    assert.equal(pubRes1.status, 200);
+    const pubDesk1 = (await pubRes1.json()).data?.site_config?.admission_help_desk;
+    assert.equal(pubDesk1.title, 'Global Admissions Desk');
+    assert.equal(pubDesk1.items.length, 2);
+    assert.equal(pubDesk1.items[1].value, 'admissions@thegrapesofficial.com');
+
+    // Remove item & disable
+    const patchRes2 = await fetch(`${baseUrl}/api/v1/admin/site-config`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json', 'X-Requested-With': 'TGI-Portal' },
+      body: JSON.stringify({
+        admission_help_desk: {
+          enabled: false,
+          title: 'Global Admissions Desk',
+          subtitle: '',
+          items: [{ id: 'hd-1', label: 'UK Desk', value: '+44 20 7946 0958', note: '' }]
+        }
+      })
+    });
+    assert.equal(patchRes2.status, 200);
+    const pubDesk2 = (await (await fetch(`${baseUrl}/api/v1/public/site-config`)).json()).data?.site_config?.admission_help_desk;
+    assert.equal(pubDesk2.enabled, false);
+    assert.equal(pubDesk2.items.length, 1);
+
+    // Restore original desk
+    await fetch(`${baseUrl}/api/v1/admin/site-config`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json', 'X-Requested-With': 'TGI-Portal' },
+      body: JSON.stringify({ admission_help_desk: prevDesk })
+    });
+  });
+
+  test('Agent commissions on courses & packages are shown ONLY to authenticated AGENT users and hidden when logged out or STUDENT', async () => {
+    const anonRes = await fetch(`${baseUrl}/api/v1/courses`);
+    assert.equal(anonRes.status, 200);
+    const anonJson = await anonRes.json();
+    assert.equal(anonJson.data.viewer_role, 'PUBLIC');
+    assert.equal(anonJson.data.agent_commission_summary, undefined);
+    assert.ok(anonJson.data.courses.every((c) => (c.packages || []).every((p) => !p.agent_commission)));
+
+    const stuToken = signSessionToken({ uid: 4, role: 'STUDENT' });
+    const stuRes = await fetch(`${baseUrl}/api/v1/courses`, {
+      headers: { Authorization: `Bearer ${stuToken}` }
+    });
+    assert.equal(stuRes.status, 200);
+    const stuJson = await stuRes.json();
+    assert.equal(stuJson.data.viewer_role, 'STUDENT');
+    assert.equal(stuJson.data.agent_commission_summary, undefined);
+    assert.ok(stuJson.data.courses.every((c) => (c.packages || []).every((p) => !p.agent_commission)));
+
+    const agtToken = signSessionToken({ uid: 3, role: 'AGENT' });
+    const agtRes = await fetch(`${baseUrl}/api/v1/courses`, {
+      headers: { Authorization: `Bearer ${agtToken}` }
+    });
+    assert.equal(agtRes.status, 200);
+    const agtJson = await agtRes.json();
+    assert.equal(agtJson.data.viewer_role, 'AGENT');
+    assert.ok(agtJson.data.agent_commission_summary && typeof agtJson.data.agent_commission_summary.commission_pct === 'number');
+    assert.ok(agtJson.data.courses.some((c) => (c.packages || []).some((p) => p.agent_commission && typeof p.agent_commission.total_est_pkr === 'number')));
+
+    const agtDashRes = await fetch(`${baseUrl}/api/v1/agent/dashboard`, {
+      headers: { Authorization: `Bearer ${agtToken}` }
+    });
+    assert.equal(agtDashRes.status, 200);
+    const agtDash = await agtDashRes.json();
+    assert.ok(Array.isArray(agtDash.data?.course_package_commissions) && agtDash.data.course_package_commissions.length > 0);
+  });
+
+  test('Course video widget hides gracefully when no videos are configured on a course', async () => {
+    const courseVideoSrc = fs.readFileSync(path.resolve(process.cwd(), 'public/assets/js/course-video.js'), 'utf8');
+    assert.match(courseVideoSrc, /if\s*\(!fvParsed\s*&&\s*!pvParsed\)\s*\{\s*return null;/);
+  });
 });
+

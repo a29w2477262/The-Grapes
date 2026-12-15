@@ -188,6 +188,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">analytics</span>
       <span>Target &amp; Network</span>
     </button>
+    <button type="button" data-agent-tab="commissions" class="agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+      <span>Course Commissions</span>
+    </button>
     <button type="button" data-agent-tab="banking" class="agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance</span>
       <span>Banking &amp; Payouts</span>
@@ -200,9 +204,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
       <span>Offers &amp; Policies</span>
     </button>
-    <button type="button" data-agent-tab="tickets" class="agent-nav col-span-2 flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+    <button type="button" data-agent-tab="tickets" class="agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
-      <span>Support &amp; Inquiry Tickets</span>
+      <span>Support Tickets</span>
     </button>
   </nav>
 
@@ -224,10 +228,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-2 gap-gutter-sm">
-          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
-            <div class="font-label text-label-sm text-light-on-surface-variant">Commission</div>
-            <div id="agtCommissionPct" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">—</div>
-            <div id="agtPerAdmBonusText" class="text-[11px] text-success font-medium">First-month fee</div>
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-1">
+            <div>
+              <div class="font-label text-label-sm text-light-on-surface-variant">Commission</div>
+              <div id="agtCommissionPct" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">—</div>
+              <div id="agtPerAdmBonusText" class="text-[11px] text-success font-medium">First-month fee</div>
+            </div>
+            <button id="agtOpenCommissionsTabBtn" type="button" class="self-start text-[11px] font-label text-light-primary underline">Course Rates →</button>
           </div>
           <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
             <div class="font-label text-label-sm text-light-on-surface-variant">Monthly Salary</div>
@@ -336,6 +343,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="agtCourseCatalogueMount" class="flex flex-col gap-gutter-sm"></div>
       <div id="packAgentFinanceMount" class="flex flex-col gap-gutter-md"></div>
     </div>
+
+    <!-- Tab: Course Package Commissions -->
+    <section id="agent-panel-commissions" class="agent-panel hidden flex-col gap-gutter-sm">
+      <div id="agtCourseCommissionsMount" class="flex flex-col gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md text-body-md text-light-on-surface-variant">Loading course package commission schedule...</div>
+      </div>
+    </section>
 
     <!-- Tab 2: Banking & Payout Information -->
     <section id="agent-panel-banking" class="agent-panel hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex-col gap-gutter-md">
@@ -478,21 +492,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </nav>
 
   <script>
-    document.querySelectorAll(".agent-nav").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-agent-tab");
-        document.querySelectorAll(".agent-nav").forEach(b => {
-          b.className = "agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm";
-        });
-        btn.className = "agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
-        document.querySelectorAll(".agent-panel").forEach(p => {
-          p.classList.add("hidden");
-          p.classList.remove("flex");
-        });
-        const activePanel = document.getElementById("agent-panel-" + target);
-        activePanel.classList.remove("hidden");
-        activePanel.classList.add("flex");
+    function activateAgentTab(target) {
+      const btn = document.querySelector('.agent-nav[data-agent-tab="' + target + '"]');
+      const activePanel = document.getElementById("agent-panel-" + target);
+      if (!btn || !activePanel) return;
+      document.querySelectorAll(".agent-nav").forEach(b => {
+        b.className = "agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm";
       });
+      btn.className = "agent-nav flex items-center justify-center gap-gutter-xs px-2.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm";
+      document.querySelectorAll(".agent-panel").forEach(p => {
+        p.classList.add("hidden");
+        p.classList.remove("flex");
+      });
+      activePanel.classList.remove("hidden");
+      activePanel.classList.add("flex");
+    }
+    document.querySelectorAll(".agent-nav").forEach(btn => {
+      btn.addEventListener("click", () => activateAgentTab(btn.getAttribute("data-agent-tab")));
     });
+    document.getElementById("agtOpenCommissionsTabBtn")?.addEventListener("click", () => activateAgentTab("commissions"));
+    const initTab = new URLSearchParams(window.location.search).get("tab");
+    if (initTab) activateAgentTab(initTab);
   </script>
 </body></html>

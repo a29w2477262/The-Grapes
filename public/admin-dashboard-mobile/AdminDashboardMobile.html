@@ -165,6 +165,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <label class="text-[12px]">Bg Color <input id="cmsTopbarBg" type="color" value="#14213D" class="w-full h-9 rounded border border-light-outline-variant p-0.5"></label>
         <label class="text-[12px]">Text Color <input id="cmsTopbarText" type="color" value="#FFFFFF" class="w-full h-9 rounded border border-light-outline-variant p-0.5"></label>
       </div>
+      <div class="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-[14px] font-semibold">Need Help with Admission? Desk</span>
+          <label class="inline-flex items-center gap-1 text-[12px]"><input id="cmsHelpDeskEnabled" type="checkbox" checked class="rounded"> Show</label>
+        </div>
+        <input id="cmsHelpDeskTitle" type="text" placeholder="Need Help with Admission?" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
+        <input id="cmsHelpDeskSubtitle" type="text" placeholder="Optional desk subtitle" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-semibold">Contact Lines</span>
+          <button id="cmsAddHelpItemBtn" type="button" class="px-2.5 py-1 rounded bg-light-secondary text-white font-label text-[11px]">+ Add Line</button>
+        </div>
+        <div id="cmsHelpDeskItemsList" class="flex flex-col gap-2"></div>
+      </div>
       <button id="saveSiteConfigBtn" type="button" class="w-full py-2.5 rounded bg-light-primary text-white font-label text-[14px]">Publish Top Bar &amp; Site Text</button>
     </section>
 
@@ -449,7 +462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <input id="newJobTitle" type="text" required placeholder="Job Title *" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
         <input id="newJobCompany" type="text" required placeholder="Company Name *" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
         <div class="grid grid-cols-2 gap-2">
-          <input id="newJobLocation" type="text" value="Remote / Mian Channu" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
+          <input id="newJobLocation" type="text" placeholder="e.g., Worldwide Remote / Hybrid" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
           <select id="newJobType" class="px-3 py-2 rounded border border-light-outline-variant text-[13px]">
             <option value="Full-Time">Full-Time</option>
             <option value="Part-Time">Part-Time</option>
