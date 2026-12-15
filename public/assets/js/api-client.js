@@ -4,28 +4,46 @@
   async function apiRequest(path, { method = 'GET', body = null, timeoutMs = 20000 } = {}) {
     const upperMethod = String(method || 'GET').toUpperCase();
     const isIdempotentGet = upperMethod === 'GET' && body === null;
-    const maxAttempts = isIdempotentGet ? 3 : 1;
-    const headers = { 'X-Requested-With': 'TGI-Portal' };
-    if (body !== null) headers['Content-Type'] = 'application/json';
+    const isMethodOverrideCandidate = upperMethod === 'PATCH' || upperMethod === 'PUT' || upperMethod === 'DELETE';
+    const maxAttempts = isIdempotentGet ? 3 : (isMethodOverrideCandidate ? 2 : 1);
+    const baseHeaders = { 'X-Requested-With': 'TGI-Portal' };
+    if (body !== null) baseHeaders['Content-Type'] = 'application/json';
 
     let lastNetErr = null;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const usePostFallback = isMethodOverrideCandidate && attempt === 2;
+      const effectiveMethod = usePostFallback ? 'POST' : upperMethod;
+      const reqHeaders = usePostFallback
+        ? { ...baseHeaders, 'X-HTTP-Method-Override': upperMethod }
+        : baseHeaders;
+      const requestPath = usePostFallback
+        ? `${path}${path.includes('?') ? '&' : '?'}_method=${encodeURIComponent(upperMethod)}`
+        : path;
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
       try {
-        const res = await fetch(`${API_BASE}${path}`, {
-          method: upperMethod,
+        const res = await fetch(`${API_BASE}${requestPath}`, {
+          method: effectiveMethod,
           credentials: 'include',
-          headers,
+          cache: effectiveMethod === 'GET' ? 'no-store' : undefined,
+          headers: reqHeaders,
           body: body !== null ? JSON.stringify(body) : undefined,
           signal: controller ? controller.signal : undefined
         });
         if (timer) clearTimeout(timer);
+        const contentType = String(res.headers?.get?.('content-type') || '').toLowerCase();
+        const isProxyBlockedMethod = !usePostFallback
+          && isMethodOverrideCandidate
+          && (res.status === 405 || res.status === 501 || (res.status === 403 && !contentType.includes('application/json')));
+        if (isProxyBlockedMethod) {
+          await new Promise((r) => setTimeout(r, 150));
+          continue;
+        }
         const payload = await res.json().catch(() => ({
           success: false,
           message: res.status >= 500
             ? `Server error (${res.status}). Check Node.js logs or retry.`
-            : 'Unexpected server response format.',
+            : `Unexpected server response (${res.status}).`,
           data: null,
           errors: []
         }));
@@ -47,7 +65,7 @@
         }
         lastNetErr = err;
         if (attempt < maxAttempts) {
-          await new Promise((r) => setTimeout(r, attempt === 1 ? 350 : 900));
+          await new Promise((r) => setTimeout(r, isMethodOverrideCandidate ? 200 : (attempt === 1 ? 350 : 900)));
           continue;
         }
       }
@@ -163,10 +181,20 @@
     adminMasterCreditAction: (data) => apiRequest('/admin/credits/master-action', { method: 'POST', body: data }),
     adminDownloadExport: async (dataset, format) => {
       const url = `${API_BASE}/admin/export/${encodeURIComponent(dataset)}?format=${encodeURIComponent(format)}`;
-      const res = await fetch(url, {
-        credentials: 'include',
-        headers: { 'X-Requested-With': 'TGI-Portal' }
-      });
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 30000) : null;
+      let res;
+      try {
+        res = await fetch(url, {
+          credentials: 'include',
+          headers: { 'X-Requested-With': 'TGI-Portal' },
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        throw new Error(err?.name === 'AbortError' ? 'Export download timed out. Please retry.' : `Unable to connect to ${url}. Confirm the Node.js server is active.`);
+      }
+      if (timer) clearTimeout(timer);
       if (!res.ok) {
         const payload = await res.json().catch(() => ({}));
         throw new Error(payload.message || `Export failed (${res.status})`);
@@ -293,10 +321,23 @@
     adminUpdateBackupSchedule: (data) => apiRequest('/admin/backups/schedule', { method: 'PATCH', body: data }),
     adminDownloadBackup: async (id) => {
       const url = `${API_BASE}/admin/backups/${encodeURIComponent(id)}/download`;
-      const res = await fetch(url, { credentials: 'include', headers: { 'X-Requested-With': 'TGI-Portal' } });
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 30000) : null;
+      let res;
+      try {
+        res = await fetch(url, {
+          credentials: 'include',
+          headers: { 'X-Requested-With': 'TGI-Portal' },
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        throw new Error(err?.name === 'AbortError' ? 'Backup download timed out. Please retry.' : `Unable to connect to ${url}. Confirm the Node.js server is active.`);
+      }
+      if (timer) clearTimeout(timer);
       if (!res.ok) {
         const p = await res.json().catch(() => ({}));
-        throw new Error(p.message || 'Backup download failed.');
+        throw new Error(p.message || `Backup download failed (${res.status}).`);
       }
       const disp = res.headers.get('Content-Disposition') || '';
       const m = disp.match(/filename="?([^";]+)"?/i);
@@ -3548,11 +3589,17 @@
 
       const setIf = (id, val) => {
         const node = document.getElementById(id);
-        if (node && typeof val === 'string' && val.trim()) node.textContent = val;
+        if (node && typeof val === 'string' && val.trim()) {
+          if (node.hasAttribute('data-i18n')) node.dataset.i18nEn = val;
+          if (document.documentElement.lang !== 'ur' || !node.hasAttribute('data-i18n')) {
+            node.textContent = val;
+          }
+        }
       };
       const setI18nEn = (key, val) => {
         if (typeof val !== 'string' || !val.trim()) return;
         document.querySelectorAll(`[data-i18n="${key}"]`).forEach((node) => {
+          node.dataset.i18nEn = val;
           if (document.documentElement.lang !== 'ur') node.textContent = val;
         });
       };
@@ -6065,6 +6112,11 @@
       if (p.includes('/student-dashboard')) applyPortalNavigation('STUDENT', window.__TGI_PORTAL_NAV);
       else if (p.includes('/agent-dashboard')) applyPortalNavigation('AGENT', window.__TGI_PORTAL_NAV);
     }
+  });
+
+  window.addEventListener('tgi:siteconfig-updated', () => {
+    const p = window.location.pathname.toLowerCase();
+    if (!p.includes('/admin-dashboard')) hydratePublicSiteConfig();
   });
 
   window.addEventListener('DOMContentLoaded', () => {

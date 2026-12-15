@@ -1,0 +1,4521 @@
+{
+  "system_settings": {
+    "credit_rate_pkr": "10",
+    "default_monthly_target": "4",
+    "default_commission_pct": "5.00",
+    "default_base_salary_pkr": "10000",
+    "min_withdrawal_credits": "500",
+    "agent_min_withdrawal_credits": "500",
+    "agent_per_admission_credits": "50",
+    "agent_first_month_fee_pct": "10.00",
+    "student_min_withdrawal_credits": "300",
+    "student_per_referral_credits": "25",
+    "student_first_month_fee_pct": "5.00",
+    "student_signup_fee_pkr": "0",
+    "agent_signup_fee_pkr": "0",
+    "course_resume_credit_fee": "50",
+    "hourly_credit_rate": "5"
+  },
+  "site_config": {
+    "topbar_enabled": true,
+    "topbar_bg_color": "#14213D",
+    "topbar_text_color": "#FFFFFF",
+    "topbar_address": "Mian Channu Campus — Online & Physical Classes",
+    "topbar_phone_primary": "03309996272 – M Awais",
+    "topbar_phone_secondary": "03048094651 – Rana Shawal",
+    "topbar_email": "admissions@thegrapesinstitute.pk",
+    "topbar_schedule_text": "Online: Day & Night • Physical: Day & Evening",
+    "topbar_notice_text": "",
+    "topbar_notice_url": "../admissions-registration/AdmissionsRegistration.html",
+    "brand_title": "The Grapes Institute",
+    "brand_subtitle": "IT & E-Commerce • Mian Channu",
+    "logo_url": "",
+    "hero_badge": "Mian Channu • Practical IT & E-Commerce Training",
+    "hero_title": "Build Real Digital, E-Commerce & Software Skills",
+    "hero_subtitle": "Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches. Verified Student & Agent Static IDs issued upon admission approval.",
+    "hero_primary_cta": "Start Admission Application",
+    "hero_secondary_cta": "Browse 20 Courses",
+    "hero_caption": "Admin-verified CNIC / Bay-Form admissions & static IDs",
+    "admissions_badge_text": "Admissions Open",
+    "online_mode_title": "Online Classes",
+    "online_mode_desc": "Day & Night live interactive batches",
+    "physical_mode_title": "Physical Campus",
+    "physical_mode_desc": "Day & Evening lab sessions in Mian Channu",
+    "catalogue_title": "Course & Program Catalogue",
+    "catalogue_subtitle": "All institute programs with flexible Admin-configured pricing tiers—select any course to compare features & benefits.",
+    "footer_about_text": "The Grapes Institute of IT & E-Commerce, Mian Channu. Practical skills for local & global digital careers.",
+    "footer_copyright_text": "© 2026 The Grapes Institute of IT & E-Commerce, Mian Channu",
+    "seo_meta_title": "The Grapes Institute of IT & E-Commerce — Mian Channu",
+    "seo_meta_description": "Train in Amazon, Shopify, Web Development, Python, SEO & IT Foundations in Mian Channu. Flexible Online Day/Night and Physical Day/Evening batches.",
+    "seo_meta_keywords": "The Grapes Institute, Mian Channu IT institute, Amazon FBA training Pakistan, Shopify course, Web Development Mian Channu, CIT course",
+    "seo_og_image": "",
+    "seo_robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "seo_canonical_base": "",
+    "custom_css": "",
+    "custom_head_meta": "",
+    "social_youtube": "https://www.youtube.com/@TheGrapesInstitute",
+    "social_youtube_video": "",
+    "social_facebook": "https://www.facebook.com/TheGrapesInstitute",
+    "social_instagram": "https://www.instagram.com/thegrapesinstitute",
+    "social_tiktok": "",
+    "social_linkedin": "",
+    "social_x": "",
+    "ad_placements": {
+      "header": {
+        "enabled": false,
+        "label": "Sponsored Announcement",
+        "slot_id": "",
+        "link_url": "",
+        "banner_text": "Admissions Open for Upcoming Online & Campus Batches"
+      },
+      "infeed": {
+        "enabled": false,
+        "label": "Featured Institute Offer",
+        "slot_id": "",
+        "link_url": "../admissions-registration/AdmissionsRegistration.html",
+        "banner_text": "Ask about Merit Fee Concessions & Student Referral Credits"
+      },
+      "footer": {
+        "enabled": false,
+        "label": "Partner Highlight",
+        "slot_id": "",
+        "link_url": "",
+        "banner_text": "Career-Ready Training in Mian Channu & Worldwide Online"
+      }
+    },
+    "portal_navigation": {
+      "student_tabs": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "label_ur": "جائزہ",
+          "enabled": true
+        },
+        {
+          "key": "learning",
+          "label": "Courses & Notes",
+          "label_ur": "کورسز اور نوٹس",
+          "enabled": true
+        },
+        {
+          "key": "lectures",
+          "label": "Lectures & Media",
+          "label_ur": "لیکچرز اور میڈیا",
+          "enabled": true
+        },
+        {
+          "key": "services",
+          "label": "Credit Services",
+          "label_ur": "کریڈٹ سروسز",
+          "enabled": true
+        },
+        {
+          "key": "upcoming",
+          "label": "Upcoming Batches",
+          "label_ur": "آنے والے بیچز",
+          "enabled": true
+        },
+        {
+          "key": "jobs",
+          "label": "Course Jobs",
+          "label_ur": "ملازمت کے مواقع",
+          "enabled": true
+        },
+        {
+          "key": "certificates",
+          "label": "Certificates",
+          "label_ur": "اسناد / سرٹیفکیٹس",
+          "enabled": true
+        },
+        {
+          "key": "referrals",
+          "label": "Credits, Hourly & Share",
+          "label_ur": "کریڈٹس، فی گھنٹہ اور شیئرنگ",
+          "enabled": true
+        },
+        {
+          "key": "finance",
+          "label": "Payments & Ledger",
+          "label_ur": "ادائیگیاں اور لیجر",
+          "enabled": true
+        },
+        {
+          "key": "live_chat",
+          "label": "Live Chat Support",
+          "label_ur": "لائیو چیٹ سپورٹ",
+          "enabled": true
+        },
+        {
+          "key": "tickets",
+          "label": "Support Tickets",
+          "label_ur": "سپورٹ ٹکٹس",
+          "enabled": true
+        },
+        {
+          "key": "profile",
+          "label": "Profile & Settings",
+          "label_ur": "پروفائل اور سیٹنگز",
+          "enabled": true
+        }
+      ],
+      "agent_tabs": [
+        {
+          "key": "overview",
+          "label": "Target & Network",
+          "label_ur": "ہدف اور ریفرل نیٹ ورک",
+          "enabled": true
+        },
+        {
+          "key": "banking",
+          "label": "Banking & Payouts",
+          "label_ur": "بینکنگ اور ادائیگیاں",
+          "enabled": true
+        },
+        {
+          "key": "profile",
+          "label": "Professional Profile",
+          "label_ur": "پروفیشنل پروفائل",
+          "enabled": true
+        },
+        {
+          "key": "updates",
+          "label": "Offers, News & Policies",
+          "label_ur": "آفرز، خبریں اور پالیسیاں",
+          "enabled": true
+        },
+        {
+          "key": "live_chat",
+          "label": "Live Chat Support",
+          "label_ur": "لائیو چیٹ سپورٹ",
+          "enabled": true
+        },
+        {
+          "key": "tickets",
+          "label": "Support Tickets",
+          "label_ur": "سپورٹ ٹکٹس",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "site_kit_connected": true,
+    "ga4_measurement_id": "",
+    "ga4_enabled": false,
+    "gtm_container_id": "",
+    "gtm_enabled": false,
+    "google_site_verification": "",
+    "adsense_publisher_id": "",
+    "adsense_auto_ads": false,
+    "adsense_infeed_enabled": false,
+    "adsense_footer_enabled": false,
+    "bing_site_verification": "",
+    "indexnow_key": "",
+    "meta_pixel_id": "",
+    "google_business_place_id": "",
+    "google_business_hours": "Mon-Sat 09:00-21:00",
+    "whatsapp_number": "923309996272",
+    "whatsapp_enabled": true,
+    "whatsapp_support_available": true,
+    "whatsapp_business_hours": "Mon–Sat • 09:00 AM – 09:00 PM PKT",
+    "whatsapp_welcome_message": "Assalam-o-Alaikum! Welcome to The Grapes Institute Support Desk. How can our admissions or technical advisor assist you?",
+    "whatsapp_default_message": "Assalam-o-Alaikum! I would like support regarding The Grapes Institute admissions / courses."
+  },
+  "admin_profile": {
+    "full_name": "M Awais (Principal Admin)",
+    "dp_url": "",
+    "short_bio": "Principal Administrator & Lead E-Commerce Mentor at The Grapes Institute, Mian Channu.",
+    "phone": "03309996272"
+  },
+  "users": [
+    {
+      "id": 1,
+      "static_id": "TGI-ADM-0001",
+      "role": "ADMIN",
+      "full_name": "M Awais (Principal Admin)",
+      "father_name": "Muhammad Sadiq",
+      "gender": "Male",
+      "dob": "1992-05-14",
+      "email": "admin@thegrapesinstitute.pk",
+      "phone": "03309996272",
+      "whatsapp": "03309996272",
+      "address": "Main Campus, Mian Channu",
+      "city": "Mian Channu",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "dp_url": "",
+      "short_bio": "Principal Administrator & Lead E-Commerce Mentor at The Grapes Institute, Mian Channu.",
+      "password_hash": null,
+      "status": "ACTIVE",
+      "two_factor_enabled": false,
+      "two_factor_channel": "EMAIL",
+      "otp_verified_channels": {
+        "email": true,
+        "phone": true,
+        "whatsapp": true
+      },
+      "credit_balance": 0,
+      "service_credits": 0,
+      "prepaid_fee_pkr": 0,
+      "guardian_name": "",
+      "guardian_phone": "",
+      "is_minor": false,
+      "hold_status": "NONE",
+      "hold_reason": "",
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "referred_by_user_id": null,
+      "referred_by_code_id": null,
+      "admission_bonus_awarded": false,
+      "fee_commission_awarded": false,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "static_id": "TGI-FAC-0101",
+      "role": "FACULTY",
+      "full_name": "Rana Shawal",
+      "father_name": "Rana Akram",
+      "gender": "Male",
+      "dob": "1994-09-21",
+      "email": "faculty@thegrapesinstitute.pk",
+      "phone": "03048094651",
+      "whatsapp": "03048094651",
+      "address": "Mian Channu Campus",
+      "city": "Mian Channu",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "password_hash": null,
+      "status": "ACTIVE",
+      "two_factor_enabled": false,
+      "two_factor_channel": "EMAIL",
+      "otp_verified_channels": {
+        "email": true,
+        "phone": true,
+        "whatsapp": true
+      },
+      "credit_balance": 0,
+      "service_credits": 0,
+      "prepaid_fee_pkr": 0,
+      "guardian_name": "",
+      "guardian_phone": "",
+      "is_minor": false,
+      "hold_status": "NONE",
+      "hold_reason": "",
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "teacher_account_status": "ACTIVE",
+      "assigned_course_ids": [
+        1,
+        16,
+        19
+      ],
+      "referred_by_user_id": null,
+      "referred_by_code_id": null,
+      "admission_bonus_awarded": false,
+      "fee_commission_awarded": false,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 3,
+      "static_id": "TGI-AGT-0419",
+      "role": "AGENT",
+      "full_name": "Usman Tariq",
+      "father_name": "Tariq Mahmood",
+      "gender": "Male",
+      "dob": "1998-03-10",
+      "email": "agent@thegrapesinstitute.pk",
+      "phone": "03017765432",
+      "whatsapp": "03017765432",
+      "address": "Allama Iqbal Road, Mian Channu",
+      "city": "Mian Channu",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "password_hash": null,
+      "status": "ACTIVE",
+      "two_factor_enabled": false,
+      "two_factor_channel": "EMAIL",
+      "otp_verified_channels": {
+        "email": true,
+        "phone": true,
+        "whatsapp": true
+      },
+      "credit_balance": 1450,
+      "service_credits": 0,
+      "prepaid_fee_pkr": 0,
+      "guardian_name": "",
+      "guardian_phone": "",
+      "is_minor": false,
+      "hold_status": "NONE",
+      "hold_reason": "",
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "referred_by_user_id": null,
+      "referred_by_code_id": null,
+      "admission_bonus_awarded": false,
+      "fee_commission_awarded": false,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 4,
+      "static_id": "TGI-STU-1042",
+      "role": "STUDENT",
+      "full_name": "Muhammad Bilal",
+      "father_name": "Tariq Mahmood",
+      "gender": "Male",
+      "dob": "2003-07-18",
+      "email": "student@thegrapesinstitute.pk",
+      "phone": "03124567890",
+      "whatsapp": "03124567890",
+      "address": "Garden Town, Mian Channu",
+      "city": "Mian Channu",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "password_hash": null,
+      "status": "ACTIVE",
+      "two_factor_enabled": false,
+      "two_factor_channel": "EMAIL",
+      "otp_verified_channels": {
+        "email": true,
+        "phone": true,
+        "whatsapp": true
+      },
+      "credit_balance": 150,
+      "service_credits": 25,
+      "prepaid_fee_pkr": 4000,
+      "guardian_name": "Tariq Mahmood",
+      "guardian_phone": "03001122334",
+      "is_minor": false,
+      "hold_status": "NONE",
+      "hold_reason": "",
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "referred_by_user_id": 3,
+      "referred_by_code_id": null,
+      "admission_bonus_awarded": true,
+      "fee_commission_awarded": true,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 5,
+      "static_id": null,
+      "role": "STUDENT",
+      "full_name": "Ayesha Siddiqui",
+      "father_name": "Khalid Siddiqui",
+      "gender": "Female",
+      "dob": "2004-02-11",
+      "email": "ayesha.siddiqui@example.pk",
+      "phone": "03009876543",
+      "whatsapp": "03009876543",
+      "address": "Civil Lines, Khanewal",
+      "city": "Khanewal",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "password_hash": null,
+      "status": "PENDING_REVIEW",
+      "two_factor_enabled": false,
+      "two_factor_channel": "EMAIL",
+      "otp_verified_channels": {
+        "email": true,
+        "phone": true,
+        "whatsapp": true
+      },
+      "credit_balance": 0,
+      "service_credits": 0,
+      "prepaid_fee_pkr": 0,
+      "guardian_name": "Khalid Siddiqui",
+      "guardian_phone": "03009876540",
+      "is_minor": false,
+      "hold_status": "NONE",
+      "hold_reason": "",
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "referred_by_user_id": 3,
+      "referred_by_code_id": 1,
+      "admission_bonus_awarded": false,
+      "fee_commission_awarded": false,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "password_resets": [],
+  "identity_documents": [
+    {
+      "id": 1,
+      "user_id": 4,
+      "doc_type": "CNIC",
+      "doc_number_hash": "667e676297087fceb46ab396302b25645df3a6d1149fbedd8cda2cdc1d2ccdd3",
+      "photo_name": "bilal_photo.jpg",
+      "front_name": "bilal_cnic_front.jpg",
+      "back_name": "bilal_cnic_back.jpg",
+      "duplicate_flag": 0,
+      "verified_by": 1,
+      "verified_at": "2026-12-14T19:19:30.157Z",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "user_id": 5,
+      "doc_type": "BAY_FORM",
+      "doc_number_hash": "8315e17f4bcd808438cc92c645c5dbd8e4609c43c5954cf35c8b69d5a3d10121",
+      "photo_name": "ayesha_photo.jpg",
+      "front_name": "ayesha_bayform.jpg",
+      "back_name": null,
+      "duplicate_flag": 0,
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "slug": "amazon",
+      "title": "AMAZON",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "storefront",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Private label, wholesale FBA, product hunting, sourcing, and Seller Central operations.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 128,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "ebay",
+      "title": "EBAY",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "shopping_bag",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "eBay account management, product listing optimization, dropshipping compliance, and order fulfillment.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 94,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "shopify",
+      "title": "SHOPIFY",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "store",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Theme customization, local & international Shopify stores, payment gateways, and conversion apps.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 112,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "tiktok-shop",
+      "title": "TIKTOK SHOP",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "video_call",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "TikTok Shop UK/US onboarding, affiliate creator outreach, live selling, and product catalog scaling.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.7,
+      "review_count": 76,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "daraz",
+      "title": "DARAZ",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "local_mall",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Pakistan local marketplace seller registration, Daraz Mall branding, campaigns, and logistics.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 88,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "slug": "walmart",
+      "title": "WALMART",
+      "title_ur": "",
+      "category": "ecommerce",
+      "category_label": "E-Commerce",
+      "icon_name": "inventory_2",
+      "thumbnail_url": "/assets/images/course_ecommerce.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Walmart Marketplace 2-step & WFS operations, seller metrics, and multi-channel catalog sync.",
+      "description_ur": "",
+      "benefits": [
+        "Launch & scale real client/personal stores with live marketplace tools",
+        "Hands-on product hunting, supplier sourcing & listing optimization",
+        "Freelancing client-acquisition & agency workflow templates",
+        "Verified institute certificate & course-matched job board access"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Beginners, university students, entrepreneurs & aspiring Virtual Assistants launching e-commerce businesses.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.7,
+      "review_count": 54,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "slug": "seo",
+      "title": "S.E.O – SEARCH ENGINE OPTIMIZATION",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "search",
+      "thumbnail_url": "/assets/images/course_digital_marketing.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "On-page, technical, off-page SEO, keyword research, Google Search Console, and link authority.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 103,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "slug": "video-editing",
+      "title": "VIDEO EDITING",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "movie_edit",
+      "thumbnail_url": "/assets/images/course_creative_video.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Premiere Pro & CapCut workflows, reels pacing, color grading, motion graphics, and audio cleanup.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 82,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "slug": "graphics-designing",
+      "title": "GRAPHICS DESIGNING",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "palette",
+      "thumbnail_url": "/assets/images/course_creative_video.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Adobe Photoshop, Illustrator, brand identity, social creatives, and print/packaging layouts.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 119,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "slug": "youtube-automation",
+      "title": "YOUTUBE AUTOMATION",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "smart_display",
+      "thumbnail_url": "/assets/images/course_creative_video.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Faceless channel niche selection, scriptwriting workflows, retention editing, and RPM monetization.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.7,
+      "review_count": 69,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 10
+    },
+    {
+      "id": 11,
+      "slug": "forex-trading",
+      "title": "FOREX TRADING",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "candlestick_chart",
+      "thumbnail_url": "/assets/images/course_digital_marketing.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Market structure, price action, risk management, position sizing, and trading psychology.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.6,
+      "review_count": 61,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 11
+    },
+    {
+      "id": 12,
+      "slug": "freelancing",
+      "title": "FREELANCING",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "work",
+      "thumbnail_url": "/assets/images/course_digital_marketing.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Upwork & Fiverr profile positioning, winning proposals, client communication, and escrow payments.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 141,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 12
+    },
+    {
+      "id": 13,
+      "slug": "digital-marketing",
+      "title": "DIGITAL MARKETING",
+      "title_ur": "",
+      "category": "digital",
+      "category_label": "Digital Skills",
+      "icon_name": "campaign",
+      "thumbnail_url": "/assets/images/course_digital_marketing.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Meta Ads Manager, Google Ads, funnel tracking, pixel setup, and local business lead generation.",
+      "description_ur": "",
+      "benefits": [
+        "Practical client campaign setup & analytics mastery",
+        "Portfolio-ready case studies & live tool workflows",
+        "High-demand remote freelance & agency skills",
+        "Verified institute certificate & career placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Creators, freelancers, business owners & job seekers building high-income digital skills.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 97,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 13
+    },
+    {
+      "id": 14,
+      "slug": "python",
+      "title": "PYTHON",
+      "title_ur": "",
+      "category": "programming",
+      "category_label": "Programming",
+      "icon_name": "terminal",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Core Python syntax, data structures, OOP, automation scripts, APIs, and backend logic.",
+      "description_ur": "",
+      "benefits": [
+        "Build deployed real-world web & software projects",
+        "Master clean logic, databases, APIs & debugging workflows",
+        "Code reviews & GitHub portfolio preparation for remote jobs",
+        "Verified institute certificate & junior developer placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Students, career switchers & aspiring developers targeting local tech houses or remote coding roles.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 85,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 14
+    },
+    {
+      "id": 15,
+      "slug": "cpp",
+      "title": "C/C++ LANGUAGE",
+      "title_ur": "",
+      "category": "programming",
+      "category_label": "Programming",
+      "icon_name": "code",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Structured programming, pointers, memory fundamentals, problem solving, and university prep.",
+      "description_ur": "",
+      "benefits": [
+        "Build deployed real-world web & software projects",
+        "Master clean logic, databases, APIs & debugging workflows",
+        "Code reviews & GitHub portfolio preparation for remote jobs",
+        "Verified institute certificate & junior developer placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Students, career switchers & aspiring developers targeting local tech houses or remote coding roles.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 74,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 15
+    },
+    {
+      "id": 16,
+      "slug": "web-development",
+      "title": "WEB DEVELOPMENT",
+      "title_ur": "",
+      "category": "programming",
+      "category_label": "Programming",
+      "icon_name": "language",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "HTML5, CSS3, Tailwind, JavaScript, PHP/MySQL, REST APIs, and responsive full-stack projects.",
+      "description_ur": "",
+      "benefits": [
+        "Build deployed real-world web & software projects",
+        "Master clean logic, databases, APIs & debugging workflows",
+        "Code reviews & GitHub portfolio preparation for remote jobs",
+        "Verified institute certificate & junior developer placement support"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Students, career switchers & aspiring developers targeting local tech houses or remote coding roles.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 134,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 16
+    },
+    {
+      "id": 17,
+      "slug": "windows-server",
+      "title": "WINDOWS SERVER",
+      "title_ur": "",
+      "category": "it",
+      "category_label": "IT Foundations",
+      "icon_name": "dns",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Active Directory, DNS, DHCP, Group Policy, user administration, and local network lab setup.",
+      "description_ur": "",
+      "benefits": [
+        "Job-ready office automation, spreadsheet & IT administration skills",
+        "Practical lab exercises on real desktop & server environments",
+        "High-speed documentation, data cleaning & accuracy benchmarks",
+        "Recognized diploma/certificate for local & remote roles"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Matric/Inter students, office staff & job applicants seeking foundational IT and office fluency.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.7,
+      "review_count": 46,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 17
+    },
+    {
+      "id": 18,
+      "slug": "omc",
+      "title": "O.M.C – OFFICE MANAGEMENT",
+      "title_ur": "",
+      "category": "it",
+      "category_label": "IT Foundations",
+      "icon_name": "description",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Microsoft Word, Excel formulas & dashboards, PowerPoint decks, email etiquette, and Urdu/English typing.",
+      "description_ur": "",
+      "benefits": [
+        "Job-ready office automation, spreadsheet & IT administration skills",
+        "Practical lab exercises on real desktop & server environments",
+        "High-speed documentation, data cleaning & accuracy benchmarks",
+        "Recognized diploma/certificate for local & remote roles"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Matric/Inter students, office staff & job applicants seeking foundational IT and office fluency.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 110,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 18
+    },
+    {
+      "id": 19,
+      "slug": "cit",
+      "title": "C.I.T – CERTIFICATE IN INFORMATION TECHNOLOGY",
+      "title_ur": "",
+      "category": "it",
+      "category_label": "IT Foundations",
+      "icon_name": "computer",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "Complete 6-month IT diploma covering office tools, internet skills, basic web, and hardware.",
+      "description_ur": "",
+      "benefits": [
+        "Job-ready office automation, spreadsheet & IT administration skills",
+        "Practical lab exercises on real desktop & server environments",
+        "High-speed documentation, data cleaning & accuracy benchmarks",
+        "Recognized diploma/certificate for local & remote roles"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Matric/Inter students, office staff & job applicants seeking foundational IT and office fluency.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.9,
+      "review_count": 152,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 1,
+      "is_active": 1,
+      "sort_order": 19
+    },
+    {
+      "id": 20,
+      "slug": "data-entry",
+      "title": "DATA ENTRY – DATA ENTRY EXPERTISE",
+      "title_ur": "",
+      "category": "it",
+      "category_label": "IT Foundations",
+      "icon_name": "table_view",
+      "thumbnail_url": "/assets/images/course_programming_it.jpg",
+      "feature_video_url": "",
+      "policy_video_url": "",
+      "description": "High-speed accurate typing, spreadsheet cleaning, CRM entry, web research, and PDF conversion.",
+      "description_ur": "",
+      "benefits": [
+        "Job-ready office automation, spreadsheet & IT administration skills",
+        "Practical lab exercises on real desktop & server environments",
+        "High-speed documentation, data cleaning & accuracy benchmarks",
+        "Recognized diploma/certificate for local & remote roles"
+      ],
+      "benefits_ur": [],
+      "target_audience": "Matric/Inter students, office staff & job applicants seeking foundational IT and office fluency.",
+      "target_audience_ur": "",
+      "seo_title": "",
+      "seo_description": "",
+      "seo_keywords": "",
+      "rating": 4.8,
+      "review_count": 89,
+      "show_stars": 1,
+      "online_day": 1,
+      "online_night": 1,
+      "physical_day": 1,
+      "physical_evening": 0,
+      "is_active": 1,
+      "sort_order": 20
+    }
+  ],
+  "course_packages": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "course_id": 1,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "course_id": 1,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "course_id": 2,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "course_id": 2,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "course_id": 2,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 7,
+      "course_id": 3,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 8,
+      "course_id": 3,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 9,
+      "course_id": 3,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 10,
+      "course_id": 4,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 11,
+      "course_id": 4,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 12,
+      "course_id": 4,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 13,
+      "course_id": 5,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 14,
+      "course_id": 5,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 15,
+      "course_id": 5,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 16,
+      "course_id": 6,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 12000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 17,
+      "course_id": 6,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 18000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 18,
+      "course_id": 6,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 26000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 19,
+      "course_id": 7,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 20,
+      "course_id": 7,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 21,
+      "course_id": 7,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 22,
+      "course_id": 8,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 23,
+      "course_id": 8,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 24,
+      "course_id": 8,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 25,
+      "course_id": 9,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 26,
+      "course_id": 9,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 27,
+      "course_id": 9,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 28,
+      "course_id": 10,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 29,
+      "course_id": 10,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 30,
+      "course_id": 10,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 31,
+      "course_id": 11,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 32,
+      "course_id": 11,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 33,
+      "course_id": 11,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 34,
+      "course_id": 12,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 35,
+      "course_id": 12,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 36,
+      "course_id": 12,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 37,
+      "course_id": 13,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 38,
+      "course_id": 13,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 39,
+      "course_id": 13,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 40,
+      "course_id": 14,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 14000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 41,
+      "course_id": 14,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 20000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 42,
+      "course_id": 14,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 28000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 43,
+      "course_id": 15,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 14000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 44,
+      "course_id": 15,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 20000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 45,
+      "course_id": 15,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 28000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 46,
+      "course_id": 16,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 14000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 47,
+      "course_id": 16,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 20000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 48,
+      "course_id": 16,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 28000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 49,
+      "course_id": 17,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 50,
+      "course_id": 17,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 51,
+      "course_id": 17,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 52,
+      "course_id": 18,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 53,
+      "course_id": 18,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 54,
+      "course_id": 18,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 55,
+      "course_id": 19,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 56,
+      "course_id": 19,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 57,
+      "course_id": 19,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 58,
+      "course_id": 20,
+      "tier_name": "Tier 1 — Foundation",
+      "tier_name_ur": "",
+      "fee_pkr": 10000,
+      "duration_summary": "6 Weeks • Core Syllabus",
+      "description": "Core syllabus, recorded notes, and live batch schedule access.",
+      "features": [
+        "Core video lessons & PDF notes",
+        "Group class Q&A access",
+        "Completion record"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    },
+    {
+      "id": 59,
+      "course_id": 20,
+      "tier_name": "Tier 2 — Standard Lab",
+      "tier_name_ur": "",
+      "fee_pkr": 16000,
+      "duration_summary": "10 Weeks • Practical Lab",
+      "description": "Full practical labs, weekly assignments, instructor feedback & verified certificate.",
+      "features": [
+        "Everything in Foundation",
+        "Weekly graded practical labs",
+        "Verified QR Certificate included",
+        "Course-matched job board access"
+      ],
+      "features_ur": [],
+      "is_featured": 1,
+      "is_active": 1
+    },
+    {
+      "id": 60,
+      "course_id": 20,
+      "tier_name": "Tier 3 — Pro Mentorship",
+      "tier_name_ur": "",
+      "fee_pkr": 24000,
+      "duration_summary": "14 Weeks • 1-on-1 Audit",
+      "description": "1-on-1 store/project review, portfolio audit & priority career support.",
+      "features": [
+        "Everything in Standard Lab",
+        "1-on-1 live mentor project audit",
+        "Freelance & job interview prep",
+        "Priority support & alumni tools"
+      ],
+      "features_ur": [],
+      "is_featured": 0,
+      "is_active": 1
+    }
+  ],
+  "course_reviews": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "student_id": 4,
+      "rating": 5,
+      "review_text": "Practical Seller Central sessions with real product sourcing checklists.",
+      "is_published": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "student_id": 4,
+      "course_id": 19,
+      "package_id": 56,
+      "study_mode": "PHYSICAL",
+      "shift_slot": "DAY",
+      "status": "ACTIVE",
+      "enrolled_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "student_id": 4,
+      "course_id": 1,
+      "package_id": 2,
+      "study_mode": "ONLINE",
+      "shift_slot": "NIGHT",
+      "status": "ACTIVE",
+      "enrolled_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 3,
+      "student_id": 5,
+      "course_id": 16,
+      "package_id": 47,
+      "study_mode": "ONLINE",
+      "shift_slot": "DAY",
+      "status": "PENDING_FEE",
+      "enrolled_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "lectures": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "batch_label": "Online Night • Batch 04",
+      "title": "Module 01 — Amazon FBA Product Hunting & Helium 10 Filters",
+      "video_path": "lecture_01_amazon_fba.mp4",
+      "duration_seconds": 2640,
+      "watch_enabled": 1,
+      "download_enabled": 0,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "course_id": 19,
+      "batch_label": "Physical Day • Batch 09",
+      "title": "Module 01 — Computer Fundamentals, OS & File Security",
+      "video_path": "lecture_01_cit_foundations.mp4",
+      "duration_seconds": 2100,
+      "watch_enabled": 1,
+      "download_enabled": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "lecture_progress": [
+    {
+      "id": 1,
+      "lecture_id": 1,
+      "student_id": 4,
+      "watched_seconds": 1850,
+      "status": "IN_PROGRESS",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "course_modules_assignments": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "module_title": "Week 1: Amazon Niche Validation Sheet",
+      "notes_file_path": "amazon_week1_notes.pdf",
+      "due_date": "2026-12-20T23:59:59Z"
+    },
+    {
+      "id": 2,
+      "course_id": 19,
+      "module_title": "Week 2: MS Excel Formulas & Payroll Workbook",
+      "notes_file_path": "cit_excel_lab.pdf",
+      "due_date": "2026-12-22T23:59:59Z"
+    }
+  ],
+  "assignment_submissions": [
+    {
+      "id": 1,
+      "module_id": 2,
+      "student_id": 4,
+      "file_path": "bilal_payroll_lab.xlsx",
+      "file_url": "",
+      "submission_note": "Completed payroll formulas & totals.",
+      "score": 92,
+      "status": "GRADED",
+      "submitted_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "agent_profiles": [
+    {
+      "user_id": 3,
+      "outreach_focus": "Khanewal & Mian Channu Colleges",
+      "bio": "Verified regional admissions advisor guiding students into E-Commerce and Web tracks.",
+      "bank_provider": "Meezan Bank",
+      "account_title": "Usman Tariq",
+      "iban_or_wallet": "PK36MEZN0001234567890123",
+      "branch_city": "Mian Channu",
+      "bank_verified": 1,
+      "preferred_target_package_id": null,
+      "custom_commission_pct": null,
+      "custom_monthly_target": null,
+      "custom_base_salary_pkr": null,
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "target_packages": [
+    {
+      "id": 1,
+      "name": "Starter Target",
+      "min_admissions": 4,
+      "credit_cost": 500,
+      "base_salary_pkr": 10000,
+      "commission_pct": 5,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "name": "Growth Target",
+      "min_admissions": 8,
+      "credit_cost": 900,
+      "base_salary_pkr": 22000,
+      "commission_pct": 6,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "name": "Pro Agency",
+      "min_admissions": 15,
+      "credit_cost": 1500,
+      "base_salary_pkr": 45000,
+      "commission_pct": 8,
+      "is_active": 1
+    }
+  ],
+  "agent_target_subscriptions": [
+    {
+      "id": 1,
+      "agent_id": 3,
+      "package_id": 1,
+      "month_key": "2026-12",
+      "credits_paid": 500,
+      "valid_admissions_count": 3,
+      "status": "ACTIVE",
+      "activated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "referral_codes": [
+    {
+      "id": 1,
+      "code": "TGI-FREE-STU26",
+      "eligible_role": "STUDENT",
+      "waives_signup_fee": 1,
+      "bonus_credits": 50,
+      "max_uses": 100,
+      "used_count": 1,
+      "is_active": 1,
+      "expires_at": "2027-12-31T23:59:59Z",
+      "created_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "code": "TGI-FREE-AGT26",
+      "eligible_role": "AGENT",
+      "waives_signup_fee": 1,
+      "bonus_credits": 100,
+      "max_uses": 50,
+      "used_count": 0,
+      "is_active": 1,
+      "expires_at": "2027-12-31T23:59:59Z",
+      "created_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": 1,
+      "title": "Meezan Bank IBAN",
+      "method_type": "BANK",
+      "provider_name": "Meezan Bank (Mian Channu Branch)",
+      "account_title": "The Grapes Institute",
+      "account_number": "PK42MEZN0004510104829110",
+      "account_details": "The Grapes Institute — PK42MEZN0004510104829110 (Mian Channu)",
+      "instructions": "Transfer exact fee or top-up amount to Meezan IBAN and enter your bank TID/reference with receipt screenshot.",
+      "qr_code_url": "",
+      "supported_for": "ALL",
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "title": "JazzCash Merchant",
+      "method_type": "MOBILE_WALLET",
+      "provider_name": "JazzCash Business",
+      "account_title": "M Awais — Merchant Account",
+      "account_number": "0330-9996272",
+      "account_details": "0330-9996272 (M Awais — Merchant Account)",
+      "instructions": "Send via JazzCash App/Till or scan QR code, then submit the 12-digit TID.",
+      "qr_code_url": "",
+      "supported_for": "ALL",
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "title": "Easypaisa Account",
+      "method_type": "MOBILE_WALLET",
+      "provider_name": "Easypaisa Official",
+      "account_title": "Rana Shawal — Institute Official",
+      "account_number": "0304-8094651",
+      "account_details": "0304-8094651 (Rana Shawal — Institute Official)",
+      "instructions": "Send via Easypaisa App or scan QR code, then submit your transaction ID and screenshot.",
+      "qr_code_url": "",
+      "supported_for": "ALL",
+      "sort_order": 3,
+      "is_active": 1
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "tx_code": "TX-9041",
+      "user_id": 4,
+      "tx_type": "COURSE_FEE",
+      "payment_method_id": 1,
+      "amount_pkr": 16000,
+      "credits_delta": 0,
+      "tx_reference": "MZN-8834210",
+      "receipt_path": "slip_9041.jpg",
+      "status": "VERIFIED",
+      "reviewed_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "tx_code": "TX-9042",
+      "user_id": 3,
+      "tx_type": "CREDIT_TOPUP",
+      "payment_method_id": 2,
+      "amount_pkr": 5000,
+      "credits_delta": 500,
+      "tx_reference": "JC-449012",
+      "receipt_path": "topup_9042.jpg",
+      "status": "PENDING",
+      "reviewed_by": null,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "upcoming_batches": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "schedule_mode": "Online Night (8:00 PM PKT)",
+      "start_date": "2026-12-15",
+      "seats_available": 12,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "course_id": 16,
+      "schedule_mode": "Physical Day (11:00 AM PKT)",
+      "start_date": "2026-12-18",
+      "seats_available": 10,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "course_id": 19,
+      "schedule_mode": "Physical Evening (4:00 PM PKT)",
+      "start_date": "2026-12-22",
+      "seats_available": 15,
+      "is_active": 1
+    }
+  ],
+  "announcements_policies": [
+    {
+      "id": 1,
+      "category": "OFFER",
+      "audience": "AGENT",
+      "title": "December Agent Bonus: +2% Commission on Pro Agency Targets",
+      "body": "Verified agents hitting 15+ admissions in December receive an additional 2% bonus payout upon admin verification.",
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "category": "NOTICE",
+      "audience": "ALL",
+      "title": "New Physical Lab Timing in Mian Channu",
+      "body": "Morning and Evening air-conditioned computer lab batches open for C.I.T, O.M.C, and Web Development.",
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 3,
+      "category": "POLICY",
+      "audience": "ALL",
+      "title": "CNIC / Bay-Form Mandatory Verification Policy",
+      "body": "Static IDs (TGI-STU-XXXX / TGI-AGT-XXXX) are issued strictly after Admin review of authentic CNIC or Bay-Form documents.",
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "faculty_directory": [
+    {
+      "id": 1,
+      "full_name": "M Awais",
+      "specialty": "Amazon FBA, Shopify & E-Commerce Operations",
+      "bio": "Senior marketplace strategist leading Amazon Private Label, Wholesale FBA, and Shopify brand launches in Mian Channu.",
+      "contact_phone": "03309996272",
+      "rating": 4.9,
+      "review_count": 142,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "full_name": "Rana Shawal",
+      "specialty": "Full-Stack Web Development, Python & IT Systems",
+      "bio": "Software engineering instructor specializing in Python, C/C++, modern Web Development, and Windows Server administration.",
+      "contact_phone": "03048094651",
+      "rating": 4.9,
+      "review_count": 118,
+      "is_active": 1
+    }
+  ],
+  "certificates": [
+    {
+      "id": 1,
+      "cert_code": "CERT-TGI-2026-881",
+      "student_id": 4,
+      "course_id": 19,
+      "issued_at": "2026-11-20T10:00:00Z",
+      "status": "VERIFIED"
+    }
+  ],
+  "media_library": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "category": "SYLLABUS",
+      "media_type": "PDF",
+      "title": "Amazon FBA & Wholesale Starter Syllabus (PDF Guide)",
+      "description": "Downloadable module breakdown, Helium 10 checklist & supplier verification sheet.",
+      "file_url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "private_file_name": "",
+      "file_name": "amazon_syllabus_guide.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 13264,
+      "storage_mode": "PUBLIC",
+      "visibility_scope": "PUBLIC",
+      "is_public": 1,
+      "watch_enabled": 1,
+      "download_enabled": 1,
+      "allow_rating": 1,
+      "allow_comments": 1,
+      "is_archived": 0,
+      "starts_at": null,
+      "ends_at": null,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "course_id": 19,
+      "category": "CAMPUS",
+      "media_type": "PHOTO",
+      "title": "Mian Channu Practical Computer Lab Tour",
+      "description": "Inside our modern workstation lab for C.I.T, Web Development, and E-Commerce practicals.",
+      "file_url": "/assets/images/campus_lab.jpg",
+      "private_file_name": "",
+      "file_name": "mian_channu_campus_lab.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 84200,
+      "storage_mode": "PUBLIC",
+      "visibility_scope": "PUBLIC",
+      "is_public": 1,
+      "watch_enabled": 1,
+      "download_enabled": 1,
+      "allow_rating": 1,
+      "allow_comments": 1,
+      "is_archived": 0,
+      "starts_at": null,
+      "ends_at": null,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "job_opportunities": [
+    {
+      "id": 1,
+      "employer_id": 1,
+      "course_id": 1,
+      "title": "Junior Amazon Seller Central VA",
+      "company": "GrapeCommerce Solutions (Remote / Mian Channu)",
+      "location": "Remote / Hybrid",
+      "work_mode": "HYBRID",
+      "job_type": "Full-Time / Freelance",
+      "salary_pkr": "Rs. 45,000 – 85,000 / mo",
+      "description": "Manage product hunting, Helium 10 reports, PPC bid checks & daily Seller Central health for US/UK brands.",
+      "apply_url": "",
+      "deadline_at": null,
+      "eligibility": {
+        "required_course_ids": [
+          1
+        ],
+        "required_skills": [
+          "Helium 10",
+          "Product Hunting",
+          "Seller Central"
+        ],
+        "certifications_required": [
+          "Amazon FBA Certificate"
+        ],
+        "education_level": "Intermediate / Matric",
+        "min_experience_years": 0,
+        "languages": [
+          "English",
+          "Urdu"
+        ],
+        "location_rule": "Pakistan / Remote",
+        "work_mode": "HYBRID",
+        "allowed_gender": "ANY",
+        "custom_criteria": [
+          "Weekly lab attendance >= 75%"
+        ]
+      },
+      "form_schema": [
+        {
+          "key": "portfolio_url",
+          "label": "Portfolio / Seller Audit Link",
+          "type": "url",
+          "required": false
+        },
+        {
+          "key": "availability",
+          "label": "Weekly Availability (Hours)",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "is_active": 1,
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "employer_id": 1,
+      "course_id": 19,
+      "title": "IT & Office Automation Coordinator",
+      "company": "Multan & Khanewal Agro Traders",
+      "location": "Mian Channu Campus Region",
+      "work_mode": "ONSITE",
+      "job_type": "Full-Time On-Site",
+      "salary_pkr": "Rs. 35,000 – 55,000 / mo",
+      "description": "Handle daily Excel inventory ledgers, Word correspondence, invoice reporting & office network maintenance.",
+      "apply_url": "",
+      "deadline_at": null,
+      "eligibility": {
+        "required_course_ids": [
+          19
+        ],
+        "required_skills": [
+          "MS Excel",
+          "Office Automation",
+          "Data Entry"
+        ],
+        "certifications_required": [],
+        "education_level": "Matric / Intermediate",
+        "min_experience_years": 0,
+        "languages": [
+          "Urdu",
+          "English"
+        ],
+        "location_rule": "Mian Channu / Khanewal",
+        "work_mode": "ONSITE",
+        "allowed_gender": "ANY",
+        "custom_criteria": []
+      },
+      "form_schema": [],
+      "is_active": 1,
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 3,
+      "employer_id": 2,
+      "course_id": 16,
+      "title": "Junior Full-Stack Web Developer",
+      "company": "TechValley Pakistan (Remote)",
+      "location": "Remote Pakistan",
+      "work_mode": "REMOTE",
+      "job_type": "Full-Time",
+      "salary_pkr": "Rs. 60,000 – 110,000 / mo",
+      "description": "Build responsive Tailwind interfaces, Node/Express REST APIs, and e-commerce storefront integrations.",
+      "apply_url": "",
+      "deadline_at": null,
+      "eligibility": {
+        "required_course_ids": [
+          16
+        ],
+        "required_skills": [
+          "HTML/CSS",
+          "JavaScript",
+          "Node.js / REST API"
+        ],
+        "certifications_required": [],
+        "education_level": "ICS / BSCS / Diploma",
+        "min_experience_years": 0,
+        "languages": [
+          "English",
+          "Urdu"
+        ],
+        "location_rule": "Anywhere in Pakistan",
+        "work_mode": "REMOTE",
+        "allowed_gender": "ANY",
+        "custom_criteria": [
+          "Live portfolio project submitted"
+        ]
+      },
+      "form_schema": [
+        {
+          "key": "github_url",
+          "label": "GitHub / Portfolio Link",
+          "type": "url",
+          "required": true
+        }
+      ],
+      "is_active": 1,
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 4,
+      "employer_id": 1,
+      "course_id": 3,
+      "title": "Shopify Theme & Product Optimization Specialist",
+      "company": "D2C Brands Collective",
+      "location": "Remote",
+      "work_mode": "REMOTE",
+      "job_type": "Contract / Project-Based",
+      "salary_pkr": "Rs. 50,000 – 95,000 / mo",
+      "description": "Customize Shopify Dawn themes, configure conversion apps, and optimize product pages for local & UK stores.",
+      "apply_url": "",
+      "deadline_at": null,
+      "eligibility": {
+        "required_course_ids": [
+          3
+        ],
+        "required_skills": [
+          "Shopify",
+          "Theme Liquid",
+          "Conversion Apps"
+        ],
+        "certifications_required": [],
+        "education_level": "Any",
+        "min_experience_years": 0,
+        "languages": [
+          "English",
+          "Urdu"
+        ],
+        "location_rule": "Remote",
+        "work_mode": "REMOTE",
+        "allowed_gender": "ANY",
+        "custom_criteria": []
+      },
+      "form_schema": [],
+      "is_active": 1,
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "job_applications": [],
+  "support_tickets": [
+    {
+      "id": 1,
+      "ticket_code": "TKT-1001",
+      "user_id": 4,
+      "user_role": "STUDENT",
+      "category": "BATCH_SCHEDULE",
+      "subject": "Requesting Online Night Lab Recording Access",
+      "priority": "NORMAL",
+      "status": "OPEN",
+      "messages": [
+        {
+          "id": 1,
+          "sender_id": 4,
+          "sender_name": "Muhammad Bilal",
+          "sender_role": "STUDENT",
+          "body": "Assalam-o-Alaikum, please confirm if Module 01 notes PDF is ready for download in Student Portal.",
+          "created_at": "2026-12-14T19:19:30.157Z"
+        }
+      ],
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "user_id": 4,
+      "notif_type": "PERFORMANCE",
+      "title": "Great Progress in C.I.T & Amazon Batches",
+      "message": "Your Module 2 Excel Payroll assignment was graded 92%. Keep maintaining 90%+ lab attendance to unlock priority internships.",
+      "requires_action": 0,
+      "is_read": 0,
+      "created_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "notif_type": "INFO_REQUIRED",
+      "title": "Monthly Referral Milestone Check-In (3/4 Admissions)",
+      "message": "You are 1 verified admission away from completing your Starter Target this month. Reply via Support Ticket if you need campus flyers or inquiry assistance.",
+      "requires_action": 1,
+      "is_read": 0,
+      "created_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": 1,
+      "actor_id": 1,
+      "action": "SYSTEM_BOOT",
+      "target_table": "system_settings",
+      "target_id": "credit_rate_pkr",
+      "details_json": "{\"note\":\"Initial institute catalog and relational schema seeded\"}",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "newsletter_subscribers": [],
+  "contact_inquiries": [],
+  "attendance_records": [
+    {
+      "id": 1,
+      "course_id": 19,
+      "student_id": 4,
+      "batch_label": "Physical Day • Batch 09",
+      "session_date": "2026-12-14",
+      "status": "PRESENT",
+      "marked_by": 2,
+      "note": "Completed lab exercise on schedule.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "course_id": 1,
+      "student_id": 4,
+      "batch_label": "Online Night • Batch 04",
+      "session_date": "2026-12-14",
+      "status": "PRESENT",
+      "marked_by": 1,
+      "note": "Live Zoom attendance verified.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "leave_requests": [
+    {
+      "id": 1,
+      "student_id": 4,
+      "course_id": 19,
+      "from_date": "2026-12-21",
+      "to_date": "2026-12-21",
+      "reason": "University midterm examination overlap.",
+      "status": "PENDING",
+      "reviewed_by": null,
+      "review_note": "",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "title": "Amazon FBA Product Research & Helium 10 Check",
+      "duration_mins": 15,
+      "pass_pct": 60,
+      "max_attempts": 3,
+      "questions": [
+        {
+          "q": "Which metric helps verify consistent demand without heavy seasonal drops?",
+          "options": [
+            "12-month sales trend stability",
+            "Logo color contrast",
+            "Random seller count",
+            "Storefront font size"
+          ],
+          "correct_idx": 0
+        },
+        {
+          "q": "What is the primary purpose of Seller Central Inventory Performance Index (IPI)?",
+          "options": [
+            "Measure storage utilization & sell-through efficiency",
+            "Create brand trademarks",
+            "Change bank IBAN automatically",
+            "Set WhatsApp notifications"
+          ],
+          "correct_idx": 0
+        }
+      ],
+      "created_by": 1,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "course_id": 19,
+      "title": "C.I.T Office Automation & Formulas Quiz 01",
+      "duration_mins": 15,
+      "pass_pct": 60,
+      "max_attempts": 3,
+      "questions": [
+        {
+          "q": "Which Excel function dynamically looks up a value across columns and rows cleanly?",
+          "options": [
+            "XLOOKUP",
+            "SUMONLY",
+            "PAGELAYOUT",
+            "BOLDTEXT"
+          ],
+          "correct_idx": 0
+        },
+        {
+          "q": "Which shortcut immediately creates a backup save or saves active document edits?",
+          "options": [
+            "Ctrl + S",
+            "Ctrl + Q",
+            "Alt + Tab",
+            "Shift + Del"
+          ],
+          "correct_idx": 0
+        }
+      ],
+      "created_by": 2,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "quiz_attempts": [],
+  "weekly_fee_schedules": [
+    {
+      "id": 1,
+      "enrollment_id": 1,
+      "student_id": 4,
+      "course_id": 19,
+      "total_fee_pkr": 16000,
+      "paid_pkr": 16000,
+      "weekly_installment_pkr": 1600,
+      "weeks_total": 10,
+      "weeks_paid": 10,
+      "prepaid_weeks": 10,
+      "billing_hold": false,
+      "outstanding_pkr": 0,
+      "grace_period_days": 3,
+      "partial_collection_enabled": true,
+      "last_billed_period_key": "ENR-1-ADV-FULL",
+      "next_due_date": "2026-12-21",
+      "low_balance_alert": false,
+      "frozen_on_pause": false,
+      "status": "PAID_IN_FULL",
+      "updated_at": "2026-12-14T20:09:30.246Z"
+    },
+    {
+      "id": 2,
+      "enrollment_id": 2,
+      "student_id": 4,
+      "course_id": 1,
+      "total_fee_pkr": 18000,
+      "paid_pkr": 7200,
+      "weekly_installment_pkr": 1800,
+      "weeks_total": 10,
+      "weeks_paid": 4,
+      "prepaid_weeks": 2,
+      "billing_hold": false,
+      "outstanding_pkr": 0,
+      "grace_period_days": 3,
+      "partial_collection_enabled": true,
+      "last_billed_period_key": "ENR-2-W4",
+      "next_due_date": "2026-12-21",
+      "low_balance_alert": false,
+      "frozen_on_pause": false,
+      "status": "ACTIVE",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "commission_vesting_entries": [
+    {
+      "id": 1,
+      "agent_id": 3,
+      "student_id": 4,
+      "amount_credits": 150,
+      "amount_pkr": 1500,
+      "status": "WITHDRAWABLE",
+      "release_date": "2026-12-14",
+      "reason": "Verified student first-month fee & admission vesting completed.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "agent_id": 3,
+      "student_id": 5,
+      "amount_credits": 50,
+      "amount_pkr": 500,
+      "status": "PENDING_UNVESTED",
+      "release_date": "2026-12-21",
+      "reason": "Pending final identity & fee clearing window.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "seminars_events": [
+    {
+      "id": 1,
+      "title": "Grand E-Commerce, AI Freelancing & Career Launch Seminar",
+      "title_ur": "عظیم ای کامرس، اے آئی فری لانسنگ اور کیریئر سیمینار",
+      "date_time": "2026-12-27 11:00 AM PKT",
+      "venue": "The Grapes Institute Main Auditorium, Mian Channu + Live Zoom",
+      "mode": "HYBRID",
+      "seat_limit": 120,
+      "male_female_note": "Separate seating & dedicated Q&A sections arranged for male and female attendees.",
+      "speaker": "M Awais & Rana Shawal",
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "seminar_registrations": [
+    {
+      "id": 1,
+      "seminar_id": 1,
+      "full_name": "Muhammad Bilal",
+      "phone": "03124567890",
+      "email": "student@thegrapesinstitute.pk",
+      "attendance_mode": "PHYSICAL",
+      "gender_section": "Male",
+      "pass_code": "SEM-1001",
+      "checked_in": false,
+      "checked_in_at": null,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "scholarship_applications": [],
+  "marketing_leads": [
+    {
+      "id": 1,
+      "full_name": "Hamza Raza",
+      "phone": "03216549870",
+      "email": "hamza.lead@example.pk",
+      "interested_course": "AMAZON",
+      "utm_source": "facebook",
+      "utm_campaign": "mian-channu-dec-batch",
+      "stage": "NEW",
+      "assigned_to": "Admissions Desk",
+      "notes": "Requested evening physical batch schedule.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "institutional_partners": [
+    {
+      "id": 1,
+      "name": "Khanewal Bright Future Academy",
+      "city": "Khanewal",
+      "contact_name": "Prof. Tariq Javed",
+      "phone": "03007778899",
+      "promo_code": "KBFA-EDU10",
+      "discount_pct": 10,
+      "commission_pct": 8,
+      "is_gov_teacher": false,
+      "gov_permission_confirmed": false,
+      "awareness_only_mode": false,
+      "status": "ACTIVE",
+      "admissions_count": 2,
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "grievances_appeals": [],
+  "policy_registry": [
+    {
+      "id": 1,
+      "code": "POL-01",
+      "title": "Admissions, Identity Verification & Safeguarding Policy",
+      "title_ur": "داخلہ، شناختی تصدیق اور تحفظ کی پالیسی",
+      "version": "2.1",
+      "effective_date": "2026-12-01",
+      "audience": "Applicants, Students & Guardians",
+      "summary": "Authentic CNIC/Bay-Form verification, zero duplicate registrations, and guardian notification rights for minors.",
+      "body": "Every student and agent must verify identity via authentic CNIC or Bay-Form documents prior to Static ID issuance (TGI-STU-XXXX / TGI-AGT-XXXX). Minor learners require valid parent/guardian contact details. Fake or duplicate identity submissions are rejected and logged.",
+      "is_published": true
+    },
+    {
+      "id": 2,
+      "code": "POL-02",
+      "title": "Prepaid Tuition Wallet, Weekly Billing & Freeze Rules",
+      "title_ur": "پری پیڈ ٹیوشن والٹ اور ہفتہ وار بلنگ پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "Students & Finance Desk",
+      "summary": "Weekly installment billing from verified prepaid PKR deposits, low-balance alerts, and freeze during approved pause/leave.",
+      "body": "Students may pay course fees via full package payment or verified prepaid weekly wallet installments. Weekly deductions halt automatically while an enrollment is on approved pause or excused leave.",
+      "is_published": true
+    },
+    {
+      "id": 3,
+      "code": "POL-03",
+      "title": "Withdrawable Rewards vs Non-Cash Service Credits Policy",
+      "title_ur": "قابلِ نکلوائی انعامات بمقابلہ سروس کریڈٹس پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "Students, Agents & Admin",
+      "summary": "Clear separation between cash-withdrawable referral rewards and non-cash goodwill/promotional service credits.",
+      "body": "Promotional signup bonuses and admin goodwill credits are issued as non-cash Service Credits usable strictly for resume fees, hourly lab access, or institute charges. Only verified cash/commission earnings meeting minimum thresholds may be withdrawn in PKR.",
+      "is_published": true
+    },
+    {
+      "id": 4,
+      "code": "POL-04",
+      "title": "Agent Commission Vesting, Payout Holds & Anti-Fraud Policy",
+      "title_ur": "ایجنٹ کمیشن ویسٹنگ اور اینٹی فراڈ پالیسی",
+      "version": "2.1",
+      "effective_date": "2026-12-01",
+      "audience": "Agents & Admissions Advisors",
+      "summary": "Commission vesting workflow, prohibition of self-referrals/duplicate contacts, and formal appealable risk holds.",
+      "body": "Admission commissions enter Pending Unvested until identity verification and first-month fee settlement clear. Self-referrals or shared phone/email/CNIC loops trigger automated risk flags and temporary payout holds pending Admin review.",
+      "is_published": true
+    },
+    {
+      "id": 5,
+      "code": "POL-05",
+      "title": "Institutional Partner & Government-Teacher Compliance Policy",
+      "title_ur": "ادارہ جاتی شراکت دار اور سرکاری اساتذہ تعمیل پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "Schools, Colleges & Educators",
+      "summary": "Ethical educator promo codes with strict legal compliance gating for government-employed teachers.",
+      "body": "Educators and partner academies may share student discount promo codes. Government-employed teachers cannot receive paid monetary commissions unless formal departmental permission is confirmed; otherwise they operate in unpaid Student-Discount Awareness Mode.",
+      "is_published": true
+    },
+    {
+      "id": 6,
+      "code": "POL-06",
+      "title": "Attendance, Punctuality & Excused Leave Standard",
+      "title_ur": "حاضری، وقت کی پابندی اور رخصت کا معیار",
+      "version": "1.8",
+      "effective_date": "2026-12-01",
+      "audience": "Students & Faculty",
+      "summary": "Minimum 75% attendance target across Online and Physical labs with documented leave request approvals.",
+      "body": "Instructors mark daily Present, Late, Absent, or Excused Leave status. Students should submit advance leave requests via the Student Portal. Approved leave protects academic standing and eligibility for certificates.",
+      "is_published": true
+    },
+    {
+      "id": 7,
+      "code": "POL-07",
+      "title": "Student Conduct, Complaints, Grievances & Appeals",
+      "title_ur": "طلبہ کا نظم و ضبط، شکایات اور اپیل پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "All Portal Users",
+      "summary": "Structured confidential grievance filing, SLA review, non-retaliation guarantee, and transparent appeal outcomes.",
+      "body": "Any student, agent, or instructor may lodge a formal fee, attendance, conduct, safeguarding, or commission grievance from their portal. Every ticket receives an immutable audit record and Principal review.",
+      "is_published": true
+    },
+    {
+      "id": 8,
+      "code": "POL-08",
+      "title": "Online Learning, Live Classes, Recordings & Acceptable Use",
+      "title_ur": "آن لائن کلاسز، ریکارڈنگز اور مناسب استعمال کی پالیسی",
+      "version": "1.9",
+      "effective_date": "2026-12-01",
+      "audience": "Online & Hybrid Students",
+      "summary": "Respectful classroom conduct, anti-piracy protection on recorded lectures, and authorized lab usage.",
+      "body": "Recorded lectures and lab notes are licensed solely for enrolled students. Unauthorized redistribution, screen-scraping, or sharing credentials violates institute acceptable use rules and risks account suspension.",
+      "is_published": true
+    },
+    {
+      "id": 9,
+      "code": "POL-09",
+      "title": "Assessment, Online Quizzes, Certificates & Verification",
+      "title_ur": "امتحانات، آن لائن کوئز اور سرٹیفکیٹ کی تصدیق پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "Students, Faculty & Employers",
+      "summary": "Integrity rules for practical assignments, auto-graded quizzes, and public CERT-TGI verification.",
+      "body": "Certificates are awarded upon passing practical assignments and course quizzes. Every certificate carries a unique verifiable CERT-TGI code checkable publicly by employers.",
+      "is_published": true
+    },
+    {
+      "id": 10,
+      "code": "POL-10",
+      "title": "Scholarships, Merit Discounts & Financial Assistance",
+      "title_ur": "اسکالرشپس، میرٹ ڈسکاؤنٹ اور مالی معاونت پالیسی",
+      "version": "2.0",
+      "effective_date": "2026-12-01",
+      "audience": "Prospective & Current Students",
+      "summary": "Need-based and merit-based fee concessions reviewed transparently by Institute Administration.",
+      "body": "Deserving learners facing financial hardship may apply for partial scholarships or installment concessions via the Public Scholarship Form. Approved concessions are documented transparently in the financial ledger.",
+      "is_published": true
+    }
+  ],
+  "policy_acceptances": [],
+  "risk_flags": [],
+  "teacher_performance_settings": {
+    "min_teacher_rating": 3.5,
+    "min_health_score": 70,
+    "min_lecture_feedback_score": 3.5,
+    "max_negative_feedback_pct": 30,
+    "min_lecture_completion_pct": 60,
+    "warning_threshold": 70,
+    "warnings_before_suspension": 3,
+    "warning_expiry_days": 90,
+    "suspension_duration_days": 14,
+    "review_period_days": 30,
+    "min_feedback_for_penalty": 3,
+    "insufficient_data_policy": "NEUTRAL_EXCLUDE",
+    "weight_lecture_satisfaction": 35,
+    "weight_teacher_rating": 25,
+    "weight_teaching_performance": 20,
+    "weight_lecture_completion": 10,
+    "weight_admin_compliance": 10,
+    "band_excellent": 90,
+    "band_good": 80,
+    "band_average": 70,
+    "band_needs_improvement": 50,
+    "rules_enabled": {
+      "min_rating": true,
+      "min_health_score": true,
+      "min_lecture_feedback": true,
+      "max_negative_pct": true,
+      "min_lecture_completion": true,
+      "progressive_auto_warning": true,
+      "progressive_auto_suspension": true
+    },
+    "max_appeal_file_mb": 10,
+    "allow_appeal_resubmit": true,
+    "allow_new_appeal_after_reject": true,
+    "email_notifications_enabled": true,
+    "per_teacher_overrides": {},
+    "updated_at": "2026-12-14T19:19:30.157Z"
+  },
+  "teacher_performance": [],
+  "teacher_feedback": [],
+  "teacher_health_history": [],
+  "teacher_warnings": [],
+  "teacher_suspensions": [],
+  "teacher_improvement_plans": [],
+  "teacher_status_history": [],
+  "teacher_audit_logs": [],
+  "teacher_appeals": [],
+  "teacher_appeal_attachments": [],
+  "teacher_appeal_comments": [],
+  "teacher_appeal_history": [],
+  "teacher_appeal_reviews": [],
+  "services_catalog": [
+    {
+      "id": 1,
+      "service_code": "SVC-LAB-DAILY",
+      "name": "Dedicated Campus Lab Workstation Pass",
+      "name_ur": "وقف شدہ کمپیوٹر لیب پاس (روزانہ)",
+      "category": "LAB_ACCESS",
+      "description": "Daily high-speed computer workstation, Helium 10 / Shopify tool access, and mentor check-in.",
+      "description_ur": "روزانہ کمپیوٹر لیب، پریکٹیکل ٹولز اور مینٹر رہنمائی کی سہولت۔",
+      "billing_cycle": "DAILY",
+      "credit_cost": 10,
+      "price_pkr": 100,
+      "trial_days": 0,
+      "grace_period_days": 1,
+      "partial_collection_enabled": false,
+      "suspension_policy": "SUSPEND_ON_DUE",
+      "min_balance_required": 10,
+      "auto_renew_default": true,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "service_code": "SVC-MENTOR-WEEKLY",
+      "name": "Weekly 1-on-1 Mentor Audit & Tools Suite",
+      "name_ur": "ہفتہ وار مینٹر آڈٹ اور ٹولز پیکج",
+      "category": "MENTORSHIP",
+      "description": "Weekly private store/code review session plus shared pro marketplace research tools.",
+      "description_ur": "ہفتہ وار 1-آن-1 مینٹر آڈٹ اور پریمیم ریسرچ ٹولز تک رسائی۔",
+      "billing_cycle": "WEEKLY",
+      "credit_cost": 50,
+      "price_pkr": 500,
+      "trial_days": 0,
+      "grace_period_days": 2,
+      "partial_collection_enabled": true,
+      "suspension_policy": "SUSPEND_ON_DUE",
+      "min_balance_required": 50,
+      "auto_renew_default": true,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 3,
+      "service_code": "SVC-CLOUD-MONTHLY",
+      "name": "Monthly Cloud Sandbox & Seller Tools Pack",
+      "name_ur": "ماہانہ کلاؤڈ سینڈ باکس اور سیلر ٹولز پیکج",
+      "category": "CLOUD_TOOLS",
+      "description": "Monthly hosting sandbox, Amazon/Shopify analytics suite, and priority technical support.",
+      "description_ur": "ماہانہ کلاؤڈ سرور سینڈ باکس، ای کامرس ٹولز اور ترجیحی سپورٹ۔",
+      "billing_cycle": "MONTHLY",
+      "credit_cost": 200,
+      "price_pkr": 2000,
+      "trial_days": 0,
+      "grace_period_days": 3,
+      "partial_collection_enabled": true,
+      "suspension_policy": "SUSPEND_ON_DUE",
+      "min_balance_required": 200,
+      "auto_renew_default": true,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 4,
+      "service_code": "SVC-CV-ONETIME",
+      "name": "Verified Freelance Profile & Resume Setup",
+      "name_ur": "فری لانس پروفائل اور سی وی سیٹ اپ (ایک بار)",
+      "category": "CAREER_SERVICE",
+      "description": "One-time Upwork/Fiverr portfolio review, resume formatting, and LinkedIn headline audit.",
+      "description_ur": "اپ ورک/فائیور پروفائل سیٹ اپ، سی وی ریویو اور لنکڈان آڈٹ۔",
+      "billing_cycle": "ONE_TIME",
+      "credit_cost": 30,
+      "price_pkr": 300,
+      "trial_days": 0,
+      "grace_period_days": 0,
+      "partial_collection_enabled": false,
+      "suspension_policy": "IMMEDIATE_CANCEL",
+      "min_balance_required": 30,
+      "auto_renew_default": false,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "service_subscriptions": [],
+  "service_billing_transactions": [],
+  "wallet_ledger": [
+    {
+      "id": 1,
+      "ledger_code": "LED-1001",
+      "user_id": 4,
+      "account_bucket": "COURSE_PREPAID",
+      "direction": "CREDIT",
+      "amount_pkr": 4000,
+      "credits_delta": 0,
+      "balance_after_pkr": 4000,
+      "balance_after_credits": 150,
+      "category": "COURSE_PREPAID_BALANCE",
+      "reference_key": "SEED-PREPAID-4",
+      "note": "Verified prepaid tuition reserve available for weekly installments.",
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "outstanding_obligations": [],
+  "billing_job_runs": [
+    {
+      "id": 10,
+      "run_code": "BRUN-1011",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T20:09:30.246Z",
+      "completed_at": "2026-12-14T20:09:30.246Z"
+    },
+    {
+      "id": 9,
+      "run_code": "BRUN-1010",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T20:04:30.245Z",
+      "completed_at": "2026-12-14T20:04:30.245Z"
+    },
+    {
+      "id": 8,
+      "run_code": "BRUN-1009",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:59:30.244Z",
+      "completed_at": "2026-12-14T19:59:30.244Z"
+    },
+    {
+      "id": 7,
+      "run_code": "BRUN-1008",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:54:30.242Z",
+      "completed_at": "2026-12-14T19:54:30.242Z"
+    },
+    {
+      "id": 6,
+      "run_code": "BRUN-1007",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:49:30.241Z",
+      "completed_at": "2026-12-14T19:49:30.241Z"
+    },
+    {
+      "id": 5,
+      "run_code": "BRUN-1006",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:44:30.240Z",
+      "completed_at": "2026-12-14T19:44:30.240Z"
+    },
+    {
+      "id": 4,
+      "run_code": "BRUN-1005",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:39:30.239Z",
+      "completed_at": "2026-12-14T19:39:30.239Z"
+    },
+    {
+      "id": 3,
+      "run_code": "BRUN-1004",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:34:30.237Z",
+      "completed_at": "2026-12-14T19:34:30.237Z"
+    },
+    {
+      "id": 2,
+      "run_code": "BRUN-1003",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:29:30.237Z",
+      "completed_at": "2026-12-14T19:29:30.238Z"
+    },
+    {
+      "id": 1,
+      "run_code": "BRUN-1002",
+      "trigger_source": "SCHEDULER",
+      "status": "COMPLETED",
+      "summary_json": {
+        "trigger_source": "SCHEDULER",
+        "as_of_date": "2026-12-14",
+        "course_deductions": 0,
+        "course_holds": 0,
+        "service_renewals": 0,
+        "service_holds": 0,
+        "low_balance_alerts": 0,
+        "errors": []
+      },
+      "started_at": "2026-12-14T19:24:30.237Z",
+      "completed_at": "2026-12-14T19:24:30.237Z"
+    }
+  ],
+  "chat_conversations": [],
+  "chat_messages": [],
+  "chatbot_faqs": [
+    {
+      "id": 1,
+      "topic_key": "registration",
+      "keywords": [
+        "register",
+        "registration",
+        "admission",
+        "apply",
+        "cnic",
+        "bay-form",
+        "enroll form",
+        "داخلہ",
+        "رجسٹریشن",
+        "فارم"
+      ],
+      "question_en": "How do I apply for admission and registration?",
+      "question_ur": "میں داخلے اور رجسٹریشن کے لیے کیسے اپلائی کروں؟",
+      "answer_en": "Open Admissions & Registration, fill in your personal & guardian details, select Student or Agent role, upload your authentic CNIC or Bay-Form plus passport photo, and submit for Admin approval to receive your permanent Static ID.",
+      "answer_ur": "داخلہ اور رجسٹریشن صفحہ کھولیں، اپنی اور سرپرست کی تفصیلات درج کریں، اسٹوڈنٹ یا ایجنٹ منتخب کریں، اصل شناختی کارڈ یا ب فارم اور تصویر اپ لوڈ کریں اور ایڈمن کی منظوری کے بعد اپنا مستقل اسٹیٹک آئی ڈی حاصل کریں۔",
+      "action_label_en": "Open Admissions Form",
+      "action_label_ur": "داخلہ فارم کھولیں",
+      "action_url": "/admissions-registration/AdmissionsRegistration.html",
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "topic_key": "login",
+      "keywords": [
+        "login",
+        "sign in",
+        "password",
+        "otp",
+        "2fa",
+        "static id",
+        "forgot",
+        "لاگ ان",
+        "پاس ورڈ",
+        "او ٹی پی"
+      ],
+      "question_en": "How do I log in or verify my password / 2FA?",
+      "question_ur": "میں لاگ ان کیسے کروں یا پاس ورڈ / 2FA کی تصدیق کیسے کروں؟",
+      "answer_en": "Use your registered Email or Static ID (e.g., TGI-STU-1042 / TGI-AGT-0419) on the Sign-In page. First-time approved users can claim their password once, and optional 2FA OTP protects Email, SMS, or WhatsApp logins.",
+      "answer_ur": "سائن ان صفحے پر اپنا رجسٹرڈ ای میل یا اسٹیٹک آئی ڈی استعمال کریں۔ پہلی بار منظور شدہ صارفین ایک بار اپنا پاس ورڈ سیٹ کر سکتے ہیں اور 2FA OTP سیکیورٹی فعال کر سکتے ہیں۔",
+      "action_label_en": "Go to Sign In",
+      "action_label_ur": "سائن ان پر جائیں",
+      "action_url": "/login/Login.html",
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "topic_key": "courses",
+      "keywords": [
+        "course",
+        "courses",
+        "amazon",
+        "shopify",
+        "web",
+        "cit",
+        "python",
+        "seo",
+        "syllabus",
+        "کورس",
+        "کورسز",
+        "ایمازون"
+      ],
+      "question_en": "What courses and batch timings are offered?",
+      "question_ur": "کون سے کورسز اور بیچ کے اوقات دستیاب ہیں؟",
+      "answer_en": "We offer 20 practical courses across E-Commerce (Amazon, Shopify, eBay, TikTok Shop, Daraz, Walmart), Digital Skills (SEO, Video Editing, Graphics, Freelancing, Digital Marketing), Programming (Python, C/C++, Web Dev), and IT Foundations (C.I.T, O.M.C, Windows Server, Data Entry) in Online Day/Night & Physical Day/Evening shifts.",
+      "answer_ur": "ادارے میں ای کامرس، ڈیجیٹل سکلز، پروگرامنگ اور آئی ٹی کے 20 پریکٹیکل کورسز آن لائن (دن/رات) اور فزیکل (دن/شام) بیچز میں کروائے جاتے ہیں۔",
+      "action_label_en": "Browse All 20 Courses",
+      "action_label_ur": "تمام 20 کورسز دیکھیں",
+      "action_url": "/home/Home.html#courses",
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "topic_key": "fees",
+      "keywords": [
+        "fee",
+        "fees",
+        "price",
+        "package",
+        "tier",
+        "pkr",
+        "cost",
+        "فیس",
+        "پیکج",
+        "قیمت"
+      ],
+      "question_en": "How are course fees and packages structured?",
+      "question_ur": "کورس کی فیس اور پیکجز کا نظام کیا ہے؟",
+      "answer_en": "Every course offers three Admin-configured tiers: Foundation, Standard Lab (with verified QR certificate & job board access), and Pro Mentorship (with 1-on-1 audits). Full course details and Policy/Feature videos are visible before enrollment.",
+      "answer_ur": "ہر کورس کے تین پیکجز ہیں: فاؤنڈیشن، اسٹینڈرڈ لیب (سرٹیفکیٹ اور جاب پورٹل سمیت) اور پرو مینٹرشپ۔ داخلے سے پہلے کورس کی فیچر اور پالیسی ویڈیو بھی دیکھی جا سکتی ہے۔",
+      "action_label_en": "View Fee & Course Checkout",
+      "action_label_ur": "فیس چیک آؤٹ دیکھیں",
+      "action_url": "/fee-checkout/FeeCheckout.html",
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "topic_key": "weekly_payments",
+      "keywords": [
+        "weekly",
+        "installment",
+        "two weeks",
+        "2 weeks",
+        "advance",
+        "prepaid",
+        "deduction",
+        "ہفتہ وار",
+        "قسط",
+        "دو ہفتے"
+      ],
+      "question_en": "How do two-week advance enrollment & weekly course payments work?",
+      "question_ur": "دو ہفتوں کی ایڈوانس ادائیگی اور ہفتہ وار کورس فیس کیسے کام کرتی ہے؟",
+      "answer_en": "At enrollment you pay your first 2 weeks in advance from your Course Wallet, unlocking instant enrollment and setting your next due date +14 days ahead. Starting Week 3, weekly installments deduct automatically from your prepaid wallet without double-charging.",
+      "answer_ur": "داخلے کے وقت آپ اپنے کورس والٹ سے پہلے 2 ہفتوں کی فیس ایڈوانس ادا کرتے ہیں جس سے اگلی ادائیگی 14 دن بعد مقرر ہوتی ہے۔ تیسرے ہفتے سے ہفتہ وار قسط خودکار طریقے سے کٹتی ہے۔",
+      "action_label_en": "Open Student Finance",
+      "action_label_ur": "فنانس سیکشن کھولیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#finance",
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "topic_key": "deposit_instructions",
+      "keywords": [
+        "deposit",
+        "topup",
+        "top-up",
+        "meezan",
+        "jazzcash",
+        "easypaisa",
+        "bank",
+        "tid",
+        "receipt",
+        "ڈپازٹ",
+        "بینک",
+        "ایزی پیسہ"
+      ],
+      "question_en": "How do I deposit money or submit a payment receipt?",
+      "question_ur": "رقم جمع کروانے اور رسید اپ لوڈ کرنے کا طریقہ کیا ہے؟",
+      "answer_en": "Transfer your funds to our active Meezan Bank IBAN, JazzCash Merchant, or Easypaisa Official account listed in the portal Finance section, then submit the exact PKR amount, unique Transaction ID (TID), and receipt screenshot.",
+      "answer_ur": "پورٹل کے فنانس سیکشن میں درج میزان بینک، جاز کیش یا ایزی پیسہ اکاؤنٹ میں رقم بھیجیں اور درست رقم، ٹرانزیکشن آئی ڈی اور رسید جمع کروائیں۔",
+      "action_label_en": "Go to Deposit Desk",
+      "action_label_ur": "ڈپازٹ سیکشن کھولیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#finance",
+      "is_active": 1
+    },
+    {
+      "id": 7,
+      "topic_key": "payment_approval",
+      "keywords": [
+        "approve",
+        "approval",
+        "pending",
+        "verified",
+        "rejected",
+        "confirmation",
+        "منظوری",
+        "تصدیق"
+      ],
+      "question_en": "How long does payment approval take and what happens after approval?",
+      "question_ur": "ادائیگی کی منظوری میں کتنا وقت لگتا ہے اور منظوری کے بعد کیا ہوتا ہے؟",
+      "answer_en": "Once Admin verifies your TID and slip, your wallet balance updates immediately in real time without refreshing the page, any held course/service obligations settle automatically, and you receive an instant notification.",
+      "answer_ur": "ایڈمن کی جانب سے رسید کی تصدیق ہوتے ہی آپ کا والٹ بیلنس بغیر ریفریش کے فوراً اپ ڈیٹ ہو جاتا ہے، زیر التوا بل خودکار طریقے سے ادا ہو جاتے ہیں اور نوٹیفکیشن ملتا ہے۔",
+      "action_label_en": "Check Transaction History",
+      "action_label_ur": "لین دین کا ریکارڈ دیکھیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#finance",
+      "is_active": 1
+    },
+    {
+      "id": 8,
+      "topic_key": "wallet_balance",
+      "keywords": [
+        "wallet",
+        "balance",
+        "withdrawable",
+        "credit balance",
+        "reserved",
+        "ledger",
+        "والٹ",
+        "بیلنس"
+      ],
+      "question_en": "What is the difference between Prepaid Course Wallet, Credit Balance, and Withdrawable Balance?",
+      "question_ur": "کورس والٹ، کریڈٹ بیلنس اور قابلِ نکلوائی بیلنس میں کیا فرق ہے؟",
+      "answer_en": "Prepaid Course Wallet (PKR) covers course enrollments & weekly tuition only. Service & Credit Balance covers automated credit services & hourly tools. Withdrawable Balance covers verified referral/commission earnings eligible for PKR payout.",
+      "answer_ur": "پری پیڈ کورس والٹ صرف کورس فیس اور ہفتہ وار اقساط کے لیے ہے، کریڈٹ بیلنس سروسز کے لیے ہے، جبکہ قابلِ نکلوائی بیلنس تصدیق شدہ کمیشن اور ریفرل کمائی ہے۔",
+      "action_label_en": "View Wallet Breakdown",
+      "action_label_ur": "والٹ تفصیلات دیکھیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#finance",
+      "is_active": 1
+    },
+    {
+      "id": 9,
+      "topic_key": "service_activation",
+      "keywords": [
+        "service",
+        "services",
+        "activate",
+        "activation",
+        "subscription",
+        "lab pass",
+        "sandbox",
+        "سروس",
+        "سروسز",
+        "سبسکرپشن"
+      ],
+      "question_en": "How do I activate automated Credit-Based Services?",
+      "question_ur": "کریڈٹ پر مبنی سروسز کیسے فعال کی جاتی ہیں؟",
+      "answer_en": "Open the Credit Services tab in your Student Dashboard, pick a Daily, Weekly, Monthly, or One-Time service, review the charge preview (credit cost, remaining balance, and next renewal date), and confirm activation in one click.",
+      "answer_ur": "اسٹوڈنٹ ڈیش بورڈ میں کریڈٹ سروسز ٹیب کھولیں، مطلوبہ سروس منتخب کریں، چارجز اور تجدید کی تاریخ کا جائزہ لے کر فعال کریں۔",
+      "action_label_en": "Browse Credit Services",
+      "action_label_ur": "کریڈٹ سروسز دیکھیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#services",
+      "is_active": 1
+    },
+    {
+      "id": 10,
+      "topic_key": "credit_deductions",
+      "keywords": [
+        "deduct",
+        "deduction",
+        "auto-renew",
+        "renewal",
+        "low balance",
+        "grace",
+        "کٹوتی",
+        "تجدید"
+      ],
+      "question_en": "How do automated credit deductions and low-balance reminders work?",
+      "question_ur": "خودکار کریڈٹ کٹوتی اور کم بیلنس کے الرٹ کیسے کام کرتے ہیں؟",
+      "answer_en": "Active subscriptions renew automatically per their cycle using unique period billing keys so you are never charged twice for the same cycle. If credits are low, you receive one daily reminder and an immediate notification before suspension.",
+      "answer_ur": "فعال سروسز اپنے شیڈول کے مطابق خودکار طریقے سے تجدید ہوتی ہیں اور ڈپلیکیٹ کٹوتی نہیں ہوتی۔ بیلنس کم ہونے پر روزانہ ایک یاددہانی نوٹیفکیشن بھیجا جاتا ہے۔",
+      "action_label_en": "Manage Subscriptions",
+      "action_label_ur": "سبسکرپشنز دیکھیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#services",
+      "is_active": 1
+    },
+    {
+      "id": 11,
+      "topic_key": "suspension",
+      "keywords": [
+        "suspend",
+        "suspended",
+        "hold",
+        "risk hold",
+        "billing hold",
+        "warning",
+        "معطل",
+        "ہولڈ",
+        "وارننگ"
+      ],
+      "question_en": "Why can an account or service be placed on hold or suspended?",
+      "question_ur": "اکاؤنٹ یا سروس معطل یا ہولڈ کیوں ہو سکتی ہے؟",
+      "answer_en": "Billing holds occur if scheduled course payments or service renewals lack sufficient funds after the grace period; approving a top-up restores access automatically. Policy/Health/Risk holds require Admin review or an Appeal.",
+      "answer_ur": "بیلنس کم ہونے یا مقررہ وقت گزرنے پر بلنگ ہولڈ لگتا ہے جو ڈپازٹ منظور ہوتے ہی خود بخود ختم ہو جاتا ہے، جبکہ پالیسی یا رسک ہولڈ ایڈمن ریویو یا اپیل سے حل ہوتا ہے۔",
+      "action_label_en": "Check Account Status",
+      "action_label_ur": "اکاؤنٹ اسٹیٹس دیکھیں",
+      "action_url": "/student-dashboard/StudentDashboard.html",
+      "is_active": 1
+    },
+    {
+      "id": 12,
+      "topic_key": "appeals",
+      "keywords": [
+        "appeal",
+        "grievance",
+        "dispute",
+        "review",
+        "restore",
+        "reopen",
+        "اپیل",
+        "شکایت"
+      ],
+      "question_en": "How do I submit an appeal or formal grievance?",
+      "question_ur": "میں اپیل یا باقاعدہ شکایت کیسے جمع کروا سکتا ہوں؟",
+      "answer_en": "Faculty members can file suspension appeals with supporting evidence in the Faculty Health Portal; Students and Agents can submit grievances or payout hold appeals from their Dashboard Support & Grievances section.",
+      "answer_ur": "اساتذہ ہیلتھ پورٹل سے شواہد کے ساتھ اپیل جمع کر سکتے ہیں، جبکہ طلبہ اور ایجنٹس اپنے ڈیش بورڈ کے شکایات اور سپورٹ سیکشن سے اپیل دائر کر سکتے ہیں۔",
+      "action_label_en": "View Policies & Appeals",
+      "action_label_ur": "پالیسیاں اور اپیل دیکھیں",
+      "action_url": "/legal/PoliciesCentre.html",
+      "is_active": 1
+    },
+    {
+      "id": 13,
+      "topic_key": "referrals",
+      "keywords": [
+        "referral",
+        "share",
+        "invite",
+        "promo code",
+        "bonus",
+        "ریفرل",
+        "شیئر",
+        "بونس"
+      ],
+      "question_en": "How does the Student & Community Referral program work?",
+      "question_ur": "اسٹوڈنٹ ریفرل پروگرام کیسے کام کرتا ہے؟",
+      "answer_en": "Verified users receive a personal referral code/link. When referred learners verify identity and settle fees, you earn referral credits and fee commission once vesting requirements clear (no self-referrals allowed).",
+      "answer_ur": "تصدیق شدہ صارفین کو ذاتی ریفرل لنک ملتا ہے۔ نئے طالب علم کے داخلے اور فیس کی تصدیق پر آپ کو ریفرل کریڈٹس ملتے ہیں۔",
+      "action_label_en": "Open Referral & Share Tab",
+      "action_label_ur": "ریفرل سیکشن کھولیں",
+      "action_url": "/student-dashboard/StudentDashboard.html#referrals",
+      "is_active": 1
+    },
+    {
+      "id": 14,
+      "topic_key": "agent_commission",
+      "keywords": [
+        "agent",
+        "commission",
+        "vesting",
+        "target",
+        "salary",
+        "payout",
+        "withdraw",
+        "ایجنٹ",
+        "کمیشن",
+        "ہدف"
+      ],
+      "question_en": "How do Agent targets, commission vesting, and withdrawals work?",
+      "question_ur": "ایجنٹ کے اہداف، کمیشن ویسٹنگ اور رقم نکلوانے کا طریقہ کیا ہے؟",
+      "answer_en": "Agents activate monthly Target Packages, track verified admissions live, and earn commission that moves from Pending Unvested to Withdrawable once student identity and first-month fee clear. Verified bank/IBAN payouts are approved by Admin.",
+      "answer_ur": "ایجنٹس ماہانہ ٹارگٹ پیکج فعال کرتے ہیں اور منظور شدہ داخلوں پر کمیشن کماتے ہیں جو ویسٹنگ مکمل ہونے کے بعد قابلِ نکلوائی ہو جاتا ہے۔",
+      "action_label_en": "Open Agent Dashboard",
+      "action_label_ur": "ایجنٹ ڈیش بورڈ کھولیں",
+      "action_url": "/agent-dashboard/AgentDashboard.html",
+      "is_active": 1
+    },
+    {
+      "id": 15,
+      "topic_key": "support",
+      "keywords": [
+        "support",
+        "help",
+        "chat",
+        "whatsapp",
+        "ticket",
+        "contact",
+        "human",
+        "agent support",
+        "مدد",
+        "سپورٹ",
+        "چیٹ",
+        "واٹس ایپ"
+      ],
+      "question_en": "How can I talk to human support via Live Chat, Ticket, or WhatsApp?",
+      "question_ur": "میں لائیو چیٹ، ٹکٹ یا واٹس ایپ کے ذریعے سپورٹ ٹیم سے کیسے رابطہ کروں؟",
+      "answer_en": "Click \"Connect to Live Chat\" right inside this widget (for logged-in users), create a formal Support Ticket with priority tracking, or tap WhatsApp Support to open an instant chat with our Mian Channu support desk.",
+      "answer_ur": "لاگ ان صارفین اسی ونڈو سے لائیو چیٹ یا سپورٹ ٹکٹ شروع کر سکتے ہیں، یا واٹس ایپ بٹن کے ذریعے میاں چنوں سپورٹ ڈیسک سے فوری رابطہ کر سکتے ہیں۔",
+      "action_label_en": "Open Contact & Help Desk",
+      "action_label_ur": "ہیلپ ڈیسک کھولیں",
+      "action_url": "/resources-faq-contact/ResourcesFaqContact.html",
+      "is_active": 1
+    }
+  ],
+  "system_activity_logs": [
+    {
+      "id": 1,
+      "actor_id": 1,
+      "actor_name": "M Awais (Principal Admin)",
+      "actor_role": "ADMIN",
+      "event_type": "SYSTEM_UPGRADE_READY",
+      "summary": "Real-time updates, 2-week advance course billing, automated credit services, and live chat desk initialized.",
+      "metadata": {},
+      "created_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "schema_migrations": [
+    {
+      "id": 1,
+      "version": "001_initial_schema",
+      "name": "Initial 32-Table Schema",
+      "checksum": "baseline-001",
+      "status": "APPLIED",
+      "duration_ms": 0,
+      "applied_by": 1,
+      "applied_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "version": "002_realtime_billing_chat",
+      "name": "Realtime Updates, Credit Billing & Live Chat",
+      "checksum": "baseline-002",
+      "status": "APPLIED",
+      "duration_ms": 0,
+      "applied_by": 1,
+      "applied_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "backup_history": [],
+  "backup_schedule": {
+    "enabled": false,
+    "frequency": "DAILY",
+    "include_db": true,
+    "include_files": true,
+    "retention_count": 10,
+    "max_storage_mb": 500,
+    "last_run_at": null,
+    "next_run_at": null
+  },
+  "system_update_logs": [],
+  "maintenance_mode": {
+    "enabled": false,
+    "message": "Scheduled system update in progress. Portal services will resume momentarily.",
+    "started_at": null,
+    "enabled_by": null
+  },
+  "api_config": {
+    "global_enabled": true,
+    "active_version": "v1",
+    "default_rate_limit_per_min": 120,
+    "allow_public_registration": true,
+    "require_api_key_for_mobile": true,
+    "maintenance_message": ""
+  },
+  "api_keys": [],
+  "api_usage_logs": [],
+  "refresh_tokens": [],
+  "user_devices": [],
+  "email_settings": {
+    "provider": "NONE",
+    "smtp_host": "",
+    "smtp_port": 587,
+    "encryption": "STARTTLS",
+    "smtp_user": "",
+    "smtp_pass_enc": "",
+    "last_password_status": "UNSET",
+    "sender_name": "The Grapes Institute",
+    "sender_email": "noreply@thegrapesofficial.com",
+    "reply_to": "noreply@thegrapesofficial.com",
+    "is_configured": false,
+    "is_verified": false,
+    "last_verified_at": null,
+    "last_error": "",
+    "dns_domain": "thegrapesofficial.com",
+    "dkim_selector": "tgi",
+    "updated_at": "2026-12-14T19:19:30.157Z"
+  },
+  "email_logs": [],
+  "otp_settings": {
+    "otp_length": 6,
+    "expiry_seconds": 600,
+    "resend_cooldown_seconds": 60,
+    "max_verify_attempts": 5,
+    "max_resend_attempts": 5,
+    "daily_cap_per_user": 15,
+    "lockout_minutes": 15,
+    "auto_require_on_domain": true,
+    "flows": {
+      "student_registration": false,
+      "agent_registration": false,
+      "login": false,
+      "password_reset": true,
+      "sensitive_actions": false
+    },
+    "channels": {
+      "email": true,
+      "phone": true,
+      "whatsapp": true
+    },
+    "template_en": "Your The Grapes Institute verification code is {{CODE}}. Valid for {{MINUTES}} minutes. Never share this code.",
+    "template_ur": "دی گریپس انسٹی ٹیوٹ کا تصدیقی کوڈ {{CODE}} ہے۔ یہ {{MINUTES}} منٹ کے لیے کارآمد ہے۔",
+    "updated_at": "2026-12-14T19:19:30.157Z"
+  },
+  "announcement_bars": [
+    {
+      "id": 1,
+      "title": "Admissions Open — Winter / Spring 2026–2027 Batches",
+      "title_ur": "داخلے جاری ہیں — ونٹر / اسپرنگ بیچز",
+      "message": "Admissions Open in Mian Channu & Worldwide Online (Day, Night & Evening). Apply now for verified Static ID & lab seats.",
+      "message_ur": "میاں چنوں کیمپس اور آن لائن کلاسز میں داخلے جاری ہیں۔ اپنا تصدیق شدہ اسٹیٹک آئی ڈی حاصل کرنے کے لیے اپلائی کریں۔",
+      "cta_text": "Apply Now",
+      "cta_text_ur": "ابھی اپلائی کریں",
+      "cta_url": "/admissions-registration/AdmissionsRegistration.html",
+      "icon_name": "campaign",
+      "bg_color": "#14213D",
+      "text_color": "#FFFFFF",
+      "font_size_px": 13,
+      "scrolling_enabled": false,
+      "scroll_speed_sec": 20,
+      "audiences": [
+        "ALL",
+        "PUBLIC",
+        "STUDENT",
+        "AGENT"
+      ],
+      "page_scope": "ALL",
+      "priority": 10,
+      "starts_at": null,
+      "ends_at": null,
+      "is_active": 1,
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "promotions": [
+    {
+      "id": 1,
+      "promo_code": "GRAPES10",
+      "title": "10% Tuition Fee Concession Offer",
+      "title_ur": "ٹیوشن فیس پر 10% رعایت کی آفر",
+      "promo_type": "COURSE_DISCOUNT",
+      "discount_kind": "PERCENT",
+      "discount_value": 10,
+      "max_discount_pkr": 3000,
+      "min_spend_pkr": 5000,
+      "target_scope": "ALL",
+      "eligible_role": "STUDENT",
+      "usage_limit": 500,
+      "per_user_limit": 1,
+      "used_count": 0,
+      "banner_text": "Use code GRAPES10 at checkout for 10% instant tuition concession.",
+      "starts_at": null,
+      "ends_at": null,
+      "is_active": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "popup_messages": [],
+  "admin_roles": [
+    {
+      "role_key": "SUPER_ADMIN",
+      "display_name": "Super Administrator",
+      "description": "Full unrestricted control over backups, migrations, security, RBAC, finance, campaigns, and configuration.",
+      "permissions": [
+        "*"
+      ],
+      "is_system": true
+    },
+    {
+      "role_key": "ADMISSIONS_OFFICER",
+      "display_name": "Admissions Officer",
+      "description": "Verify CNIC/Bay-Form identities, manage student/agent applications, and moderate courses/batches.",
+      "permissions": [
+        "admissions",
+        "users",
+        "courses",
+        "faculty",
+        "dashboard"
+      ],
+      "is_system": true
+    },
+    {
+      "role_key": "FINANCE_MANAGER",
+      "display_name": "Finance & Billing Manager",
+      "description": "Approve deposits, manage wallets, service billing, agent payouts, promotions, and exports.",
+      "permissions": [
+        "finance",
+        "services",
+        "promotions",
+        "exports",
+        "dashboard"
+      ],
+      "is_system": true
+    },
+    {
+      "role_key": "SUPPORT_LEAD",
+      "display_name": "Support & Campaigns Lead",
+      "description": "Handle Live Chat, Support Tickets, announcements, popups, and WhatsApp/chatbot FAQs.",
+      "permissions": [
+        "support",
+        "chat",
+        "campaigns",
+        "dashboard"
+      ],
+      "is_system": true
+    }
+  ],
+  "dashboard_configs": {
+    "STUDENT": {
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "label_ur": "جائزہ",
+          "enabled": true
+        },
+        {
+          "key": "learning",
+          "label": "Courses & Notes",
+          "label_ur": "کورسز اور نوٹس",
+          "enabled": true
+        },
+        {
+          "key": "lectures",
+          "label": "Lectures & Media",
+          "label_ur": "لیکچرز اور میڈیا",
+          "enabled": true
+        },
+        {
+          "key": "services",
+          "label": "Credit Services",
+          "label_ur": "کریڈٹ سروسز",
+          "enabled": true
+        },
+        {
+          "key": "upcoming",
+          "label": "Upcoming Batches",
+          "label_ur": "آنے والے بیچز",
+          "enabled": true
+        },
+        {
+          "key": "jobs",
+          "label": "Course Jobs",
+          "label_ur": "ملازمت کے مواقع",
+          "enabled": true
+        },
+        {
+          "key": "certificates",
+          "label": "Certificates",
+          "label_ur": "اسناد / سرٹیفکیٹس",
+          "enabled": true
+        },
+        {
+          "key": "referrals",
+          "label": "Credits, Hourly & Share",
+          "label_ur": "کریڈٹس، فی گھنٹہ اور شیئرنگ",
+          "enabled": true
+        },
+        {
+          "key": "finance",
+          "label": "Payments & Ledger",
+          "label_ur": "ادائیگیاں اور لیجر",
+          "enabled": true
+        },
+        {
+          "key": "live_chat",
+          "label": "Live Chat Support",
+          "label_ur": "لائیو چیٹ سپورٹ",
+          "enabled": true
+        },
+        {
+          "key": "tickets",
+          "label": "Support Tickets",
+          "label_ur": "سپورٹ ٹکٹس",
+          "enabled": true
+        },
+        {
+          "key": "profile",
+          "label": "Profile & Settings",
+          "label_ur": "پروفائل اور سیٹنگز",
+          "enabled": true
+        }
+      ],
+      "widgets": {
+        "show_wallet_cards": true,
+        "show_progress_card": true,
+        "show_advance_enroll": true,
+        "show_notifications": true,
+        "show_referral_widget": true
+      },
+      "quick_actions": [
+        "fee_checkout",
+        "live_chat",
+        "services"
+      ]
+    },
+    "AGENT": {
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Target & Network",
+          "label_ur": "ہدف اور ریفرل نیٹ ورک",
+          "enabled": true
+        },
+        {
+          "key": "banking",
+          "label": "Banking & Payouts",
+          "label_ur": "بینکنگ اور ادائیگیاں",
+          "enabled": true
+        },
+        {
+          "key": "profile",
+          "label": "Professional Profile",
+          "label_ur": "پروفیشنل پروفائل",
+          "enabled": true
+        },
+        {
+          "key": "updates",
+          "label": "Offers, News & Policies",
+          "label_ur": "آفرز، خبریں اور پالیسیاں",
+          "enabled": true
+        },
+        {
+          "key": "live_chat",
+          "label": "Live Chat Support",
+          "label_ur": "لائیو چیٹ سپورٹ",
+          "enabled": true
+        },
+        {
+          "key": "tickets",
+          "label": "Support Tickets",
+          "label_ur": "سپورٹ ٹکٹس",
+          "enabled": true
+        }
+      ],
+      "widgets": {
+        "show_commission_cards": true,
+        "show_target_progress": true,
+        "show_referral_link": true,
+        "show_notifications": true
+      },
+      "quick_actions": [
+        "copy_referral",
+        "withdraw",
+        "live_chat"
+      ]
+    },
+    "FACULTY": {
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Teaching Overview",
+          "label_ur": "تدریسی جائزہ",
+          "enabled": true
+        },
+        {
+          "key": "health",
+          "label": "Account Health & Rating",
+          "label_ur": "اکاؤنٹ ہیلتھ اور ریٹنگ",
+          "enabled": true
+        },
+        {
+          "key": "modules",
+          "label": "Modules & Assignments",
+          "label_ur": "ماڈیولز اور اسائنمنٹس",
+          "enabled": true
+        },
+        {
+          "key": "appeals",
+          "label": "Warnings & Appeals",
+          "label_ur": "وارننگز اور اپیلیں",
+          "enabled": true
+        },
+        {
+          "key": "profile",
+          "label": "Profile & Security",
+          "label_ur": "پروفائل اور سیکیورٹی",
+          "enabled": true
+        }
+      ],
+      "widgets": {
+        "show_health_gauge": true,
+        "show_rating_breakdown": true,
+        "show_warnings_panel": true
+      },
+      "quick_actions": [
+        "upload_module",
+        "file_appeal"
+      ]
+    }
+  },
+  "hero_settings": {
+    "autoplay": true,
+    "interval_seconds": 7,
+    "show_indicators": true,
+    "fallback_title": "Build Real Digital, E-Commerce & Software Skills",
+    "fallback_subtitle": "Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches. Verified Student & Agent Static IDs issued upon admission approval.",
+    "updated_at": "2026-12-14T19:19:30.157Z"
+  },
+  "hero_slides": [
+    {
+      "id": 1,
+      "slug": "main-campus-hero",
+      "badge_text": "Mian Channu • Practical IT & E-Commerce Training",
+      "badge_text_ur": "میاں چنوں • پریکٹیکل آئی ٹی اور ای کامرس ٹریننگ",
+      "title": "Build Real Digital, E-Commerce & Software Skills",
+      "title_ur": "حقیقی ڈیجیٹل، ای کامرس اور سافٹ ویئر اسکلز سیکھیں",
+      "subtitle": "Train in Amazon, Shopify, Web Development, Python, SEO, and IT Foundations with flexible Online (Day/Night) and Physical (Day/Evening) batches. Verified Student & Agent Static IDs issued upon admission approval.",
+      "subtitle_ur": "آن لائن (دن/رات) اور فزیکل (دن/شام) بیچز کے ساتھ ایمازون، شاپ فائی، ویب ڈویلپمنٹ، پائتھون اور آئی ٹی کورسز کی عملی تربیت حاصل کریں۔",
+      "primary_cta_label": "Start Admission Application",
+      "primary_cta_label_ur": "داخلہ فارم شروع کریں",
+      "primary_cta_url": "../admissions-registration/AdmissionsRegistration.html",
+      "secondary_cta_label": "Browse 20 Courses",
+      "secondary_cta_label_ur": "20 کورسز دیکھیں",
+      "secondary_cta_url": "#courses",
+      "caption_text": "Admin-verified CNIC / Bay-Form admissions & static IDs",
+      "media_type": "IMAGE",
+      "desktop_media_url": "/assets/images/campus_lab.jpg",
+      "mobile_media_url": "/assets/images/campus_lab.jpg",
+      "overlay_opacity": 0.25,
+      "alignment": "LEFT",
+      "sort_order": 1,
+      "status": "PUBLISHED",
+      "is_active": 1,
+      "is_archived": 0,
+      "updated_by": 1,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "hero_versions": [],
+  "media_access_grants": [],
+  "media_ratings": [],
+  "media_comments": [],
+  "media_access_logs": [],
+  "employers": [
+    {
+      "id": 1,
+      "name": "GrapeCommerce Solutions",
+      "industry": "E-Commerce & Marketplace Operations",
+      "city": "Mian Channu / Remote",
+      "website": "https://thegrapesofficial.com",
+      "contact_person": "HR Desk — GrapeCommerce",
+      "contact_email": "careers@thegrapesofficial.com",
+      "contact_phone": "03309996272",
+      "status": "ACTIVE",
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    },
+    {
+      "id": 2,
+      "name": "TechValley Pakistan",
+      "industry": "Software & Web Engineering",
+      "city": "Lahore / Remote",
+      "website": "",
+      "contact_person": "Talent Acquisition Lead",
+      "contact_email": "talent@techvalley.example.pk",
+      "contact_phone": "03048094651",
+      "status": "ACTIVE",
+      "is_archived": 0,
+      "created_at": "2026-12-14T19:19:30.157Z",
+      "updated_at": "2026-12-14T19:19:30.157Z"
+    }
+  ],
+  "job_interviews": [],
+  "audit_annotations": [],
+  "admin_ui_preferences": {},
+  "counters": {
+    "user": 6,
+    "doc": 3,
+    "course": 21,
+    "package": 61,
+    "review": 2,
+    "enrollment": 4,
+    "lecture": 3,
+    "progress": 2,
+    "module": 3,
+    "submission": 2,
+    "subscription": 2,
+    "targetPackage": 4,
+    "referral": 3,
+    "paymentMethod": 4,
+    "tx": 3,
+    "batch": 4,
+    "announcement": 4,
+    "faculty": 3,
+    "cert": 2,
+    "media": 3,
+    "mediaGrant": 1,
+    "mediaRating": 1,
+    "mediaComment": 1,
+    "mediaAccessLog": 1,
+    "heroSlide": 2,
+    "heroVersion": 1,
+    "employer": 3,
+    "job": 5,
+    "jobApp": 1,
+    "jobInterview": 1,
+    "ticket": 2,
+    "ticketMsg": 2,
+    "notification": 3,
+    "audit": 2,
+    "auditAnnotation": 1,
+    "reset": 1,
+    "newsletter": 1,
+    "contact": 1,
+    "attendance": 3,
+    "leaveRequest": 2,
+    "quiz": 3,
+    "quizAttempt": 1,
+    "weeklyFee": 3,
+    "commissionVesting": 3,
+    "seminar": 2,
+    "seminarReg": 2,
+    "scholarship": 1,
+    "lead": 2,
+    "partner": 2,
+    "grievance": 1,
+    "policyAccept": 1,
+    "riskFlag": 1,
+    "teacherFeedback": 1,
+    "teacherHealthHist": 1,
+    "teacherWarning": 1,
+    "teacherSuspension": 1,
+    "teacherPlan": 1,
+    "teacherStatusHist": 1,
+    "teacherAudit": 1,
+    "teacherAppeal": 1,
+    "teacherAppealAttach": 1,
+    "teacherAppealComment": 1,
+    "teacherAppealHist": 1,
+    "teacherAppealReview": 1,
+    "service": 5,
+    "serviceSub": 1,
+    "serviceTx": 1,
+    "ledger": 2,
+    "obligation": 1,
+    "billingRun": 11,
+    "chatConv": 1,
+    "chatMsg": 1,
+    "chatbotFaq": 16,
+    "activityLog": 2,
+    "migration": 3,
+    "backup": 1,
+    "updateLog": 1,
+    "apiKey": 1,
+    "apiLog": 1,
+    "refreshToken": 1,
+    "userDevice": 1,
+    "emailLog": 1,
+    "announcementBar": 2,
+    "promotion": 2,
+    "popupMessage": 1
+  }
+}

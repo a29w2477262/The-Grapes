@@ -116,14 +116,24 @@ function matchesAudienceAndPage(item, role, pagePath) {
   const scope = String(item.page_scope || 'ALL').trim();
   if (!scope || scope.toUpperCase() === 'ALL') return true;
   const p = String(pagePath || '').toLowerCase();
-  return scope.split(',').some((seg) => {
-    const s = seg.trim().toLowerCase();
-    return s && p.includes(s);
+  return scope.split(',').some((rawSeg) => {
+    let s = rawSeg.trim().toLowerCase();
+    if (!s) return false;
+    if (s === 'all' || s === '*') return true;
+    s = s.replace(/^https?:\/\/[^/]+/i, '').replace(/\/+$/, '') || '/';
+    if (s === '/') {
+      return p === '/' || p === '' || p.includes('/home/');
+    }
+    if (s === 'home' || s === '/home') {
+      return p === '/' || p.includes('/home');
+    }
+    return p.includes(s);
   });
 }
 
 // ── PUBLIC / PORTAL CAMPAIGNS, ANNOUNCEMENTS, PROMOTIONS & POPUPS ───────────
 router.get('/public/campaigns', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   const user = getAuthUser(req);
   const role = user ? user.role : 'PUBLIC';
   const pagePath = sanitizeText(req.query.page || '', 120);
@@ -182,6 +192,7 @@ router.get('/public/campaigns', (req, res) => {
 });
 
 router.get('/announcements/active', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   const user = getAuthUser(req);
   const role = user ? user.role : 'PUBLIC';
   const pagePath = sanitizeText(req.query.page || '', 120);
@@ -523,36 +534,44 @@ router.patch('/admin/email-settings', verifySameOriginMutation, requireAdminPerm
 });
 
 router.post('/admin/email-settings/test-connection', verifySameOriginMutation, requireAdminPerm('email_otp', 'manage'), async (req, res) => {
-  const result = await verifySmtpConnection({ actorId: req.user.id });
-  if (!result.verified) {
-    return res.status(400).json({
-      success: false,
-      message: result.error || 'SMTP verification failed.',
-      data: result,
-      errors: [result.error_category || 'SMTP_VERIFY_FAILED']
-    });
+  try {
+    const result = await verifySmtpConnection({ actorId: req.user.id });
+    if (!result.verified) {
+      return res.status(400).json({
+        success: false,
+        message: result.error || 'SMTP verification failed.',
+        data: result,
+        errors: [result.error_category || 'SMTP_VERIFY_FAILED']
+      });
+    }
+    return sendOk(res, 'SMTP server handshake verified successfully!', result);
+  } catch (err) {
+    return sendErr(res, err.message || 'SMTP verification failed.', 500, ['SMTP_VERIFY_ERROR']);
   }
-  return sendOk(res, 'SMTP server handshake verified successfully!', result);
 });
 
 router.post('/admin/email-settings/test-send', verifySameOriginMutation, requireAdminPerm('email_otp', 'manage'), async (req, res) => {
-  const to = sanitizeText(req.body?.to || req.user.email, 160);
-  const out = await sendTransactionalEmail({
-    to,
-    subject: 'The Grapes Institute — SMTP Verification Test Email',
-    text: `Assalam-o-Alaikum! This test email confirms live SMTP delivery from ${db.email_settings?.sender_email || 'noreply@thegrapesofficial.com'} at ${new Date().toISOString()}.`,
-    templateType: 'TEST_EMAIL',
-    flow: 'ADMIN_TEST'
-  });
-  if (!out.sent) {
-    return res.status(400).json({
-      success: false,
-      message: out.error || 'Test email delivery failed.',
-      data: out,
-      errors: [out.error_category || out.status || 'EMAIL_FAILED']
+  try {
+    const to = sanitizeText(req.body?.to || req.user.email, 160);
+    const out = await sendTransactionalEmail({
+      to,
+      subject: 'The Grapes Institute — SMTP Verification Test Email',
+      text: `Assalam-o-Alaikum! This test email confirms live SMTP delivery from ${db.email_settings?.sender_email || 'noreply@thegrapesofficial.com'} at ${new Date().toISOString()}.`,
+      templateType: 'TEST_EMAIL',
+      flow: 'ADMIN_TEST'
     });
+    if (!out.sent) {
+      return res.status(400).json({
+        success: false,
+        message: out.error || 'Test email delivery failed.',
+        data: out,
+        errors: [out.error_category || out.status || 'EMAIL_FAILED']
+      });
+    }
+    return sendOk(res, `Test email sent to ${to} (Message ID: ${out.message_id || 'OK'}).`, out);
+  } catch (err) {
+    return sendErr(res, err.message || 'Test email failed.', 500, ['EMAIL_SEND_ERROR']);
   }
-  return sendOk(res, `Test email sent to ${to} (Message ID: ${out.message_id || 'OK'}).`, out);
 });
 
 router.get('/admin/email-logs', requireAdminPerm('email_otp'), (_req, res) => {
@@ -1074,44 +1093,47 @@ router.get('/admin/demo-records/preview', requireAdminPerm('security_rbac'), (_r
 });
 
 router.post('/admin/demo-records/cleanup', verifySameOriginMutation, requireAdminPerm('*'), async (req, res) => {
-  if (!req.body?.confirm_cleanup) {
-    return sendErr(res, 'Explicit confirmation (confirm_cleanup) required before removing flagged records.', 400);
+  try {
+    if (!req.body?.confirm_cleanup) {
+      return sendErr(res, 'Explicit confirmation (confirm_cleanup) required before removing flagged records.', 400);
+    }
+    const targetIds = Array.isArray(req.body?.user_ids) && req.body.user_ids.length
+      ? new Set(req.body.user_ids.map((n) => Number(n)))
+      : new Set(findSuspiciousDemoUsers().map((u) => u.id));
+
+    const candidates = findSuspiciousDemoUsers().filter((u) => targetIds.has(u.id));
+    if (!candidates.length) {
+      return sendOk(res, 'No matching demo or incomplete test records selected.', { removed_count: 0 });
+    }
+
+    await createBackup({ scope: 'DATABASE', format: 'json', trigger: 'PRE_RESTORE', actorId: req.user.id, note: 'Auto snapshot before demo record cleanup' });
+
+    const removeSet = new Set(candidates.map((c) => c.id));
+    db.users = db.users.filter((u) => !removeSet.has(u.id));
+    db.identity_documents = db.identity_documents.filter((d) => !removeSet.has(d.user_id));
+    db.enrollments = db.enrollments.filter((e) => !removeSet.has(e.student_id));
+    db.agent_profiles = db.agent_profiles.filter((a) => !removeSet.has(a.user_id));
+
+    appendAuditLog({
+      actorId: req.user.id,
+      action: 'DEMO_RECORDS_CLEANUP',
+      targetTable: 'users',
+      targetId: Array.from(removeSet).join(','),
+      details: { removed_count: removeSet.size },
+      ipAddress: req.ip
+    });
+    recordSystemActivity({
+      actorId: req.user.id,
+      actorName: req.user.full_name,
+      actorRole: 'ADMIN',
+      eventType: 'DEMO_CLEANUP',
+      summary: `Safely removed ${removeSet.size} inspected demo/incomplete application record(s)`
+    });
+    persistCmsState();
+    return sendOk(res, `Safely removed ${removeSet.size} flagged demo/test record(s).`, { removed_count: removeSet.size, removed_ids: Array.from(removeSet) });
+  } catch (err) {
+    return sendErr(res, err.message || 'Demo record cleanup failed.', 500);
   }
-  const targetIds = Array.isArray(req.body?.user_ids) && req.body.user_ids.length
-    ? new Set(req.body.user_ids.map((n) => Number(n)))
-    : new Set(findSuspiciousDemoUsers().map((u) => u.id));
-
-  // Protect core admin & active accounts with financial balances unless explicitly listed AND confirmed
-  const candidates = findSuspiciousDemoUsers().filter((u) => targetIds.has(u.id));
-  if (!candidates.length) {
-    return sendOk(res, 'No matching demo or incomplete test records selected.', { removed_count: 0 });
-  }
-
-  await createBackup({ scope: 'DATABASE', format: 'json', trigger: 'PRE_RESTORE', actorId: req.user.id, note: 'Auto snapshot before demo record cleanup' });
-
-  const removeSet = new Set(candidates.map((c) => c.id));
-  db.users = db.users.filter((u) => !removeSet.has(u.id));
-  db.identity_documents = db.identity_documents.filter((d) => !removeSet.has(d.user_id));
-  db.enrollments = db.enrollments.filter((e) => !removeSet.has(e.student_id));
-  db.agent_profiles = db.agent_profiles.filter((a) => !removeSet.has(a.user_id));
-
-  appendAuditLog({
-    actorId: req.user.id,
-    action: 'DEMO_RECORDS_CLEANUP',
-    targetTable: 'users',
-    targetId: Array.from(removeSet).join(','),
-    details: { removed_count: removeSet.size },
-    ipAddress: req.ip
-  });
-  recordSystemActivity({
-    actorId: req.user.id,
-    actorName: req.user.full_name,
-    actorRole: 'ADMIN',
-    eventType: 'DEMO_CLEANUP',
-    summary: `Safely removed ${removeSet.size} inspected demo/incomplete application record(s)`
-  });
-  persistCmsState();
-  return sendOk(res, `Safely removed ${removeSet.size} flagged demo/test record(s).`, { removed_count: removeSet.size, removed_ids: Array.from(removeSet) });
 });
 
 export default router;

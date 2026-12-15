@@ -26,7 +26,7 @@ import {
   recordWalletLedger,
   recordSystemActivity
 } from './db.js';
-import { broadcastToUser, broadcastToRole, emitWalletRefresh } from './realtimeHub.js';
+import { broadcastToUser, broadcastToRole, emitWalletRefresh, broadcastCampaignUpdate } from './realtimeHub.js';
 import { settleOutstandingObligationsForUser } from './billingEngine.js';
 import { isTeacherSuspended } from './teacherHealthEngine.js';
 import { validateRegistrationRequest } from './registrationValidator.js';
@@ -640,28 +640,28 @@ router.post('/auth/verify-2fa', rateLimit({ windowMs: 60_000, max: 20, keyPrefix
 });
 
 router.post('/auth/signup-otp/send', rateLimit({ windowMs: 60_000, max: 10, keyPrefix: 'sotp_send' }), async (req, res) => {
-  pruneExpiredOtpChallenges();
-  const channel = ['EMAIL', 'PHONE', 'WHATSAPP'].includes(String(req.body?.channel || '').toUpperCase())
-    ? String(req.body.channel).toUpperCase()
-    : 'EMAIL';
-  const email = sanitizeText(req.body?.email, 160).toLowerCase();
-  const phone = sanitizeText(req.body?.phone, 32).replace(/\s+/g, '');
-  const whatsapp = sanitizeText(req.body?.whatsapp, 32).replace(/\s+/g, '');
-  const roleHint = String(req.body?.role || 'STUDENT').toUpperCase() === 'AGENT' ? 'agent_registration' : 'student_registration';
-  const lang = req.body?.lang === 'ur' ? 'ur' : 'en';
-
-  const target = channel === 'EMAIL' ? email : channel === 'PHONE' ? phone : whatsapp;
-  const targetValid = channel === 'EMAIL' ? isValidEmail(target) : isValidPhone(target);
-  if (!targetValid) {
-    const label = channel === 'EMAIL' ? 'Email Address' : channel === 'PHONE' ? 'Phone Number' : 'WhatsApp Number';
-    return sendErr(res, `Enter a valid ${label} before requesting your verification OTP.`, 400);
-  }
-
-  db.otp_challenges = db.otp_challenges.filter(
-    (c) => !((c.type === 'SIGNUP_OTP' || c.flow === roleHint) && c.channel === channel && c.target === target)
-  );
-
   try {
+    pruneExpiredOtpChallenges();
+    const channel = ['EMAIL', 'PHONE', 'WHATSAPP'].includes(String(req.body?.channel || '').toUpperCase())
+      ? String(req.body.channel).toUpperCase()
+      : 'EMAIL';
+    const email = sanitizeText(req.body?.email, 160).toLowerCase();
+    const phone = sanitizeText(req.body?.phone, 32).replace(/\s+/g, '');
+    const whatsapp = sanitizeText(req.body?.whatsapp, 32).replace(/\s+/g, '');
+    const roleHint = String(req.body?.role || 'STUDENT').toUpperCase() === 'AGENT' ? 'agent_registration' : 'student_registration';
+    const lang = req.body?.lang === 'ur' ? 'ur' : 'en';
+
+    const target = channel === 'EMAIL' ? email : channel === 'PHONE' ? phone : whatsapp;
+    const targetValid = channel === 'EMAIL' ? isValidEmail(target) : isValidPhone(target);
+    if (!targetValid) {
+      const label = channel === 'EMAIL' ? 'Email Address' : channel === 'PHONE' ? 'Phone Number' : 'WhatsApp Number';
+      return sendErr(res, `Enter a valid ${label} before requesting your verification OTP.`, 400);
+    }
+
+    db.otp_challenges = db.otp_challenges.filter(
+      (c) => !((c.type === 'SIGNUP_OTP' || c.flow === roleHint) && c.channel === channel && c.target === target)
+    );
+
     const issued = await issueOtpChallengeWithPolicy({
       req,
       channel,
@@ -1430,6 +1430,7 @@ router.post('/public/contact', rateLimit({ windowMs: 60_000, max: 10, keyPrefix:
 });
 
 router.get('/public/site-config', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   const sec = getHostSecurityProfile(req);
   return sendOk(res, 'Public site configuration loaded.', {
     site_config: db.site_config,
@@ -2838,7 +2839,7 @@ router.get('/admin/profile', requireAuth, requireRole('ADMIN'), (req, res) => {
   });
 });
 
-router.patch('/admin/profile', requireAuth, requireRole('ADMIN'), (req, res) => {
+const handleAdminProfileUpdate = (req, res) => {
   const b = req.body || {};
   if (typeof b.full_name === 'string' && b.full_name.trim()) {
     req.user.full_name = sanitizeText(b.full_name, 120);
@@ -2895,7 +2896,11 @@ router.patch('/admin/profile', requireAuth, requireRole('ADMIN'), (req, res) => 
   return sendOk(res, passwordUpdated ? 'Admin profile and password updated.' : 'Admin profile updated.', {
     profile: sanitizeUserPublic(req.user)
   });
-});
+};
+
+router.patch('/admin/profile', requireAuth, requireRole('ADMIN'), handleAdminProfileUpdate);
+router.post('/admin/profile', requireAuth, requireRole('ADMIN'), handleAdminProfileUpdate);
+router.put('/admin/profile', requireAuth, requireRole('ADMIN'), handleAdminProfileUpdate);
 
 router.post('/admin/verifications/:id/approve', requireAdminPermission('students', 'approve'), (req, res) => {
   const user = findUserById(req.params.id);
@@ -3487,15 +3492,6 @@ router.post('/admin/lectures', requireAdminPermission('lectures', 'create'), (re
   return sendOk(res, 'Lecture published.', lec, 201);
 });
 
-router.patch('/admin/lectures/:id', requireAdminPermission('lectures', 'edit'), (req, res) => {
-  const lec = db.lectures.find((l) => l.id === Number(req.params.id));
-  if (!lec) return sendErr(res, 'Lecture not found.', 404);
-  if (req.body?.watch_enabled !== undefined) lec.watch_enabled = req.body.watch_enabled ? 1 : 0;
-  if (req.body?.download_enabled !== undefined) lec.download_enabled = req.body.download_enabled ? 1 : 0;
-  persistCmsState();
-  return sendOk(res, 'Lecture permissions updated.', lec);
-});
-
 router.post('/admin/referral-codes', requireAdminPermission('campaigns', 'create'), (req, res) => {
   const code = sanitizeText(req.body?.code, 32).toUpperCase();
   const eligibleRole = ['STUDENT', 'AGENT', 'BOTH'].includes(req.body?.eligible_role) ? req.body.eligible_role : 'BOTH';
@@ -3957,7 +3953,7 @@ router.get('/admin/site-config', requireAdminPermission('updates', 'view'), (_re
   return sendOk(res, 'Site configuration loaded.', db.site_config);
 });
 
-router.patch('/admin/site-config', requireAdminPermission('updates', 'edit'), (req, res) => {
+const handleAdminSiteConfigUpdate = (req, res) => {
   const b = req.body || {};
   const textFields = [
     ['topbar_address', 160],
@@ -4099,8 +4095,13 @@ router.patch('/admin/site-config', requireAdminPermission('updates', 'edit'), (r
     ipAddress: req.ip
   });
   persistCmsState();
+  broadcastCampaignUpdate('site_config:updated', { topbar_enabled: db.site_config.topbar_enabled });
   return sendOk(res, 'Site content, SEO, logo, custom styling & ads updated live.', db.site_config);
-});
+};
+
+router.patch('/admin/site-config', verifySameOriginMutation, requireAdminPermission('updates', 'edit'), handleAdminSiteConfigUpdate);
+router.post('/admin/site-config', verifySameOriginMutation, requireAdminPermission('updates', 'edit'), handleAdminSiteConfigUpdate);
+router.put('/admin/site-config', verifySameOriginMutation, requireAdminPermission('updates', 'edit'), handleAdminSiteConfigUpdate);
 
 // ─── GOOGLE SITE KIT, ADSENSE & WEBMASTER CONNECTIVITY ───────────────────────
 
@@ -4430,6 +4431,7 @@ router.post('/admin/updates', requireAdminPermission('campaigns', 'create'), (re
   const item = { id: db.counters.announcement++, category, audience, title, body, is_active: 1, created_at: new Date().toISOString() };
   db.announcements_policies.unshift(item);
   persistCmsState();
+  broadcastCampaignUpdate('announcement:updated', { action: 'CREATED', source: 'updates', id: item.id });
   return sendOk(res, 'Announcement published.', item, 201);
 });
 
@@ -4442,14 +4444,16 @@ router.patch('/admin/updates/:id', (req, res, next) => (/^\d+$/.test(req.params.
   if (typeof req.body?.body === 'string' && req.body.body.trim()) item.body = sanitizeText(req.body.body, 1000);
   if (req.body?.is_active !== undefined) item.is_active = req.body.is_active ? 1 : 0;
   persistCmsState();
+  broadcastCampaignUpdate('announcement:updated', { action: 'UPDATED', source: 'updates', id: item.id });
   return sendOk(res, 'Announcement / offer updated.', item);
 });
 
 router.delete('/admin/updates/:id', (req, res, next) => (/^\d+$/.test(req.params.id) ? next() : next('route')), requireAdminPermission('campaigns', 'delete'), (req, res) => {
   const idx = db.announcements_policies.findIndex((a) => a.id === Number(req.params.id));
   if (idx === -1) return sendErr(res, 'Announcement not found.', 404);
-  db.announcements_policies.splice(idx, 1);
+  const [removed] = db.announcements_policies.splice(idx, 1);
   persistCmsState();
+  broadcastCampaignUpdate('announcement:updated', { action: 'DELETED', source: 'updates', id: removed.id });
   return sendOk(res, 'Announcement deleted.');
 });
 

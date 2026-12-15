@@ -5,22 +5,42 @@
     if (window.TGIApi && typeof window.TGIApi.request === 'function') {
       return window.TGIApi.request(path, { method, body });
     }
-    const headers = { 'X-Requested-With': 'TGI-Portal' };
-    if (body !== null) headers['Content-Type'] = 'application/json';
-    const res = await fetch(`${API_BASE}${path}`, {
-      method,
-      credentials: 'include',
-      headers,
-      body: body !== null ? JSON.stringify(body) : undefined
-    });
-    const payload = await res.json().catch(() => ({ success: false, message: 'Server error' }));
-    if (!res.ok || !payload.success) {
-      const err = new Error(payload.message || `Request failed (${res.status})`);
-      err.status = res.status;
-      err.errors = payload.errors || [];
-      throw err;
+    const upperMethod = String(method || 'GET').toUpperCase();
+    const isOverride = upperMethod === 'PATCH' || upperMethod === 'PUT' || upperMethod === 'DELETE';
+    const baseHeaders = { 'X-Requested-With': 'TGI-Portal' };
+    if (body !== null) baseHeaders['Content-Type'] = 'application/json';
+    for (let attempt = 1; attempt <= (isOverride ? 2 : 1); attempt++) {
+      const useFallback = isOverride && attempt === 2;
+      const reqHeaders = useFallback ? { ...baseHeaders, 'X-HTTP-Method-Override': upperMethod } : baseHeaders;
+      const reqPath = useFallback ? `${path}${path.includes('?') ? '&' : '?'}_method=${encodeURIComponent(upperMethod)}` : path;
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+      try {
+        const res = await fetch(`${API_BASE}${reqPath}`, {
+          method: useFallback ? 'POST' : upperMethod,
+          credentials: 'include',
+          headers: reqHeaders,
+          body: body !== null ? JSON.stringify(body) : undefined,
+          signal: controller ? controller.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (!useFallback && isOverride && (res.status === 405 || res.status === 501)) continue;
+        const payload = await res.json().catch(() => ({ success: false, message: `Server error (${res.status})` }));
+        if (!res.ok || !payload.success) {
+          const err = new Error(payload.message || `Request failed (${res.status})`);
+          err.status = res.status;
+          err.errors = payload.errors || [];
+          throw err;
+        }
+        return payload;
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        if (err && typeof err.status === 'number') throw err;
+        if (attempt >= (isOverride ? 2 : 1)) {
+          throw new Error(`Unable to connect to ${API_BASE}${path}. Confirm the Node.js server is active.`);
+        }
+      }
     }
-    return payload;
   }
 
   function el(tag, className, text) {

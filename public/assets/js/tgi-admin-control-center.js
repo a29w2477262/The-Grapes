@@ -456,8 +456,46 @@
     const audBox = el('div', 'md:col-span-3 flex flex-wrap items-center gap-4 pt-1');
     audBox.append(el('span', 'text-[12px] font-semibold', 'Target Audiences:'), audAll.wrap, audPublic.wrap, audStudent.wrap, audAgent.wrap, audFaculty.wrap, scrollChk.wrap);
 
-    const submitBtn = el('button', 'md:col-span-3 py-2.5 rounded bg-light-primary text-white font-label text-label-sm', '+ Publish Announcement Bar');
+    let editingBarId = null;
+    const actionRow = el('div', 'md:col-span-3 flex flex-wrap items-center gap-3');
+    const submitBtn = el('button', 'flex-1 min-w-[200px] py-2.5 px-4 rounded bg-light-primary text-white font-label text-label-sm', '+ Publish Announcement Bar');
     submitBtn.type = 'submit';
+    const cancelEditBtn = el('button', 'hidden py-2.5 px-4 rounded border border-light-outline-variant bg-white font-label text-label-sm', 'Cancel Edit');
+    cancelEditBtn.type = 'button';
+    const previewLink = el('a', 'py-2.5 px-4 rounded border border-light-outline-variant text-light-primary font-label text-label-sm whitespace-nowrap', 'Preview Public Site ↗');
+    previewLink.href = '../home/Home.html';
+    previewLink.target = '_blank';
+    previewLink.rel = 'noopener noreferrer';
+    actionRow.append(submitBtn, cancelEditBtn, previewLink);
+
+    function resetAnnouncementForm() {
+      editingBarId = null;
+      form.reset();
+      fBg.value = '#14213D';
+      fText.value = '#FFFFFF';
+      fFontPx.value = '13';
+      fSpeed.value = '18';
+      fPageScope.value = 'ALL';
+      fPriority.value = '10';
+      audAll.input.checked = true;
+      audPublic.input.checked = false;
+      audStudent.input.checked = false;
+      audAgent.input.checked = false;
+      audFaculty.input.checked = false;
+      scrollChk.input.checked = true;
+      submitBtn.textContent = '+ Publish Announcement Bar';
+      cancelEditBtn.classList.add('hidden');
+    }
+
+    function toDatetimeLocalVal(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (!Number.isFinite(d.getTime())) return '';
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    cancelEditBtn.addEventListener('click', resetAnnouncementForm);
 
     form.append(
       labeled('Headline (EN) *', fTitle),
@@ -477,7 +515,7 @@
       labeled('Starts At (Optional)', fStarts),
       labeled('Ends At (Optional)', fEnds),
       audBox,
-      submitBtn
+      actionRow
     );
 
     const listBox = el('div', 'flex flex-col gap-2');
@@ -501,21 +539,57 @@
         info.appendChild(preview);
         info.appendChild(el('div', 'text-[12px] text-light-on-surface-variant', `Audiences: ${(b.audiences || ['ALL']).join(', ')} • Pages: ${b.page_scope || 'ALL'} • Ticker: ${b.scrolling_enabled ? `${b.scroll_speed_sec}s` : 'Static'} • Status: ${b.is_active ? 'Active' : 'Paused'}`));
         const actions = el('div', 'flex items-center gap-2 shrink-0');
+        const editBtn = el('button', 'px-2.5 py-1 rounded text-[12px] font-label bg-light-primary text-white', 'Edit');
+        editBtn.type = 'button';
+        editBtn.addEventListener('click', () => {
+          editingBarId = b.id;
+          fTitle.value = b.title || '';
+          fTitleUr.value = b.title_ur || '';
+          fIcon.value = b.icon_name || 'campaign';
+          fMsg.value = b.message || '';
+          fMsgUr.value = b.message_ur || '';
+          fCtaText.value = b.cta_text || '';
+          fCtaTextUr.value = b.cta_text_ur || '';
+          fCtaUrl.value = b.cta_url || '';
+          fBg.value = /^#[0-9A-Fa-f]{6}$/.test(b.bg_color || '') ? b.bg_color : '#14213D';
+          fText.value = /^#[0-9A-Fa-f]{6}$/.test(b.text_color || '') ? b.text_color : '#FFFFFF';
+          fFontPx.value = String(b.font_size_px || 13);
+          fSpeed.value = String(b.scroll_speed_sec || 18);
+          fPageScope.value = b.page_scope || 'ALL';
+          fPriority.value = String(b.priority || 10);
+          fStarts.value = toDatetimeLocalVal(b.starts_at);
+          fEnds.value = toDatetimeLocalVal(b.ends_at);
+          scrollChk.input.checked = Boolean(b.scrolling_enabled);
+          const audSet = new Set((b.audiences || ['ALL']).map((x) => String(x).toUpperCase()));
+          audAll.input.checked = audSet.has('ALL');
+          audPublic.input.checked = audSet.has('PUBLIC');
+          audStudent.input.checked = audSet.has('STUDENT');
+          audAgent.input.checked = audSet.has('AGENT');
+          audFaculty.input.checked = audSet.has('FACULTY');
+          submitBtn.textContent = 'Save Announcement Bar Changes';
+          cancelEditBtn.classList.remove('hidden');
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
         const tog = el('button', 'px-2.5 py-1 rounded text-[12px] font-label border border-light-outline-variant', b.is_active ? 'Pause' : 'Activate');
         tog.type = 'button';
         tog.addEventListener('click', async () => {
-          await window.TGIApi.adminUpdateAnnouncementBar(b.id, { is_active: !b.is_active });
-          showToast('Announcement bar updated live.');
-          await load();
+          try {
+            await window.TGIApi.adminUpdateAnnouncementBar(b.id, { is_active: !b.is_active });
+            showToast('Announcement bar updated live on public site.');
+            await load();
+          } catch (err) { showToast(err.message, true); }
         });
         const del = el('button', 'px-2.5 py-1 rounded text-[12px] font-label bg-light-error-container text-light-on-error-container', 'Delete');
         del.type = 'button';
         del.addEventListener('click', async () => {
-          await window.TGIApi.adminDeleteAnnouncementBar(b.id);
-          showToast('Announcement bar deleted.');
-          await load();
+          try {
+            if (editingBarId === b.id) resetAnnouncementForm();
+            await window.TGIApi.adminDeleteAnnouncementBar(b.id);
+            showToast('Announcement bar deleted.');
+            await load();
+          } catch (err) { showToast(err.message, true); }
         });
-        actions.append(tog, del);
+        actions.append(editBtn, tog, del);
         card.append(info, actions);
         listBox.appendChild(card);
       }
@@ -530,7 +604,7 @@
         if (audStudent.input.checked) audiences.push('STUDENT');
         if (audAgent.input.checked) audiences.push('AGENT');
         if (audFaculty.input.checked) audiences.push('FACULTY');
-        const out = await window.TGIApi.adminCreateAnnouncementBar({
+        const payload = {
           title: fTitle.value.trim(),
           title_ur: fTitleUr.value.trim(),
           message: fMsg.value.trim(),
@@ -549,17 +623,12 @@
           priority: Number(fPriority.value || 10),
           starts_at: fStarts.value ? new Date(fStarts.value).toISOString() : null,
           ends_at: fEnds.value ? new Date(fEnds.value).toISOString() : null
-        });
-        form.reset();
-        fBg.value = '#14213D';
-        fText.value = '#FFFFFF';
-        fFontPx.value = '13';
-        fSpeed.value = '18';
-        fPageScope.value = 'ALL';
-        fPriority.value = '10';
-        audAll.input.checked = true;
-        scrollChk.input.checked = true;
-        showToast(out.message);
+        };
+        const out = editingBarId
+          ? await window.TGIApi.adminUpdateAnnouncementBar(editingBarId, payload)
+          : await window.TGIApi.adminCreateAnnouncementBar(payload);
+        resetAnnouncementForm();
+        showToast(out.message || 'Announcement bar saved live.');
         await load();
       } catch (err) { showToast(err.message, true); }
     });

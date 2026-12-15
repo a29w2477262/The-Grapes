@@ -453,15 +453,32 @@ export function rateLimit({ windowMs = 60_000, max = 60, keyPrefix = 'rl' } = {}
 }
 
 // CSRF / Origin guard for cookie-authenticated mutations
+function getAllowedOriginHosts() {
+  const hosts = new Set();
+  const addUrl = (raw) => {
+    try {
+      if (raw) hosts.add(new URL(raw).host.toLowerCase());
+    } catch {}
+  };
+  addUrl(process.env.APP_URL);
+  String(process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean).forEach(addUrl);
+  return hosts;
+}
+
 export function verifySameOriginMutation(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   const origin = req.get('origin');
-  const host = req.get('x-forwarded-host') || req.get('host');
+  const fwdHost = String(req.get('x-forwarded-host') || '').split(',')[0].trim().toLowerCase();
+  const rawHost = String(req.get('host') || '').split(',')[0].trim().toLowerCase();
   const requestedWith = req.get('x-requested-with');
-  if (origin && host) {
+  if (origin && (fwdHost || rawHost)) {
     try {
-      const originHost = new URL(origin).host;
-      if (originHost !== host) {
+      const originHost = new URL(origin).host.toLowerCase();
+      const allowedHosts = getAllowedOriginHosts();
+      const matchesHost = (fwdHost && originHost === fwdHost)
+        || (rawHost && originHost === rawHost)
+        || allowedHosts.has(originHost);
+      if (!matchesHost) {
         return res.status(403).json({
           success: false,
           message: 'Cross-origin mutation blocked.',

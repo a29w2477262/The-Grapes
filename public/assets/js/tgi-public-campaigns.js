@@ -35,12 +35,20 @@
     document.head.appendChild(style);
   }
 
-  function isBarDismissed(id) {
-    try { return sessionStorage.getItem(`tgi_dismiss_bar_${id}`) === '1'; } catch { return false; }
+  function getBarVersion(bar) {
+    return String(bar?.updated_at || bar?.created_at || '1');
   }
 
-  function dismissBar(id) {
-    try { sessionStorage.setItem(`tgi_dismiss_bar_${id}`, '1'); } catch { /* ignore */ }
+  function isBarDismissed(bar) {
+    try {
+      const stored = sessionStorage.getItem(`tgi_dismiss_bar_${bar?.id}`);
+      if (!stored) return false;
+      return stored === getBarVersion(bar);
+    } catch { return false; }
+  }
+
+  function dismissBar(bar) {
+    try { sessionStorage.setItem(`tgi_dismiss_bar_${bar?.id}`, getBarVersion(bar)); } catch { /* ignore */ }
   }
 
   function canShowPopup(pop) {
@@ -93,7 +101,7 @@
   function renderAnnouncementBars() {
     ensureStyles();
     let wrap = document.getElementById('tgiAnnouncementBarWrap');
-    const bars = (cachedState.announcement_bars || []).filter((b) => !isBarDismissed(b.id));
+    const bars = (cachedState.announcement_bars || []).filter((b) => !isBarDismissed(b));
     if (!bars.length) {
       if (wrap) wrap.remove();
       return;
@@ -179,7 +187,7 @@
       closeBtn.style.color = 'inherit';
       closeBtn.textContent = '✕';
       closeBtn.addEventListener('click', () => {
-        dismissBar(bar.id);
+        dismissBar(bar);
         renderAnnouncementBars();
       });
       row.appendChild(closeBtn);
@@ -306,7 +314,8 @@
   async function loadCampaigns() {
     try {
       const res = await fetch(`/api/v1/public/campaigns?page=${encodeURIComponent(window.location.pathname)}`, {
-        credentials: 'include'
+        credentials: 'include',
+        cache: 'no-store'
       });
       const json = await res.json().catch(() => null);
       if (json && json.success && json.data) {
@@ -327,6 +336,9 @@
           loadCampaigns();
         });
       });
+      es.addEventListener('site_config:updated', () => {
+        window.dispatchEvent(new CustomEvent('tgi:siteconfig-updated'));
+      });
     } catch { /* fallback polling/realtime handles it */ }
   }
 
@@ -338,6 +350,8 @@
     const type = ev?.detail?.event || '';
     if (['announcement:updated', 'popup:updated', 'promotion:updated', 'maintenance:updated'].includes(type)) {
       loadCampaigns();
+    } else if (type === 'site_config:updated') {
+      window.dispatchEvent(new CustomEvent('tgi:siteconfig-updated'));
     }
   });
 

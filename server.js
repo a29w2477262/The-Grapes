@@ -83,12 +83,14 @@ app.use((req, res, next) => {
   res.setHeader('X-Request-Id', reqId);
 
   const origin = req.get('origin');
-  const host = req.get('x-forwarded-host') || req.get('host');
+  const fwdHost = String(req.get('x-forwarded-host') || '').split(',')[0].trim().toLowerCase();
+  const rawHost = String(req.get('host') || '').split(',')[0].trim().toLowerCase();
   let allowCors = false;
-  if (origin && host) {
+  if (origin && (fwdHost || rawHost)) {
     try {
       const originObj = new URL(origin);
-      if (originObj.host === host || CONFIGURED_ORIGINS.has(origin.replace(/\/+$/, ''))) {
+      const oHost = originObj.host.toLowerCase();
+      if ((fwdHost && oHost === fwdHost) || (rawHost && oHost === rawHost) || CONFIGURED_ORIGINS.has(origin.replace(/\/+$/, ''))) {
         allowCors = true;
       }
     } catch {}
@@ -97,11 +99,22 @@ app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
     res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, X-API-Key, X-Device-Id');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, X-HTTP-Method-Override, X-API-Key, X-Device-Id');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
   }
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
+  }
+  next();
+});
+
+// Support proxy-safe method override for hosts/WAFs that block PATCH/PUT/DELETE
+app.use('/api/v1', (req, _res, next) => {
+  if (req.method === 'POST') {
+    const override = String(req.get('x-http-method-override') || req.query?._method || '').trim().toUpperCase();
+    if (override === 'PATCH' || override === 'PUT' || override === 'DELETE') {
+      req.method = override;
+    }
   }
   next();
 });
@@ -405,6 +418,12 @@ async function startServer() {
 }
 
 if (process.env.TGI_SKIP_AUTO_LISTEN !== '1') {
+  process.on('unhandledRejection', (reason) => {
+    console.error('[TGI UnhandledRejection]', reason instanceof Error ? reason.message : String(reason));
+  });
+  process.on('uncaughtException', (err) => {
+    console.error('[TGI UncaughtException]', err?.message || err);
+  });
   startServer().catch((err) => {
     console.error('Fatal startup error:', err);
     process.exit(1);
